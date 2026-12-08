@@ -6,7 +6,7 @@ The relay is the only internet-facing part. It runs in **your** Azure subscripti
 
 ## Blast radius, stated plainly
 
-The relay's identity can create Submissions and notes, read web forms and rules, and **create and read the tables you put in the allowed-tables role**. The relay's own code only writes Submissions, notes and the known-fields list; automatic conversion runs inside Dataverse, as that identity, through the plug-in. If the relay or its identity were compromised, an attacker could create records in the allowed tables (and read them). They couldn't touch other tables, security roles or users.
+The relay's identity can create Submissions and notes, read web forms and rules, change web form settings (it needs Write to record known field names, so it could also change allowed origins or the thank-you page), and **create and read the tables you put in the allowed-tables role**. The relay's own code only writes Submissions, notes and the known-fields list; automatic conversion runs inside Dataverse, as that identity, through the plug-in. If the relay or its identity were compromised, an attacker could create records in the allowed tables (and read them). They couldn't touch other tables, security roles or users.
 
 Clients who need strict separation can use a second identity: one application user for the relay with only *Form Inbox Service*, and a second one that triggers conversion (for example a flow under a separate app user that sets *New*). That isn't built in v1.
 
@@ -30,9 +30,19 @@ All privileges at Organization level. "—" = none.
 Extra protections:
 
 - **API key hash**: column-secured. The column security profile *Form Inbox Service* grants read to the relay's application user only. Nobody can write it except the `fmint_GenerateApiKey` Custom API, which requires the Write privilege on Web form (Managers). Only a SHA-256 hash and an 8-character prefix are stored; the key is shown once.
-- **Rules can't escalate privileges.** Automatic conversion runs as the service identity, so a rule can only write to tables the admin allowed. On top of that, rules are validated: Form Inbox's own tables and system/security tables (users, teams, roles, privileges, plug-ins, solutions, …) are refused even if allowed; system and audit columns (owner, created on/by, `overriddencreatedon`, …) can't be mapped; lookups can only point to the contact or account found or created by the same rule, never to an id typed into the rule.
+- **What a rule can do.** Automatic conversion runs as the service identity, so a Manager who writes a rule acts with *that identity's* allowed-table rights — even on tables the Manager can't write to personally — and can assign new records to any team or user that can read the table. Give *Form Inbox Manager* only to people you'd trust with that. Rules are validated on top: Form Inbox's own tables and system/security tables (users, teams, roles, privileges, plug-ins, solutions, …) are refused even if allowed; system and audit columns (owner, created on/by, `overriddencreatedon`, …) can't be mapped; lookups can only point to the contact or account found or created by the same rule, never to an id typed into the rule.
 - **Manual Convert** runs with the clicking user's own rights. **Test rule** runs with the key user's read rights and writes nothing.
 - **Existing contacts are never updated** from a public form.
+- **Status changes are guarded** by a synchronous plug-in: nothing leaves *Converted*, and only `fmint_ConvertSubmission` can claim or finish a conversion, so a stale form or a direct API call can't trigger a second conversion.
+- Read and Append To in the allowed-tables role only count at Business Unit level or higher: at User level the service identity wouldn't see existing contacts and would create duplicates.
+
+### Known consequences (by design)
+
+- A visitor who types an existing company name is linked to that account, and a new contact gets it as its company.
+- Without a main record, attachments are copied to the contact matched by email — which may be an existing customer. Use a main record (or no attachment step) if that matters.
+- An old API key, a deactivated web form or changed limits keep working for up to 60 seconds (the relay's cache).
+- The daily cap for website posts can be used up by a flood from many addresses; API posts are unaffected.
+- An `Idempotency-Key` reused after the original submission was deleted by retention creates a new submission.
 
 ## Data flow and where personal data lives
 

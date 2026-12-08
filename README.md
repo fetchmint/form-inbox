@@ -34,7 +34,7 @@ Form Inbox delivers clean, complete, traceable records from structured forms wit
 
 ## Install (about 30 minutes, no command line)
 
-1. **Import the solution.** Download `FormInbox_managed.zip` from the [latest release](https://github.com/fetchmint/form-inbox/releases) and import it in make.powerapps.com → Solutions → Import.
+1. **Import the solution.** Download `FormInbox_managed.zip` from the [release](https://github.com/fetchmint/form-inbox/releases/tag/v0.1.0) whose Deploy button you use below and import it in make.powerapps.com → Solutions → Import.
 2. **Deploy the relay.** [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Ffetchmint%2Fform-inbox%2Fv0.1.0%2Finfra%2Fazuredeploy.json) Pick a resource group, paste the environment URL and an email address for alerts. Note the **Relay URL** and **Client ID** outputs.
 3. **Create the application user** in the Power Platform admin center with that Client ID and the role *Form Inbox Service*.
 4. **Allow tables.** Create the role *Form Inbox – allowed tables* with the tables rules may write to and assign it to the same application user.

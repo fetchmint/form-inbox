@@ -39,11 +39,13 @@ Text is compared without caring about upper/lower case or extra spaces. A field 
 | Column type | What works |
 |---|---|
 | Text | anything; repeated fields (checkboxes) are joined: `sea, river` |
-| Whole number, decimal, currency | `12.5` (HTML number inputs) first, then the web form's locale: `12,50`, `1.234,50` for nl-BE / fr-BE |
-| Date | `2026-03-14` (HTML date inputs) first, then the locale: `14/03/2026`, `14-03-2026`, `14.3.2026`. Impossible dates such as `31/02/2026` fail |
+| Whole number, decimal, currency | the web form's locale: `12,50`, `1.234,50`, `1.500` (fifteen hundred) for nl-BE / fr-BE; otherwise `12.5` as HTML number inputs send it. Ambiguous text like `1.2.3` fails instead of being guessed |
+| Date | `2026-03-14` (HTML date inputs) first, then the locale: `14/03/2026`, `14-03-2026`, `14.3.2026`. Impossible dates such as `31/02/2026` fail. Times without a time zone are stored as UTC, so prefer *Date only* columns |
 | Yes/No | `on`, `yes`, `ja`, `oui`, `1`, `true` → Yes. An unticked checkbox isn't sent at all → No. *Invert* stores the opposite (newsletter ticked → *Do not allow bulk email* = No) |
-| Choice | your value map first (`double` → *Double kayak*), then the choice's label, then its number |
+| Choice | with a value map, **only** the mapped values (`double` → *Double kayak*); anything else fails, so visitors can't pick an option you left out. Without a map: the choice's label or number |
 | Lookup | only the contact or account of this rule |
+
+**Fixed values** you type into a rule use one format, whatever the locale: `12.5` for numbers, `2026-03-14` for dates, `true`/`false` for Yes/No.
 
 When a value doesn't fit, the submission becomes *Failed* with a reason such as *"Column Start date expects a date, got 'next Friday'."* Nothing half-done is left behind: either all records are created or none.
 
@@ -64,7 +66,7 @@ The designer also warns when an earlier rule already matches everything this rul
 The **Needs attention** view lists submissions that are *Needs attention*, *Failed*, or stuck in *New*/*Receiving* for more than 15 minutes.
 
 - **Convert** — runs the rule chosen on the submission, or the first matching rule, with your own permissions. *Send for review* rules convert too: you are the review.
-- **Process again** — sends the submission back through the active rules (after you fixed a rule or merged duplicate contacts).
+- **Process again** — sends the submission back through the active rules (after you fixed a rule or merged duplicate contacts). It runs with your rights.
 - **Mark as spam** — nothing is created; spam is deleted after 30 days.
 
 Every submission keeps its evaluation trace (which rules were tried and why they matched or not), its outcome in plain language and links to the records it created.

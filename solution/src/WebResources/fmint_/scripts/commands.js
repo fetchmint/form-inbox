@@ -91,7 +91,7 @@ var FormInbox = window.FormInbox || {};
     })).then(function () { gridControl.refresh(); }).catch(fail);
   };
 
-  /** Process again: back to New, so the active rules run again (as the service identity). */
+  /** Process again: back to New, so the active rules run again (with the clicking user's rights). */
   ns.processAgain = function (formContext) {
     return setStatus(formContext, STATUS.New);
   };

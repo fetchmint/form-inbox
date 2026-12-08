@@ -22,7 +22,7 @@ Backend (POST + API key) ───┘   blob + queue,      │   └─ async pl
 ## How a submission flows
 
 1. The browser or backend posts to `/f/{formKey}`. The relay loads the web form settings (cached 60 s), checks origin or API key, rate and limits while streaming.
-2. The relay writes the files and an envelope (`payload.json` + metadata) to Blob storage, then puts a 1 KB pointer on the queue, then answers (303 to the thank-you page, or `202 {submissionId}`). If storing fails, the visitor gets the error page and nothing was accepted.
+2. The relay writes the files and an envelope (`envelope.json`: the payload + metadata) to Blob storage, then puts a 1 KB pointer on the queue, then answers (303 to the thank-you page, or `202 {submissionId}`). If storing fails, the visitor gets the error page and nothing was accepted.
 3. The worker creates the Submission **create-only** with status *Receiving* (an existing one continues from its current state, and a status never moves backwards), creates each attachment note with a deterministic id (UUIDv5 of submission id + index), sets *New*, then deletes the blobs. Transient errors are retried; a daily sweeper re-queues anything stuck and alerts after 7 days.
 4. *New* triggers an asynchronous plug-in, running as the relay's service identity. It calls the **ConvertSubmission** Custom API, which claims the submission with a row-version check and then writes all records in one transaction: all or nothing. A second click or a retry that loses the claim changes nothing.
 5. *Converted* triggers the copy of attachments to the created record, outside the transaction (large files would slow the synchronous call down). *Needs attention* and *Failed* trigger in-app notifications. Every final status gets a *delete after* date.

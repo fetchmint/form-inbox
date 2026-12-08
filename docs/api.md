@@ -38,7 +38,7 @@ A runnable example is in [`samples/api.sh`](../samples/api.sh).
 | `202` | `{"submissionId":"…"}` | Stored. It reaches Dataverse within seconds. |
 | `400` | `{"error":"invalid"}` | Unsupported content type, malformed JSON, a file type that isn't allowed or whose content doesn't match its extension, or an `Idempotency-Key` over 200 characters. |
 | `401` | `{"error":"unauthorized"}` | Missing or wrong API key, or JSON without a key. |
-| `404` | | Unknown or inactive form key. |
+| `404` | `{"error":"not_found"}` | Unknown or inactive form key. |
 | `413` | `{"error":"too_large"}` | Over the request size, field count, file count or file size limit. |
 | `503` | `{"error":"unavailable"}` | The relay couldn't store the submission. Nothing was accepted: retry later with the same `Idempotency-Key`. |
 
