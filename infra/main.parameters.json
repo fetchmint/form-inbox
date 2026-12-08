@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "dataverseUrl": { "value": "${DATAVERSE_URL}" },
+    "alertEmail": { "value": "${ALERT_EMAIL}" },
+    "location": { "value": "${AZURE_LOCATION}" },
+    "packageUri": { "value": "" },
+    "tags": { "value": { "azd-env-name": "${AZURE_ENV_NAME}" } }
+  }
+}

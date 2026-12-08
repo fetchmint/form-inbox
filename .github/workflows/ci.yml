@@ -47,3 +47,8 @@ jobs:
 
       - name: Solution (managed and unmanaged)
         run: dotnet build solution/FormInbox.cdsproj -c Release
+
+      - name: ARM template matches the Bicep source
+        run: |
+          az bicep build --file infra/main.bicep --outfile /tmp/azuredeploy.json
+          diff <(jq 'del(.metadata)' /tmp/azuredeploy.json) <(jq 'del(.metadata)' infra/azuredeploy.json)

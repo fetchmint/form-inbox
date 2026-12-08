@@ -1,0 +1,11 @@
+# Development deployments with the Azure Developer CLI: `azd up`, `azd down --purge`.
+# Clients use the "Deploy to Azure" button instead (no CLI).
+name: form-inbox
+infra:
+  provider: bicep
+  path: infra
+services:
+  relay:
+    project: ./relay
+    language: dotnet
+    host: function
