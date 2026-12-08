@@ -10,10 +10,12 @@ namespace FormInbox.Plugins
 {
     /// <summary>
     /// Reads the privileges of the role "Form Inbox – allowed tables" directly from the role
-    /// (root business unit copy), not through RetrieveUserPrivileges.
+    /// (root business unit copy), not through RetrieveUserPrivileges. Read and Append To only count at
+    /// Business Unit level or higher.
     /// </summary>
     internal static class AllowedTables
     {
+        private const int LocalDepth = 2, DeepDepth = 4, GlobalDepth = 8;
         private const int ReadRight = 1, WriteRight = 2, AppendRight = 4, AppendToRight = 16, CreateRight = 32, AssignRight = 524288;
 
         public static Dictionary<string, TablePrivileges> Read(IOrganizationService system) => ForRole(system, RuleValidator.AllowedTablesRole);
@@ -42,6 +44,10 @@ namespace FormInbox.Plugins
             {
                 var table = Aliased<string>(row, "o.objecttypecode");
                 var right = Aliased<int>(row, "p.accessright");
+                var depth = row.GetAttributeValue<int>("privilegedepthmask");
+                // Read and Append To at User level would hide existing contacts and accounts (duplicates) and
+                // records owned by teams: they only count from Business Unit level up.
+                if ((right == ReadRight || right == AppendToRight) && (depth & (LocalDepth | DeepDepth | GlobalDepth)) == 0) continue;
                 if (string.IsNullOrEmpty(table) || table == "none") continue;
                 if (!result.TryGetValue(table!, out var privileges)) result[table!] = privileges = new TablePrivileges();
                 switch (right)

@@ -103,30 +103,37 @@ namespace FormInbox.Plugins
             if (target == null) return;
 
             var payload = Payload.Parse(row.GetAttributeValue<string>(C.Payload) ?? "{}");
+            var failed = new System.Collections.Generic.List<string>();
             foreach (var file in payload.Files)
             {
                 var copyId = DeterministicId.ForCopiedFile(submissionId, file.Index);
-                if (Exists(service, copyId)) continue;
-
-                Entity source;
                 try
                 {
-                    source = service.Retrieve("annotation", DeterministicId.ForSubmissionFile(submissionId, file.Index),
+                    if (Exists(service, copyId)) continue;
+                    var source = service.Retrieve("annotation", DeterministicId.ForSubmissionFile(submissionId, file.Index),
                         new ColumnSet("subject", "notetext", "filename", "mimetype", "documentbody"));
+                    var copy = new Entity("annotation", copyId);
+                    foreach (var column in new[] { "subject", "notetext", "filename", "mimetype", "documentbody" })
+                    {
+                        if (source.Contains(column)) copy[column] = source[column];
+                    }
+                    copy["objectid"] = new EntityReference(target.Table, Guid.Parse(target.Id));
+                    service.Create(copy);
                 }
-                catch (FaultException<OrganizationServiceFault>)
+                catch (FaultException<OrganizationServiceFault> ex)
                 {
-                    trace($"attachment {file.Index} not found on the submission");
-                    continue;
+                    trace($"attachment {file.Index} not copied: 0x{ex.Detail.ErrorCode:x8}");
+                    failed.Add(file.FileName);
                 }
+            }
 
-                var copy = new Entity("annotation", copyId);
-                foreach (var column in new[] { "subject", "notetext", "filename", "mimetype", "documentbody" })
-                {
-                    if (source.Contains(column)) copy[column] = source[column];
-                }
-                copy["objectid"] = new EntityReference(target.Table, Guid.Parse(target.Id));
-                service.Create(copy);
+            if (failed.Count > 0)
+            {
+                // Make it visible on the submission instead of only in a failed system job.
+                var outcome = service.Retrieve(Schema.Submission, submissionId, new ColumnSet(C.Outcome)).GetAttributeValue<string>(C.Outcome) ?? "";
+                var update = new Entity(Schema.Submission, submissionId);
+                update[C.Outcome] = SubmissionStore.Truncate($"{outcome} {failed.Count} attachment(s) couldn't be copied to the record: {string.Join(", ", failed)}.".Trim(), Schema.OutcomeMaxLength);
+                service.Update(update);
             }
         }
 

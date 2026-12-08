@@ -87,6 +87,9 @@ namespace FormInbox.Plugins
         /// <summary>Marks a submission Failed after ConvertSubmission rolled back.</summary>
         public void MarkFailed(Guid submissionId, string reason)
         {
+            // Only when it's still New: someone may have converted or handled it in the meantime.
+            var current = _service.Retrieve(Schema.Submission, submissionId, new ColumnSet(C.Status)).GetAttributeValue<OptionSetValue>(C.Status)?.Value;
+            if (current != SubmissionStatus.New) return;
             var update = new Entity(Schema.Submission, submissionId);
             update[C.Status] = new OptionSetValue(SubmissionStatus.Failed);
             update[C.Outcome] = Truncate(reason, Schema.OutcomeMaxLength);
