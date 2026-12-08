@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="WebFormId">
+  <description default="WebFormId">
+    <label description="WebFormId" languagecode="1033" />
+  </description>
+  <displayname default="WebFormId">
+    <label description="WebFormId" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>0</isoptional>
+  <name>fmint_GenerateApiKey.WebFormId</name>
+  <type>12</type>
+</customapirequestparameter>

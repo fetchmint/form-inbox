@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="Status">
+  <description default="Status">
+    <label description="Status" languagecode="1033" />
+  </description>
+  <displayname default="Status">
+    <label description="Status" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>fmint_ConvertSubmission.Status</name>
+  <type>7</type>
+</customapiresponseproperty>

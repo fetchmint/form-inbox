@@ -17,3 +17,4 @@ __blobstorage__/
 __queuestorage__/
 .DS_Store
 pcf/**/generated/
+solution/src/pluginpackages/*/package/*.nupkg

@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="Prefix">
+  <description default="Prefix">
+    <label description="Prefix" languagecode="1033" />
+  </description>
+  <displayname default="Prefix">
+    <label description="Prefix" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>fmint_GenerateApiKey.Prefix</name>
+  <type>10</type>
+</customapiresponseproperty>

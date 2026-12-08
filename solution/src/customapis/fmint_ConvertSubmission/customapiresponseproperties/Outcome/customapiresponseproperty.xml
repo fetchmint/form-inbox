@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="Outcome">
+  <description default="Outcome">
+    <label description="Outcome" languagecode="1033" />
+  </description>
+  <displayname default="Outcome">
+    <label description="Outcome" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>fmint_ConvertSubmission.Outcome</name>
+  <type>10</type>
+</customapiresponseproperty>

@@ -1,0 +1,18 @@
+<customapi uniquename="fmint_ConvertSubmission">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>0</bindingtype>
+  <description default="Convert submission">
+    <label description="Convert submission" languagecode="1033" />
+  </description>
+  <displayname default="Convert submission">
+    <label description="Convert submission" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>Convert submission</name>
+  <plugintypeid>
+    <plugintypeexportkey>FBBD4FD03B7436644BDB9EDC155453F7BCF56B837E36A505757096F635F35548</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

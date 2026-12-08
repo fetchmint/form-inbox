@@ -46,6 +46,14 @@
     <ProjectReference Include="../pcf/FormInbox.Controls.pcfproj" />
   </ItemGroup>
 
+  <!-- The plug-in package is built from ../plugin (a project reference only works for classic plug-in assemblies). -->
+  <Target Name="CopyPluginPackage" BeforeTargets="BeforeBuild">
+    <ItemGroup>
+      <PluginPackage Include="$(MSBuildThisFileDirectory)../plugin/bin/$(Configuration)/fmint_FormInbox.Plugins.*.nupkg" />
+    </ItemGroup>
+    <Error Condition="'@(PluginPackage)' == ''" Text="Build the plug-in package first: dotnet build plugin -c $(Configuration)" />
+    <Copy SourceFiles="@(PluginPackage)" DestinationFiles="$(MSBuildThisFileDirectory)src/pluginpackages/fmint_FormInbox.Plugins/package/fmint_FormInbox.Plugins.nupkg" />
+  </Target>
   <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
   <Import Project="$(PowerAppsTargetsPath)\Microsoft.PowerApps.VisualStudio.Solution.targets" Condition="Exists('$(PowerAppsTargetsPath)\Microsoft.PowerApps.VisualStudio.Solution.targets')" />
 

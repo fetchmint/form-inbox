@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AppModuleSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SiteMapUniqueName>fmint_FormInbox</SiteMapUniqueName>
+  <EnableCollapsibleGroups>False</EnableCollapsibleGroups>
+  <ShowHome>True</ShowHome>
+  <ShowPinned>True</ShowPinned>
+  <ShowRecents>True</ShowRecents>
+  <SiteMap IntroducedVersion="7.0.0.0">
+    <Area Id="forminbox" ShowGroups="true">
+      <Titles>
+        <Title LCID="1033" Title="Form Inbox" />
+      </Titles>
+      <Group Id="inbox">
+        <Titles>
+          <Title LCID="1033" Title="Inbox" />
+        </Titles>
+        <SubArea Id="dashboard" Url="/main.aspx?pagetype=dashboard&amp;id={bbf5fd63-53f3-f111-84e9-000d3a386d34}" Icon="/_imgs/area/18_home.png">
+          <Titles>
+            <Title LCID="1033" Title="Dashboard" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="submissions" Entity="fmint_submission">
+          <Titles>
+            <Title LCID="1033" Title="Submissions" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="configure">
+        <Titles>
+          <Title LCID="1033" Title="Configure" />
+        </Titles>
+        <SubArea Id="webforms" Entity="fmint_webform">
+          <Titles>
+            <Title LCID="1033" Title="Web forms" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="rules" Entity="fmint_rule">
+          <Titles>
+            <Title LCID="1033" Title="Rules" />
+          </Titles>
+        </SubArea>
+      </Group>
+    </Area>
+  </SiteMap>
+  <LocalizedNames>
+    <LocalizedName description="Form Inbox" languagecode="1033" />
+  </LocalizedNames>
+</AppModuleSiteMap>

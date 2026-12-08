@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{3514415b-50f3-f111-84e9-000d3a386d34}" name="Form Inbox Reviewer" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendfmint_Submission" level="Global" />
+    <RolePrivilege name="prvAppendNote" level="Global" />
+    <RolePrivilege name="prvAppendTofmint_Rule" level="Global" />
+    <RolePrivilege name="prvAppendTofmint_Submission" level="Global" />
+    <RolePrivilege name="prvAppendTofmint_WebForm" level="Global" />
+    <RolePrivilege name="prvCreateNote" level="Global" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadfmint_Rule" level="Global" />
+    <RolePrivilege name="prvReadfmint_Submission" level="Global" />
+    <RolePrivilege name="prvReadfmint_WebForm" level="Global" />
+    <RolePrivilege name="prvReadNote" level="Global" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvWritefmint_Submission" level="Global" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

@@ -1,0 +1,18 @@
+<customapi uniquename="fmint_GetSetupStatus">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>0</bindingtype>
+  <description default="Get setup status">
+    <label description="Get setup status" languagecode="1033" />
+  </description>
+  <displayname default="Get setup status">
+    <label description="Get setup status" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>1</isfunction>
+  <isprivate>0</isprivate>
+  <name>Get setup status</name>
+  <plugintypeid>
+    <plugintypeexportkey>18BAB0DDDFC4E7512BB7447E368167D6B11EC2D301FB10B5DA24D5423DB4A5CD</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

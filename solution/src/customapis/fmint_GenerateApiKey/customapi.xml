@@ -1,0 +1,19 @@
+<customapi uniquename="fmint_GenerateApiKey">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>0</bindingtype>
+  <description default="Generate API key">
+    <label description="Generate API key" languagecode="1033" />
+  </description>
+  <displayname default="Generate API key">
+    <label description="Generate API key" languagecode="1033" />
+  </displayname>
+  <executeprivilegename>prvWritefmint_WebForm</executeprivilegename>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>Generate API key</name>
+  <plugintypeid>
+    <plugintypeexportkey>FC65B16A98CAA56DE30B304567F9ADF8502E8950775BE5DF757F5FD327B45B17</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

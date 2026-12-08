@@ -1,2 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="fmint_contact_submission" />
+  <EntityRelationship Name="fmint_rule_submission" />
+  <EntityRelationship Name="fmint_systemuser_submission_convertedby" />
+  <EntityRelationship Name="fmint_team_webform_notify" />
+  <EntityRelationship Name="fmint_webform_rule" />
+  <EntityRelationship Name="fmint_webform_submission" />
+  <EntityRelationship Name="lk_fmint_rule_createdby" />
+  <EntityRelationship Name="lk_fmint_rule_modifiedby" />
+  <EntityRelationship Name="lk_fmint_submission_createdby" />
+  <EntityRelationship Name="lk_fmint_submission_modifiedby" />
+  <EntityRelationship Name="lk_fmint_webform_createdby" />
+  <EntityRelationship Name="lk_fmint_webform_modifiedby" />
+  <EntityRelationship Name="organization_fmint_rule" />
+  <EntityRelationship Name="organization_fmint_submission" />
+  <EntityRelationship Name="organization_fmint_webform" />
+</EntityRelationships>

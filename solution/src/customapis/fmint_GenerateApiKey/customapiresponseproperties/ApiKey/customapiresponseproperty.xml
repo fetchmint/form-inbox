@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="ApiKey">
+  <description default="ApiKey">
+    <label description="ApiKey" languagecode="1033" />
+  </description>
+  <displayname default="ApiKey">
+    <label description="ApiKey" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>fmint_GenerateApiKey.ApiKey</name>
+  <type>10</type>
+</customapiresponseproperty>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{2c0cd464-d6b9-47aa-861a-eaeb5379d952}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="fmint_name" select="1" icon="1" preview="1">
+        <row name="result" id="fmint_ruleid">
+          <cell name="fmint_order" width="70" />
+          <cell name="fmint_name" width="200" />
+          <cell name="fmint_active" width="70" />
+          <cell name="fmint_summary" width="500" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="fmint_rule">
+          <attribute name="fmint_order" />
+          <attribute name="fmint_name" />
+          <attribute name="fmint_active" />
+          <attribute name="fmint_summary" />
+          <attribute name="fmint_ruleid" />
+          <order attribute="fmint_order" />
+          <order attribute="createdon" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.1.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Rules" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

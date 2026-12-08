@@ -1,0 +1,9 @@
+<pluginpackage uniquename="fmint_FormInbox.Plugins">
+  <exportkeyversion>1</exportkeyversion>
+  <iscustomizable>1</iscustomizable>
+  <name>fmint_FormInbox.Plugins</name>
+  <package mimetype="application/octet-stream">fmint_FormInbox.Plugins.nupkg</package>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <version>0.1.0</version>
+</pluginpackage>

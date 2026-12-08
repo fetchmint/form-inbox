@@ -1,0 +1,18 @@
+<customapi uniquename="fmint_TestRule">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>0</bindingtype>
+  <description default="Test rule">
+    <label description="Test rule" languagecode="1033" />
+  </description>
+  <displayname default="Test rule">
+    <label description="Test rule" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>Test rule</name>
+  <plugintypeid>
+    <plugintypeexportkey>853DB2B195D3C433C00D54DCAAEF112E62B2C2329E7D4E342C357BD034E49FA4</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

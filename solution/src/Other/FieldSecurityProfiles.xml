@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FieldSecurityProfiles xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FieldSecurityProfile name="Form Inbox Service" description="Lets the relay's application user read the API key hash." fieldsecurityprofileid="{4f9510af-4ff3-f111-84e9-000d3a386d34}">
+    <FieldPermissions>
+      <FieldPermission>
+        <EntityName>fmint_webform</EntityName>
+        <AttributeName>fmint_apikeyhash</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>0</CanUpdate>
+        <CanCreate>0</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+    </FieldPermissions>
+  </FieldSecurityProfile>
+</FieldSecurityProfiles>

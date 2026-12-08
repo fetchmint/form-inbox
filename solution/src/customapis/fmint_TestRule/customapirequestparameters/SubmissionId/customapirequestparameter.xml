@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="SubmissionId">
+  <description default="SubmissionId">
+    <label description="SubmissionId" languagecode="1033" />
+  </description>
+  <displayname default="SubmissionId">
+    <label description="SubmissionId" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>fmint_TestRule.SubmissionId</name>
+  <type>12</type>
+</customapirequestparameter>

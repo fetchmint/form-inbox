@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8f30eee0-cec4-4e22-a114-67644a3b5583}</formid>
+    <IntroducedVersion>0.1.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="3cf3817c7b73" id="{d3e7f476-8a43-41a7-8dc7-b9ca14b92f4b}" expanded="true" showlabel="true">
+          <labels>
+            <label description="" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="066bf3cd273c" showlabel="true" showbar="false" id="{3ca5b8b9-b155-477b-b481-0c3f105583dc}" columns="1">
+                  <labels>
+                    <label description="" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{904bc644-3f80-4ec4-b03e-0e74b4d8506c}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="fmint_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="fmint_name" uniqueid="{87ed0f04-2b83-4c8a-9acf-916e9e117799}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{acee0353-a36e-4f13-a35e-68c8b8b5c56e}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="fmint_webformid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="fmint_webformid" uniqueid="{07be8c5a-aa33-45ef-956f-65cd5f1fd960}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3a572efe-0d6e-412b-ab03-c04a48b0bf07}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="fmint_order" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="fmint_order" uniqueid="{f135cf84-0cd5-4a4e-a01d-390144d21df0}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f62c8ee8-8876-4c66-8d1a-e2541888ddae}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="fmint_active" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="fmint_active" uniqueid="{83b71855-7ef6-420f-97cb-526aca674709}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d92058cd-4254-4d33-927b-b145413b9233}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="fmint_summary" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="fmint_summary" uniqueid="{c0b3550b-8016-4a18-b871-de47fca43cd9}" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="990c3f82d352" showlabel="true" showbar="false" id="{5440c927-f13e-4ce5-bfa3-71f1435320a9}" columns="1">
+                  <labels>
+                    <label description="" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{29db97d2-337b-4f14-950f-8bb6dadfcd14}" rowspan="20" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="fmint_definition" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="fmint_definition" uniqueid="{17e44161-284a-47e9-a750-2c79101fbfa0}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <controlDescriptions>
+        <controlDescription forControl="{17e44161-284a-47e9-a750-2c79101fbfa0}">
+          <customControl id="{E0DECE4B-6FC8-4A8F-A065-082708572369}">
+            <parameters>
+              <datafieldname>fmint_definition</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="fmint_FormInbox.RuleDesigner">
+            <parameters>
+              <definition type="Multiple">fmint_definition</definition>
+              <webForm type="Lookup.Simple">fmint_webformid</webForm>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="fmint_FormInbox.RuleDesigner">
+            <parameters>
+              <definition type="Multiple">fmint_definition</definition>
+              <webForm type="Lookup.Simple">fmint_webformid</webForm>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="fmint_FormInbox.RuleDesigner">
+            <parameters>
+              <definition type="Multiple">fmint_definition</definition>
+              <webForm type="Lookup.Simple">fmint_webformid</webForm>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+      <header id="{b324c7b7-5053-43ea-9d42-88d88e0be7a0}">
+        <rows />
+      </header>
+      <footer id="{7f1c4f22-6835-4cb6-85e3-8878c1fcada6}">
+        <rows />
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
