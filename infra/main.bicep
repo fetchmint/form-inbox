@@ -204,7 +204,7 @@ resource actionGroup 'Microsoft.Insights/actionGroups@2023-01-01' = {
   }
 }
 
-// One alert: the relay logged an error (e.g. SubmissionGaveUp, SubmissionPermanentFailure, IntakeStorageFailed).
+// One alert: the relay logged one of its own error events (see relay/Log.cs), not every host-level failure.
 resource relayErrors 'Microsoft.Insights/scheduledQueryRules@2023-12-01' = {
   name: '${name}-relay-errors'
   location: location
@@ -220,7 +220,7 @@ resource relayErrors 'Microsoft.Insights/scheduledQueryRules@2023-12-01' = {
     criteria: {
       allOf: [
         {
-          query: 'traces | where severityLevel >= 3'
+          query: 'traces | where severityLevel >= 3 and message has_any ("SubmissionGaveUp", "SubmissionPermanentFailure", "IntakeStorageFailed", "WebFormLookupFailed", "PointerInvalid")'
           timeAggregation: 'Count'
           operator: 'GreaterThan'
           threshold: 0
