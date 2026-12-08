@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      azure: { patterns: ["Azure.*", "Microsoft.Azure.*"] }
+  - package-ecosystem: npm
+    directory: /pcf
+    schedule: { interval: weekly }
+    ignore:
+      # Platform libraries are pinned to what Dataverse supports.
+      - dependency-name: react
+      - dependency-name: react-dom
+      - dependency-name: "@types/react"
+      - dependency-name: "@types/react-dom"
+      - dependency-name: "@fluentui/react-components"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

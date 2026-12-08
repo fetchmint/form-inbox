@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    services:
+      azurite:
+        image: mcr.microsoft.com/azure-storage/azurite:3.38.0
+        ports:
+          - 10400:10000
+          - 10401:10001
+          - 10402:10002
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: pcf/package-lock.json
+
+      - name: Build and test .NET
+        run: |
+          dotnet build FormInbox.slnx -c Release
+          dotnet test --solution FormInbox.slnx -c Release --no-build
+        env:
+          FORMINBOX_AZURITE: "1"
+
+      - name: Plug-in package contains the core engine
+        run: tests/scripts/check-plugin-package.sh
+
+      - name: Code components
+        working-directory: pcf
+        run: |
+          npm ci
+          npm run build
+
+      - name: Solution (managed and unmanaged)
+        run: dotnet build solution/FormInbox.cdsproj -c Release
