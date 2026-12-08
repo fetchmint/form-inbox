@@ -294,7 +294,7 @@ namespace FormInbox.Core.Engine
 
                 if (m.Constant != null)
                 {
-                    var converted = ValueConverter.Convert(column, new[] { m.Constant }, "en-US", m.Choices, m.Invert);
+                    var converted = ValueConverter.Convert(column, new[] { m.Constant }, ValueConverter.Constant, m.Choices, m.Invert);
                     if (!converted.Ok) issues.Add(new Issue(at, converted.Error!));
                 }
             }

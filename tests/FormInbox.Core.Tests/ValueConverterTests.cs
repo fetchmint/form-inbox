@@ -47,6 +47,7 @@ public class ValueConverterTests
     [InlineData("1.234,50", "nl-BE", "1234.50")]
     [InlineData("€ 12,5", "fr-BE", "12.50")]
     [InlineData("1,234.50", "en-US", "1234.50")]
+    [InlineData("1.500", "nl-BE", "1500")]       // thousands, not 1.5
     public void Reads_decimal_commas_and_points(string text, string locale, string expected)
     {
         var result = ValueConverter.Convert(Amount, [text], locale);
@@ -54,11 +55,37 @@ public class ValueConverterTests
         Assert.Equal(decimal.Parse(expected, System.Globalization.CultureInfo.InvariantCulture), ((MoneyValue)result.Value!).Value);
     }
 
+    [Theory]
+    [InlineData("1.2.3", "nl-BE")]
+    [InlineData("1,5,0", "en-US")]
+    [InlineData("12,5", "en-US")]
+    public void Refuses_numbers_it_would_have_to_guess(string text, string locale)
+    {
+        Assert.False(ValueConverter.Convert(Amount, [text], locale).Ok);
+    }
+
+    [Fact]
+    public void Fixed_values_in_a_rule_only_accept_plain_numbers_and_iso_dates()
+    {
+        Assert.Equal(12.5m, ((MoneyValue)ValueConverter.Convert(Amount, ["12.5"], ValueConverter.Constant).Value!).Value);
+        Assert.False(ValueConverter.Convert(Amount, ["12,5"], ValueConverter.Constant).Ok);
+        Assert.False(ValueConverter.Convert(DateOnly, ["14/03/2026"], ValueConverter.Constant).Ok);
+    }
+
+    [Fact]
+    public void A_choice_value_map_is_exclusive()
+    {
+        var map = new Dictionary<string, int> { ["single"] = 100000000 };
+        Assert.False(ValueConverter.Convert(Kayak, ["Double kayak"], "nl-BE", map).Ok);
+        Assert.False(ValueConverter.Convert(Kayak, ["100000001"], "nl-BE", map).Ok);
+    }
+
     [Fact]
     public void Maps_choices_by_mapped_value_then_by_label()
     {
         var map = new Dictionary<string, int> { ["double"] = 100000001 };
         Assert.Equal(100000001, ((ChoiceValue)ValueConverter.Convert(Kayak, ["double"], "nl-BE", map).Value!).Value);
+        // Without a map: the option's label (or number).
         Assert.Equal(100000000, ((ChoiceValue)ValueConverter.Convert(Kayak, ["single kayak"], "nl-BE").Value!).Value);
     }
 
@@ -66,7 +93,7 @@ public class ValueConverterTests
     public void Rejects_an_invalid_choice_value_and_lists_the_choices()
     {
         var result = ValueConverter.Convert(Kayak, ["triple"], "nl-BE", new Dictionary<string, int> { ["double"] = 100000001 });
-        Assert.Equal("Column Kayak type has no choice for 'triple'. Choices: Single kayak, Double kayak.", result.Error);
+        Assert.Equal("Column Kayak type has no mapped choice for 'triple'. Mapped values: double.", result.Error);
     }
 
     [Theory]

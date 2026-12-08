@@ -78,3 +78,30 @@ public class ConverterTests
         public void Complete(Guid submissionId, ConversionResult result) => org.Complete(submissionId, result);
     }
 }
+
+public class StatusTransitionTests
+{
+    [Theory]
+    [InlineData(SubmissionStatus.Converted, SubmissionStatus.New, false)]       // Process again on a stale form
+    [InlineData(SubmissionStatus.Converted, SubmissionStatus.Spam, false)]
+    [InlineData(SubmissionStatus.Failed, SubmissionStatus.Converted, false)]    // only ConvertSubmission converts
+    [InlineData(SubmissionStatus.New, SubmissionStatus.Converting, false)]
+    [InlineData(SubmissionStatus.Receiving, SubmissionStatus.New, true)]        // relay
+    [InlineData(SubmissionStatus.New, SubmissionStatus.Failed, true)]           // async plug-in after a rollback
+    [InlineData(SubmissionStatus.NeedsAttention, SubmissionStatus.New, true)]   // Process again
+    [InlineData(SubmissionStatus.Spam, SubmissionStatus.New, true)]
+    [InlineData(SubmissionStatus.New, SubmissionStatus.Spam, true)]             // Mark as spam
+    public void People_and_the_relay_can_only_make_safe_changes(int from, int to, bool allowed)
+    {
+        Assert.Equal(allowed, SubmissionStatus.CanChange(from, to, byConverter: false));
+    }
+
+    [Fact]
+    public void Only_the_converter_claims_and_finishes()
+    {
+        Assert.True(SubmissionStatus.CanChange(SubmissionStatus.Failed, SubmissionStatus.Converting, byConverter: true));
+        Assert.True(SubmissionStatus.CanChange(SubmissionStatus.Converting, SubmissionStatus.Converted, byConverter: true));
+        Assert.False(SubmissionStatus.CanChange(SubmissionStatus.Converted, SubmissionStatus.Converting, byConverter: true));
+        Assert.False(SubmissionStatus.CanChange(SubmissionStatus.Spam, SubmissionStatus.Converting, byConverter: true));
+    }
+}

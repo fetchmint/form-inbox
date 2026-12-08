@@ -347,7 +347,7 @@ namespace FormInbox.Core.Engine
                 }
 
                 var values = m.Constant != null ? new[] { m.Constant } : submission.Payload.Values(m.Field);
-                var locale = m.Constant != null ? "en-US" : submission.Locale;
+                var locale = m.Constant != null ? ValueConverter.Constant : submission.Locale;
                 var converted = ValueConverter.Convert(column, values, locale, m.Choices, m.Invert);
                 if (!converted.Ok) return Problem(SubmissionStatus.Failed, converted.Error!);
                 if (converted.IsEmpty)

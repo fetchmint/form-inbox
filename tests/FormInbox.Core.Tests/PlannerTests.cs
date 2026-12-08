@@ -83,7 +83,7 @@ public class PlannerTests
         var result = Evaluate(Rules.Kayak(), Rules.KayakSubmission(f => f["kayak"] = ["triple"]));
 
         Assert.Equal(SubmissionStatus.Failed, result.Status);
-        Assert.StartsWith("Column Kayak type has no choice for 'triple'.", result.Outcome);
+        Assert.StartsWith("Column Kayak type has no mapped choice for 'triple'.", result.Outcome);
     }
 
     [Fact]

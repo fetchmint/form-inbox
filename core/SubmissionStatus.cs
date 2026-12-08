@@ -14,6 +14,25 @@ namespace FormInbox.Core
         /// <summary>Statuses ConvertSubmission may claim.</summary>
         public static bool IsClaimable(int status) => status == New || status == NeedsAttention || status == Failed;
 
+        /// <summary>
+        /// Status changes people, the relay and the plug-ins may make. Only ConvertSubmission may claim (→ Converting)
+        /// or finish a conversion, and nothing leaves Converted: that is what prevents a second conversion.
+        /// </summary>
+        public static bool CanChange(int from, int to, bool byConverter)
+        {
+            if (from == to) return true;
+            if (byConverter) return from == Converting || (IsClaimable(from) && to == Converting);
+            switch (from)
+            {
+                case Receiving: return to == New || to == NeedsAttention || to == Spam;
+                case New: return to == Spam || to == Failed;
+                case NeedsAttention:
+                case Failed: return to == New || to == Spam;
+                case Spam: return to == New;
+                default: return false; // Converting and Converted
+            }
+        }
+
         public static bool IsFinal(int status) => status == Converted || status == Spam || status == Failed || status == NeedsAttention;
 
         public static string Label(int status)

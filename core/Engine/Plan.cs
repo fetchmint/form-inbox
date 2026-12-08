@@ -15,8 +15,6 @@ namespace FormInbox.Core.Engine
         public string? AttachmentTarget { get; set; }
 
         public IEnumerable<PlannedRecord> Records => new[] { Account, Contact, Main }.Where(r => r != null).Select(r => r!);
-
-        public bool CreatesSomething => Records.Any(r => r.IsNew);
     }
 
     public sealed class PlannedRecord

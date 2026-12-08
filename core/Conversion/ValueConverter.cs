@@ -32,6 +32,9 @@ namespace FormInbox.Core.Conversion
     {
         public const string DefaultLocale = "nl-BE";
 
+        /// <summary>Pseudo-locale for fixed values typed into a rule: only <c>12.5</c> and <c>2026-03-14</c> are accepted.</summary>
+        public const string Constant = "constant";
+
         private static readonly HashSet<string> TrueWords = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "on", "yes", "ja", "oui", "1", "true", "y", "j" };
         private static readonly HashSet<string> FalseWords = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "off", "no", "nee", "non", "0", "false", "n" };
 
@@ -173,7 +176,8 @@ namespace FormInbox.Core.Conversion
 
         private static Converted ToChoice(ColumnInfo column, string value, IDictionary<string, int>? choices)
         {
-            if (choices != null)
+            // With a value map, only mapped values are accepted: a visitor can't pick an option the map leaves out.
+            if (choices != null && choices.Count > 0)
             {
                 foreach (var pair in choices)
                 {
@@ -184,6 +188,7 @@ namespace FormInbox.Core.Conversion
                             : Converted.Fail($"Column {column.Label} has no choice with value {pair.Value}.");
                     }
                 }
+                return Converted.Fail($"Column {column.Label} has no mapped choice for {Quote(value)}. Mapped values: {string.Join(", ", choices.Keys)}.");
             }
 
             var byLabel = column.Options.FirstOrDefault(o => string.Equals(o.Label.Trim(), value, StringComparison.OrdinalIgnoreCase));
@@ -198,25 +203,40 @@ namespace FormInbox.Core.Conversion
             return Converted.Fail($"Column {column.Label} has no choice for {Quote(value)}. Choices: {labels}.");
         }
 
-        /// <summary>Parses <c>12.5</c> (HTML number input) or a locale number such as <c>1.234,50</c> for nl-BE.</summary>
+        /// <summary>
+        /// Parses a number. Comma-decimal locales (nl-BE): <c>12,50</c>, <c>1.234,50</c> and <c>1.500</c> (thousands);
+        /// point-decimal locales: <c>1,234.50</c>. Otherwise a plain <c>12.5</c> as HTML number inputs send it.
+        /// Anything else (<c>1.2.3</c>, <c>1,5,0</c>) is refused rather than guessed.
+        /// </summary>
         public static decimal? ParseNumber(string text, string? locale)
         {
             var value = Regex.Replace(text.Trim(), @"[\s\u00A0\u202F€$£]", "");
             if (value.Length == 0) return null;
 
-            if (!PlainNumber.IsMatch(value))
+            if (locale != Constant)
             {
-                var separator = DecimalSeparator(locale);
-                var thousands = separator == "," ? "." : ",";
-                value = value.Replace(thousands, "");
-                if (separator == ",") value = value.Replace(",", ".");
-                if (!PlainNumber.IsMatch(value)) return null;
+                var comma = DecimalSeparator(locale) == ",";
+                var grouped = comma ? GroupedComma : GroupedPoint;
+                var localDecimal = comma ? CommaDecimal : null;
+                if (grouped.IsMatch(value))
+                {
+                    value = comma ? value.Replace(".", "").Replace(",", ".") : value.Replace(",", "");
+                }
+                else if (localDecimal != null && localDecimal.IsMatch(value))
+                {
+                    value = value.Replace(",", ".");
+                }
             }
 
+            if (!PlainNumber.IsMatch(value)) return null;
             return decimal.TryParse(value, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var number)
                 ? number
                 : (decimal?)null;
         }
+
+        private static readonly Regex GroupedComma = new Regex(@"^[+-]?\d{1,3}(\.\d{3})+(,\d+)?$", RegexOptions.CultureInvariant);
+        private static readonly Regex GroupedPoint = new Regex(@"^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$", RegexOptions.CultureInvariant);
+        private static readonly Regex CommaDecimal = new Regex(@"^[+-]?\d+,\d+$", RegexOptions.CultureInvariant);
 
         /// <summary>Parses ISO dates first, then <c>dd/mm/yyyy</c> (or <c>mm/dd/yyyy</c> for month-first locales).</summary>
         public static DateTime? ParseDate(string text, string? locale)
@@ -228,6 +248,7 @@ namespace FormInbox.Core.Conversion
                 return offset.UtcDateTime;
             }
 
+            if (locale == Constant) return null;
             var dayFirst = !IsMonthFirst(locale);
             var formats = new List<string>();
             foreach (var separator in new[] { "/", "-", "." })
