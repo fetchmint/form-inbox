@@ -1,0 +1,71 @@
+name: release
+
+# Untested until the repository is published: builds the release assets for a version tag,
+# attests them and creates a draft GitHub release.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: pcf/package-lock.json
+
+      - name: Version matches the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          grep -q "<Version>$version</Version>" Directory.Build.props
+          grep -q "<Version>$version.0</Version>" solution/src/Other/Solution.xml
+          grep -q "releases/download/v$version/released-package.zip" infra/main.bicep
+
+      - name: Test
+        run: dotnet test --solution FormInbox.slnx -c Release
+
+      - name: Solution (managed)
+        run: |
+          (cd pcf && npm ci)
+          dotnet build solution/FormInbox.cdsproj -c Release
+          tests/scripts/check-plugin-package.sh
+
+      - name: Relay package
+        run: |
+          dotnet publish relay -c Release -o out/relay
+          (cd out/relay && zip -qr ../../released-package.zip .)
+
+      - name: Assets
+        run: |
+          mkdir -p dist
+          cp solution/bin/Release/FormInbox_managed.zip released-package.zip infra/azuredeploy.json dist/
+          (cd dist && sha256sum * > SHA256SUMS)
+
+      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: dist/sbom.cdx.json
+          upload-artifact: false
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+
+      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        with:
+          draft: true
+          files: dist/*
