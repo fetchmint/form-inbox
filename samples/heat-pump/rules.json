@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Honeypot",
+    "order": 1,
+    "definition": {
+      "schemaVersion": 1,
+      "when": [ { "type": "field", "field": "website", "op": "notEmpty" } ],
+      "spam": true
+    }
+  },
+  {
+    "name": "Service request",
+    "order": 2,
+    "definition": {
+      "schemaVersion": 1,
+      "when": [ { "type": "field", "field": "email", "op": "notEmpty" } ],
+      "contact": {
+        "emailField": "email",
+        "alsoMatch": "none",
+        "phoneField": "phone",
+        "mappings": [
+          { "column": "firstname", "field": "first_name" },
+          { "column": "lastname", "field": "last_name" }
+        ]
+      },
+      "account": { "useContactParent": true, "nameField": "company", "create": true },
+      "main": {
+        "table": "incident",
+        "mappings": [
+          { "column": "title", "field": "problem" },
+          { "column": "description", "field": "details" },
+          { "column": "customerid", "lookup": "contact" },
+          { "column": "caseorigincode", "constant": "Web" }
+        ]
+      },
+      "attachments": true,
+      "finish": "convert"
+    }
+  }
+]

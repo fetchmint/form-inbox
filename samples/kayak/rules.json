@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Honeypot",
+    "order": 1,
+    "definition": {
+      "schemaVersion": 1,
+      "when": [ { "type": "field", "field": "website", "op": "notEmpty" } ],
+      "spam": true
+    }
+  },
+  {
+    "name": "Kayak booking",
+    "order": 2,
+    "definition": {
+      "schemaVersion": 1,
+      "when": [
+        { "type": "field", "field": "email", "op": "notEmpty" },
+        { "type": "field", "field": "kayak", "op": "isOneOf", "values": [ "single", "double" ] }
+      ],
+      "contact": {
+        "emailField": "email",
+        "alsoMatch": "none",
+        "phoneField": "phone",
+        "mappings": [
+          { "column": "firstname", "field": "first_name" },
+          { "column": "lastname", "field": "last_name" },
+          { "column": "donotbulkemail", "field": "newsletter", "invert": true }
+        ]
+      },
+      "main": {
+        "table": "kyk_kayakrental",
+        "mappings": [
+          { "column": "kyk_name", "field": "last_name" },
+          { "column": "kyk_startdate", "field": "date" },
+          { "column": "kyk_kayaktype", "field": "kayak", "choices": { "single": 100000000, "double": 100000001 } },
+          { "column": "kyk_people", "field": "people" },
+          { "column": "kyk_customer", "lookup": "contact" }
+        ]
+      },
+      "attachments": true,
+      "finish": "convert"
+    }
+  }
+]

@@ -12,6 +12,10 @@
     <Using Include="Xunit" />
   </ItemGroup>
   <ItemGroup>
+    <!-- The in-memory Dataverse of the core tests, for the end-to-end sample tests. -->
+    <Compile Include="..\FormInbox.Core.Tests\FakeOrg.cs" Link="FakeOrg.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\relay/FormInbox.Relay.csproj" />
   </ItemGroup>
 </Project>

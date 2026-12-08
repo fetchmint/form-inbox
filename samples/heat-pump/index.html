@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service request — Northwind Heat Pumps</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main>
+    <h1>Request a service visit</h1>
+    <p>Tell us what's wrong with your heat pump. A photo of the display or the type plate helps.</p>
+
+    <!-- Replace FORM_KEY with the web form's form key (Web form → Copy sample HTML). -->
+    <form action="http://localhost:8400/f/FORM_KEY" method="post" enctype="multipart/form-data">
+      <label>First name <input name="first_name" autocomplete="given-name" required></label>
+      <label>Last name <input name="last_name" autocomplete="family-name" required></label>
+      <label>Email <input type="email" name="email" autocomplete="email" required></label>
+      <label>Phone <input type="tel" name="phone" autocomplete="tel"></label>
+      <label>Company (if any) <input name="company" autocomplete="organization"></label>
+      <label>What's the problem?
+        <select name="problem" required>
+          <option>No heating</option>
+          <option>Strange noise</option>
+          <option>Error code on the display</option>
+          <option>Yearly maintenance</option>
+        </select>
+      </label>
+      <label>Details <textarea name="details" rows="5"></textarea></label>
+      <label>Preferred date <input type="date" name="preferred_date"></label>
+      <label>Photo (jpg or png) <input type="file" name="photo" accept=".jpg,.jpeg,.png"></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
+      <button type="submit">Send request</button>
+    </form>
+  </main>
+</body>
+</html>

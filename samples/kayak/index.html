@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kajak huren — Leie Kajaks</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main>
+    <h1>Kajak huren</h1>
+    <p>Kies een datum en een kajak. We bevestigen je boeking binnen de dag.</p>
+
+    <!-- Replace RELAY_URL and FORM_KEY with the web form's values (Web form → Copy sample HTML). -->
+    <form action="http://localhost:8400/f/FORM_KEY" method="post" enctype="multipart/form-data">
+      <label>Voornaam <input name="first_name" autocomplete="given-name" required></label>
+      <label>Achternaam <input name="last_name" autocomplete="family-name" required></label>
+      <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
+      <label>Telefoon <input type="tel" name="phone" autocomplete="tel"></label>
+      <label>Datum (dd/mm/jjjj) <input name="date" placeholder="14/03/2026" pattern="\d{1,2}/\d{1,2}/\d{4}" required></label>
+      <label>Kajak
+        <select name="kayak" required>
+          <option value="single">Eénpersoonskajak</option>
+          <option value="double">Tweepersoonskajak</option>
+        </select>
+      </label>
+      <label>Aantal personen <input type="number" name="people" min="1" max="10" value="1"></label>
+      <label>Bevestiging van je vereniging of school (pdf, optioneel) <input type="file" name="booking" accept=".pdf"></label>
+      <label class="check"><input type="checkbox" name="newsletter"> Stuur me de nieuwsbrief (optioneel)</label>
+      <input type="hidden" name="consent_version" value="privacy-2026-01">
+      <!-- Honeypot: people never see or fill this field. A Spam rule catches scripts that do. -->
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
+      <button type="submit">Boek</button>
+    </form>
+  </main>
+</body>
+</html>
