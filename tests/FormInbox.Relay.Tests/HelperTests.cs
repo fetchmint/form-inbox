@@ -58,3 +58,24 @@ public sealed class HelperTests
         Assert.False(FileTypes.Matches(".txt", [0x68, 0x00, 0x69]));
     }
 }
+
+public class WebFormCacheTests
+{
+    [Fact]
+    public async Task Random_key_floods_are_capped_per_minute()
+    {
+        await using var relay = await TestRelay.StartAsync();
+        var cache = new FormInbox.Relay.Intake.WebFormCache(
+            new FormInbox.Relay.Dataverse.DataverseClient(new HttpClient(relay.Dataverse), new FakeCredential(),
+                new FormInbox.Relay.Dataverse.DataverseOptions { Url = new Uri("https://contoso.crm4.dynamics.com"), Delay = (_, _) => Task.CompletedTask },
+                relay.Logs.CreateLogger<FormInbox.Relay.Dataverse.DataverseClient>()),
+            relay.Time);
+
+        Assert.NotNull(await cache.GetAsync(TestRelay.FormKey, CancellationToken.None));
+        for (var i = 0; i < 200; i++) await cache.GetAsync($"random{i}", CancellationToken.None);
+        var queries = relay.Dataverse.Requests.Count;
+
+        Assert.True(queries <= 120, $"{queries} Dataverse queries");
+        Assert.NotNull(await cache.GetAsync(TestRelay.FormKey, CancellationToken.None)); // the real form is still cached
+    }
+}

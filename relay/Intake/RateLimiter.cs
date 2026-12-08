@@ -22,8 +22,7 @@ public sealed class RateLimiter(RelayStorage storage, TimeProvider time)
         var now = time.GetUtcNow();
         var window = now.ToUnixTimeSeconds() / (long)Window.TotalSeconds;
         var hash = Hash(await storage.GetSaltAsync(ct), webFormId, clientIp);
-        var expires = DateTimeOffset.FromUnixTimeSeconds((window + 1) * (long)Window.TotalSeconds);
-        return await IncrementAsync(webFormId, $"ip-{hash}-{window}", expires, ct) <= limit;
+        return await IncrementAsync(webFormId, $"ip-{hash}-{window}", ct) <= limit;
     }
 
     /// <summary>Counts a direct post against the form's daily cap (UTC day); false when it's over.</summary>
@@ -31,7 +30,7 @@ public sealed class RateLimiter(RelayStorage storage, TimeProvider time)
     {
         var now = time.GetUtcNow();
         var day = now.UtcDateTime.ToString("yyyyMMdd", CultureInfo.InvariantCulture);
-        return await IncrementAsync(webFormId, $"day-{day}", new DateTimeOffset(now.UtcDateTime.Date.AddDays(1), TimeSpan.Zero), ct) <= cap;
+        return await IncrementAsync(webFormId, $"day-{day}", ct) <= cap;
     }
 
     private static string Hash(byte[] salt, Guid webFormId, string clientIp)
@@ -40,7 +39,7 @@ public sealed class RateLimiter(RelayStorage storage, TimeProvider time)
         return Convert.ToHexStringLower(SHA256.HashData([.. salt, .. input]));
     }
 
-    private async Task<int> IncrementAsync(Guid webFormId, string rowKey, DateTimeOffset expires, CancellationToken ct)
+    private async Task<int> IncrementAsync(Guid webFormId, string rowKey, CancellationToken ct)
     {
         await storage.EnsureCreatedAsync(ct);
         var table = storage.RateLimits;
@@ -52,7 +51,7 @@ public sealed class RateLimiter(RelayStorage storage, TimeProvider time)
             {
                 if (!existing.HasValue || existing.Value is null)
                 {
-                    await table.AddEntityAsync(new TableEntity(partition, rowKey) { ["Count"] = 1, ["ExpiresOn"] = expires }, ct);
+                    await table.AddEntityAsync(new TableEntity(partition, rowKey) { ["Count"] = 1 }, ct);
                     return 1;
                 }
 

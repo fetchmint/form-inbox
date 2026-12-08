@@ -65,7 +65,12 @@ public sealed partial class WebFormCache(DataverseClient dataverse, TimeProvider
 {
     public static readonly TimeSpan Lifetime = TimeSpan.FromSeconds(60);
     private const int MaxEntries = 1000;
+    // Lookups for keys not in the cache, per instance per minute: random-key floods can't use up the Dataverse request budget.
+    private const int MaxLookupsPerMinute = 120;
     private readonly ConcurrentDictionary<string, Entry> entries = new(StringComparer.Ordinal);
+    private readonly object gate = new();
+    private DateTimeOffset window;
+    private int lookups;
 
     private sealed record Entry(WebForm? Form, DateTimeOffset Expires);
 
@@ -77,6 +82,7 @@ public sealed partial class WebFormCache(DataverseClient dataverse, TimeProvider
         if (!KeyPattern().IsMatch(formKey)) return null;
         var now = time.GetUtcNow();
         if (entries.TryGetValue(formKey, out var cached) && cached.Expires > now) return cached.Form;
+        if (!TryCountLookup(now)) return cached?.Form; // over budget: a stale known form still works, unknown keys get 404
 
         var filter = $"fmint_formkey eq {OData.Literal(formKey)} and statecode eq 0";
         var rows = await dataverse.QueryAsync($"{OData.Name(Schema.WebForms)}?$select={WebForm.Columns}&$filter={Uri.EscapeDataString(filter)}", ct);
@@ -84,8 +90,25 @@ public sealed partial class WebFormCache(DataverseClient dataverse, TimeProvider
         var row = rows.FirstOrDefault(r => string.Equals((string?)r["fmint_formkey"], formKey, StringComparison.Ordinal));
         var form = row is null ? null : WebForm.FromRow(row);
 
-        if (entries.Count >= MaxEntries) entries.Clear(); // keeps random-key floods from growing memory
+        if (entries.Count >= MaxEntries)
+        {
+            // Keeps random-key floods from growing memory, without forgetting the real forms.
+            foreach (var entry in entries.Where(e => e.Value.Form is null || e.Value.Expires <= now)) entries.TryRemove(entry.Key, out _);
+        }
         entries[formKey] = new Entry(form, now + Lifetime);
         return form;
+    }
+
+    private bool TryCountLookup(DateTimeOffset now)
+    {
+        lock (gate)
+        {
+            if (now - window >= TimeSpan.FromMinutes(1))
+            {
+                window = now;
+                lookups = 0;
+            }
+            return ++lookups <= MaxLookupsPerMinute;
+        }
     }
 }

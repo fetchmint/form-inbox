@@ -159,7 +159,7 @@ public sealed class WorkerTests
     }
 
     [Fact]
-    public async Task A_refused_attachment_puts_the_submission_in_needs_attention_and_keeps_the_blobs()
+    public async Task A_refused_attachment_puts_the_submission_in_needs_attention_and_files_it()
     {
         await using var relay = await TestRelay.StartAsync();
         var message = await SubmitAsync(relay);
@@ -176,7 +176,7 @@ public sealed class WorkerTests
         var outcome = (string)submission["fmint_outcome"]!;
         Assert.Contains("quote.pdf", outcome);
         Assert.Contains("larger than the maximum size", outcome);
-        Assert.NotEmpty(await relay.BlobNamesAsync());
+        Assert.Empty(await relay.BlobNamesAsync()); // filed: a later delete must not be undone by the sweeper
         Assert.Contains(relay.Logs.Entries, e => e.EventName == "SubmissionPermanentFailure" && e.Level == LogLevel.Error);
         Assert.DoesNotContain(relay.Logs.Entries, e => e.Message.Contains("quote.pdf", StringComparison.Ordinal));
     }

@@ -50,8 +50,8 @@ internal static partial class Log
     [LoggerMessage(2008, LogLevel.Warning, "SubmissionMissing {SubmissionId} stage {Stage}", EventName = "SubmissionMissing")]
     public static partial void SubmissionMissing(this ILogger logger, Guid submissionId, string stage);
 
-    [LoggerMessage(2009, LogLevel.Information, "SubmissionCompleted {SubmissionId} status {Status} blobs deleted {BlobsDeleted}", EventName = "SubmissionCompleted")]
-    public static partial void SubmissionCompleted(this ILogger logger, Guid submissionId, int status, bool blobsDeleted);
+    [LoggerMessage(2009, LogLevel.Information, "SubmissionCompleted {SubmissionId} status {Status}", EventName = "SubmissionCompleted")]
+    public static partial void SubmissionCompleted(this ILogger logger, Guid submissionId, int status);
 
     // Sweeper
     [LoggerMessage(3001, LogLevel.Warning, "SweepRequeued {SubmissionId} age {AgeHours} h", EventName = "SweepRequeued")]

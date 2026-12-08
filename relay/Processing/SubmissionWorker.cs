@@ -63,10 +63,10 @@ public sealed class SubmissionWorker(RelayStorage storage, DataverseClient datav
 
         await UpdateKnownFieldsAsync(envelope.WebFormId, payload, ct);
 
-        // Needs attention keeps the blobs (the lifecycle rule removes them after 14 days), so a refused file can be recovered.
-        var delete = status != SubmissionStatus.NeedsAttention;
-        if (delete) await storage.DeleteSubmissionAsync(id, ct);
-        logger.SubmissionCompleted(id, status.Value, delete);
+        // Filed: the raw copy goes, whatever the status. (Keeping it would let the sweeper re-create a submission
+        // that someone deleted on purpose, e.g. for an erasure request.)
+        await storage.DeleteSubmissionAsync(id, ct);
+        logger.SubmissionCompleted(id, status.Value);
     }
 
     /// <summary>Creates the Submission as Receiving (create-only). Returns its current status, or null when it can't be filed.</summary>
@@ -128,8 +128,7 @@ public sealed class SubmissionWorker(RelayStorage storage, DataverseClient datav
             catch (DataverseException ex) when (!ex.IsTransient)
             {
                 logger.SubmissionPermanentFailure(id, "attachment", ex.StatusCode ?? 0, ex.ErrorCode ?? "");
-                return $"Dataverse refused {label} (HTTP {ex.StatusCode}): {ex.Detail ?? "no details"}. " +
-                       "The original file is kept in the relay's storage for 14 days after it was received.";
+                return $"Dataverse refused {label} (HTTP {ex.StatusCode}): {ex.Detail ?? "no details"}. Ask the sender for the file again.";
             }
         }
 
@@ -207,6 +206,11 @@ public sealed class SubmissionWorker(RelayStorage storage, DataverseClient datav
             ["fmint_relayversion"] = RelayInfo.Version,
         };
         if (outcome is not null) body["fmint_outcome"] = Truncate(outcome, MaxOutcomeLength);
+        // Created straight into Needs attention: no status change triggers the plug-in, so stamp retention here.
+        if (status == SubmissionStatus.NeedsAttention)
+        {
+            body["fmint_deleteafter"] = envelope.ReceivedOn.UtcDateTime.Date.AddDays(Retention.OtherDays).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        }
         return body;
     }
 

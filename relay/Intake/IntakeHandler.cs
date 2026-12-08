@@ -57,7 +57,7 @@ public sealed class IntakeHandler(WebFormCache forms, RateLimiter limiter, Relay
         var limited = await CheckRateAsync(request, form, ct);
         if (limited is { } rejection) return Reject(form, api: false, rejection);
 
-        var outcome = await StoreAsync(request, form, contentType!, Guid.NewGuid(), SubmissionSource.Direct, ct);
+        var outcome = await StoreAsync(request, form, contentType!, Guid.NewGuid(), SubmissionSource.Direct, idempotent: false, ct);
         if (outcome is { } failed) return Reject(form, api: false, failed);
 
         return Origins.IsAllowed(form.ThankYouUrl, form.AllowedOrigins) ? RelayResult.SeeOther(form.ThankYouUrl!) : Pages.ThankYou();
@@ -91,7 +91,7 @@ public sealed class IntakeHandler(WebFormCache forms, RateLimiter limiter, Relay
             }
         }
 
-        var outcome = await StoreAsync(request, form, contentType!, submissionId, SubmissionSource.Api, ct);
+        var outcome = await StoreAsync(request, form, contentType!, submissionId, SubmissionSource.Api, idempotent: idempotencyKey.Length > 0, ct);
         return outcome is { } failed ? Reject(form, api: true, failed) : RelayResult.Accepted(submissionId);
     }
 
@@ -139,7 +139,7 @@ public sealed class IntakeHandler(WebFormCache forms, RateLimiter limiter, Relay
     }
 
     /// <summary>Files, then the envelope, then the queue pointer. Returns null when accepted. On any failure nothing is kept.</summary>
-    private async Task<Rejection?> StoreAsync(HttpRequest request, WebForm form, MediaTypeHeaderValue contentType, Guid submissionId, int source, CancellationToken ct)
+    private async Task<Rejection?> StoreAsync(HttpRequest request, WebForm form, MediaTypeHeaderValue contentType, Guid submissionId, int source, bool idempotent, CancellationToken ct)
     {
         if (request.ContentLength > form.MaxRequestBytes) return Rejection.TooLarge;
         if (request.HttpContext.Features.Get<IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } sizeFeature)
@@ -169,34 +169,39 @@ public sealed class IntakeHandler(WebFormCache forms, RateLimiter limiter, Relay
         }
         catch (RejectException ex)
         {
-            await CleanUpAsync(submissionId);
+            await CleanUpAsync(submissionId, idempotent);
             return ex.Rejection;
         }
         catch (Exception) when (body.Exceeded)
         {
-            await CleanUpAsync(submissionId);
+            await CleanUpAsync(submissionId, idempotent);
             return Rejection.TooLarge;
         }
         catch (BadHttpRequestException ex)
         {
-            await CleanUpAsync(submissionId);
+            await CleanUpAsync(submissionId, idempotent);
             return ex.StatusCode == StatusCodes.Status413PayloadTooLarge ? Rejection.TooLarge : Rejection.Invalid;
         }
         catch (Exception ex) when (stage == "files" && ex is InvalidDataException or JsonException or IOException or DecoderFallbackException)
         {
-            await CleanUpAsync(submissionId);
+            await CleanUpAsync(submissionId, idempotent);
             return Rejection.Invalid; // a malformed body (or the client went away)
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             logger.IntakeStorageFailed(submissionId, form.Id, stage, Log.Code(ex));
-            await CleanUpAsync(submissionId);
+            await CleanUpAsync(submissionId, idempotent);
             return Rejection.Unavailable;
         }
     }
 
-    private async Task CleanUpAsync(Guid submissionId)
+    /// <summary>
+    /// Removes a failed submission's blobs. Not for idempotent API posts: a concurrent request with the same key shares
+    /// the blobs and may already have been accepted; the lifecycle rule removes leftovers.
+    /// </summary>
+    private async Task CleanUpAsync(Guid submissionId, bool idempotent)
     {
+        if (idempotent) return;
         try
         {
             await storage.DeleteSubmissionAsync(submissionId, CancellationToken.None);
