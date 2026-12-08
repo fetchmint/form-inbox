@@ -1,0 +1,67 @@
+# Development
+
+Everything builds and tests on Linux, macOS or Windows.
+
+| Tool | Version |
+|---|---|
+| .NET SDK | 10.0 (see `global.json`) |
+| Node.js | 24 or later |
+| Azure Functions Core Tools | 4.x |
+| Power Platform CLI (`pac`) | 2.x, as a .NET tool: `dotnet tool install --global Microsoft.PowerApps.CLI.Tool` |
+| Docker | for Azurite |
+
+## Layout
+
+| Folder | What |
+|---|---|
+| `core/` | The rule engine, `net462;net10.0`, no dependencies. Most tests live here. |
+| `relay/` | Azure Functions (isolated worker): intake, queue worker, blob sweeper. |
+| `plugin/` | Plug-in package (.NET Framework 4.6.2): Custom APIs and plug-ins, thin wrappers around `core/`. |
+| `pcf/` | React code components: Rule designer, Submission viewer, Setup page. |
+| `solution/` | The Dataverse solution project (`FormInbox.cdsproj`). |
+| `infra/` | Bicep for the relay; `azuredeploy.json` is generated from it. |
+| `samples/` | Two demo forms and an API example. |
+| `tests/` | xUnit tests for `core/` and `relay/`, plus build checks. |
+
+## Run the tests
+
+```bash
+docker compose up -d                 # Azurite on 127.0.0.1:10400-10402
+dotnet test --solution FormInbox.slnx
+```
+
+## Run the relay locally
+
+```bash
+cp relay/local.settings.example.json relay/local.settings.json   # set Dataverse__Url
+az login                                                          # DefaultAzureCredential uses your sign-in locally
+cd relay && func start --port 8400
+```
+
+Locally the relay uses your own Dataverse permissions as a stand-in for the managed identity.
+
+## Code components
+
+```bash
+cd pcf && npm ci && npm run build
+npm start          # test harness on http://localhost:8402 with fake data
+```
+
+React and Fluent UI are **platform libraries** and pinned to the versions Dataverse supports (React 16.14.0, `@fluentui/react-components` 9.46.2). Don't upgrade them with the rest.
+
+## Plug-in package and solution
+
+```bash
+dotnet build plugin -c Release && tests/scripts/check-plugin-package.sh
+dotnet build solution/FormInbox.cdsproj -c Release    # FormInbox.zip and FormInbox_managed.zip
+```
+
+The check asserts the package contains `FormInbox.Core.dll` (`dotnet pack` leaves out project references by default) and no Dataverse SDK assemblies. `net462` code can't be unit-tested on Linux without Mono, so all logic lives in `core/` and is tested on .NET 10.
+
+## ARM template
+
+`infra/azuredeploy.json` is generated: `az bicep build --file infra/main.bicep --outfile infra/azuredeploy.json`. CI fails when it's out of date.
+
+## Releases
+
+Tag `vX.Y.Z` on `main`. The release workflow builds the managed solution, the relay package (`released-package.zip`), the ARM template, `SHA256SUMS` and a CycloneDX SBOM, attests them, and creates a draft GitHub release. Update the version in `Directory.Build.props`, `solution/src/Other/Solution.xml`, the `packageUri` default in `infra/main.bicep` and the Deploy button URL in the README first.

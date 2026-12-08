@@ -1,0 +1,61 @@
+# Security
+
+## In one paragraph
+
+The relay is the only internet-facing part. It runs in **your** Azure subscription with a user-assigned managed identity — no client secrets exist anywhere. Its identity is the only Dataverse application user, and Dataverse itself limits what it can do through two roles: *Form Inbox Service* (shipped) and *Form Inbox – allowed tables* (yours). No telemetry leaves your tenant: logs go to your own Application Insights and contain ids, stages and error codes only.
+
+## Blast radius, stated plainly
+
+The relay's identity can create Submissions and notes, read web forms and rules, and **create and read the tables you put in the allowed-tables role**. The relay's own code only writes Submissions, notes and the known-fields list; automatic conversion runs inside Dataverse, as that identity, through the plug-in. If the relay or its identity were compromised, an attacker could create records in the allowed tables (and read them). They couldn't touch other tables, security roles or users.
+
+Clients who need strict separation can use a second identity: one application user for the relay with only *Form Inbox Service*, and a second one that triggers conversion (for example a flow under a separate app user that sets *New*). That isn't built in v1.
+
+## Privilege matrix
+
+All privileges at Organization level. "—" = none.
+
+| Table | Form Inbox Reviewer | Form Inbox Manager | Form Inbox Service | Form Inbox – allowed tables (yours) |
+|---|---|---|---|---|
+| Submission | Read, Write, Append, Append To | + Delete | Create, Read, Write, Append, Append To | — |
+| Web form | Read, Append To | Create, Read, Write, Delete, Append, Append To | Read, Write ¹, Append To | — |
+| Rule | Read, Append To | Create, Read, Write, Delete, Append, Append To | Read, Append To | — |
+| Note (attachments) | Create, Read, Append | Create, Read, Append | Create, Read, Append | — |
+| In-app notification | — | — | Create | — |
+| User, Team | (Basic User) | (Basic User) | Read ² | — |
+| Contact, Account, main tables | (their usual role) | (their usual role) | — | per [setup step 4](setup.md#4-allow-tables-5-min) |
+
+1. Only the *known fields* list is written by the relay.
+2. To find the members of a web form's notify team.
+
+Extra protections:
+
+- **API key hash**: column-secured. The column security profile *Form Inbox Service* grants read to the relay's application user only. Nobody can write it except the `fmint_GenerateApiKey` Custom API, which requires the Write privilege on Web form (Managers). Only a SHA-256 hash and an 8-character prefix are stored; the key is shown once.
+- **Rules can't escalate privileges.** Automatic conversion runs as the service identity, so a rule can only write to tables the admin allowed. On top of that, rules are validated: Form Inbox's own tables and system/security tables (users, teams, roles, privileges, plug-ins, solutions, …) are refused even if allowed; system and audit columns (owner, created on/by, `overriddencreatedon`, …) can't be mapped; lookups can only point to the contact or account found or created by the same rule, never to an id typed into the rule.
+- **Manual Convert** runs with the clicking user's own rights. **Test rule** runs with the key user's read rights and writes nothing.
+- **Existing contacts are never updated** from a public form.
+
+## Data flow and where personal data lives
+
+| Where | What | How long |
+|---|---|---|
+| Visitor's browser → relay | the form post over HTTPS | — |
+| Azure Blob storage | raw payload and files | until filed in Dataverse (seconds), at most 14 days (lifecycle rule) |
+| Azure Table storage | a salted hash of the visitor's IP with a 10-minute window, for rate limiting | rows are cleaned up after 2 days |
+| Application Insights | ids, stages, error codes, HTTP status codes — never field values, names, emails, headers or IPs | 30 days (workspace retention) |
+| Dataverse: Submission + notes | payload, sender email, contact link, trace, outcome | until *delete after* (30/90/180 days) and the bulk-delete job |
+| Dataverse: created records | contact, account, main record, copied notes | your own policy |
+
+Visitor IP addresses are never stored in Dataverse. See [privacy.md](privacy.md) for erasure requests and consent.
+
+## Relay hardening
+
+- Origin check for website posts: `Origin` (or `Referer`) must match an allowed origin exactly; redirect targets are re-checked against the allowed origins when sending. The origin check filters casual abuse; it isn't authentication.
+- API keys only in the `X-Api-Key` header, compared in constant time, never accepted in the query string.
+- Limits enforced while streaming: request size, number of fields and files, file size, extension allow-list plus a magic-byte check, sanitised file names.
+- Rate per client IP per form (from the platform-appended `X-Forwarded-For` entry, not the caller-supplied one) and a daily cap for website posts.
+- All OData filter values are escaped and metadata names are checked against a strict pattern.
+- Files are **not** virus-scanned. Treat attachments like email attachments.
+
+## Reporting a vulnerability
+
+See [SECURITY.md](../SECURITY.md).
