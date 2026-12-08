@@ -2,7 +2,7 @@
 
 **Website forms into Microsoft Dataverse and Dynamics 365.** Your website form posts to one URL. Every submission lands in an inbox inside Dataverse, and rules that a key user edits decide whether it automatically becomes real records — contact, account, any table, attachments, owner — or waits for review.
 
-![Website submission becomes a record](docs/media/demo-submit.gif) <!-- GIF recorded at M8 -->
+![The rule designer with a test against a real submission](docs/media/rule-designer.png)
 
 - **Works with the form you already have.** Change the form's `action`, or send a request with an API key.
 - **One relay for every form.** Changes are rule edits in Dynamics, not developer work.
