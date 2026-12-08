@@ -1,0 +1,4 @@
+# Fingerprints of reviewed false positives in history (sample placeholders and test values).
+46a01ee2c87a60b3b90ab39012091000dd536576:samples/api.sh:generic-api-key:5
+6ccf537f6e5faf16bf9af37fd36cdaeb2cd92a94:tests/FormInbox.Relay.Tests/TestRelay.cs:generic-api-key:31
+6ccf537f6e5faf16bf9af37fd36cdaeb2cd92a94:tests/FormInbox.Relay.Tests/TestRelay.cs:generic-api-key:32
