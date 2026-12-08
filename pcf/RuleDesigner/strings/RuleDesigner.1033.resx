@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="RuleDesigner_Name" xml:space="preserve"><value>Form Inbox rule designer</value></data>
+  <data name="RuleDesigner_Desc" xml:space="preserve"><value>Edit a rule as When / Then cards and test it against a real submission.</value></data>
+  <data name="Definition_Name" xml:space="preserve"><value>Definition</value></data>
+  <data name="Definition_Desc" xml:space="preserve"><value>The rule's definition JSON column.</value></data>
+  <data name="WebForm_Name" xml:space="preserve"><value>Web form</value></data>
+  <data name="WebForm_Desc" xml:space="preserve"><value>The rule's web form lookup, used for field names and test submissions.</value></data>
+  <data name="InvalidDefinition" xml:space="preserve"><value>The stored definition can't be read, so the designer won't change it. Fix or clear the Definition column first. Details: {0}</value></data>
+  <data name="FakeData" xml:space="preserve"><value>Sample data: this control is running in the local test harness.</value></data>
+  <data name="SetupError" xml:space="preserve"><value>Couldn't read the allowed tables: {0}</value></data>
+  <data name="WebFormError" xml:space="preserve"><value>Couldn't read the web form: {0}</value></data>
+  <data name="MetadataError" xml:space="preserve"><value>Couldn't read the table's columns: {0}</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="LoadingColumns" xml:space="preserve"><value>Loading columns…</value></data>
+  <data name="Checking" xml:space="preserve"><value>Checking the rule…</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>Couldn't check the rule: {0}</value></data>
+  <data name="Status_Ok" xml:space="preserve"><value>No problems found. This rule can be activated.</value></data>
+  <data name="Status_Errors" xml:space="preserve"><value>{0} problem(s) to fix before this rule can be activated, {1} warning(s).</value></data>
+  <data name="Status_Warnings" xml:space="preserve"><value>No problems, {0} warning(s) to look at.</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Error" xml:space="preserve"><value>Problem</value></data>
+  <data name="Warning" xml:space="preserve"><value>Warning</value></data>
+  <data name="On" xml:space="preserve"><value>On</value></data>
+  <data name="Off" xml:space="preserve"><value>Off</value></data>
+  <data name="UseStep" xml:space="preserve"><value>Use step: {0}</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="FieldPlaceholder" xml:space="preserve"><value>Form field name</value></data>
+  <data name="ColumnPlaceholder" xml:space="preserve"><value>Choose a column</value></data>
+  <data name="ConstantPlaceholder" xml:space="preserve"><value>Fixed value</value></data>
+  <data name="DatePlaceholder" xml:space="preserve"><value>yyyy-mm-dd</value></data>
+  <data name="ValuesPlaceholder" xml:space="preserve"><value>single, double</value></data>
+  <data name="When_Title" xml:space="preserve"><value>When</value></data>
+  <data name="When_Desc" xml:space="preserve"><value>All conditions must be true. The first active rule that matches wins.</value></data>
+  <data name="When_Empty" xml:space="preserve"><value>No conditions: this rule matches every submission.</value></data>
+  <data name="Condition_Add" xml:space="preserve"><value>Add condition</value></data>
+  <data name="Condition_Type" xml:space="preserve"><value>Condition {0}: type</value></data>
+  <data name="Condition_Field" xml:space="preserve"><value>Condition {0}: form field</value></data>
+  <data name="Condition_Op" xml:space="preserve"><value>Condition {0}: check</value></data>
+  <data name="Condition_Value" xml:space="preserve"><value>Condition {0}: value</value></data>
+  <data name="Condition_Values" xml:space="preserve"><value>Condition {0}: values, separated by commas</value></data>
+  <data name="Condition_SourceValue" xml:space="preserve"><value>Condition {0}: source</value></data>
+  <data name="Condition_ContactOp" xml:space="preserve"><value>Condition {0}: contact</value></data>
+  <data name="Condition_Remove" xml:space="preserve"><value>Remove condition {0}</value></data>
+  <data name="Condition_field" xml:space="preserve"><value>Form field</value></data>
+  <data name="Condition_source" xml:space="preserve"><value>Source</value></data>
+  <data name="Condition_contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Op_empty" xml:space="preserve"><value>is empty</value></data>
+  <data name="Op_notEmpty" xml:space="preserve"><value>is not empty</value></data>
+  <data name="Op_equals" xml:space="preserve"><value>equals</value></data>
+  <data name="Op_contains" xml:space="preserve"><value>contains</value></data>
+  <data name="Op_isOneOf" xml:space="preserve"><value>is one of</value></data>
+  <data name="Source_direct" xml:space="preserve"><value>Sent directly from a web page</value></data>
+  <data name="Source_api" xml:space="preserve"><value>Sent through the API</value></data>
+  <data name="Contact_exists" xml:space="preserve"><value>A contact with this email exists</value></data>
+  <data name="Contact_notExists" xml:space="preserve"><value>No contact with this email exists</value></data>
+  <data name="Then_Title" xml:space="preserve"><value>Then</value></data>
+  <data name="Spam_Title" xml:space="preserve"><value>Spam</value></data>
+  <data name="Spam_Desc" xml:space="preserve"><value>Mark the submission as spam and stop. Use it with a hidden honeypot field.</value></data>
+  <data name="Spam_On" xml:space="preserve"><value>Submissions that match are marked as spam and nothing else happens. The steps below are ignored.</value></data>
+  <data name="Contact_Title" xml:space="preserve"><value>Contact</value></data>
+  <data name="Contact_Desc" xml:space="preserve"><value>Find the contact by email. Found: link it. Not found: create it. Several found: Needs attention.</value></data>
+  <data name="Contact_EmailField" xml:space="preserve"><value>Email address field</value></data>
+  <data name="Contact_AlsoMatch" xml:space="preserve"><value>Also match on</value></data>
+  <data name="Contact_PhoneField" xml:space="preserve"><value>Phone field</value></data>
+  <data name="Contact_NewOnly" xml:space="preserve"><value>Existing contacts are never updated. The columns below are only filled when a new contact is created.</value></data>
+  <data name="AlsoMatch_none" xml:space="preserve"><value>Email only</value></data>
+  <data name="AlsoMatch_phone" xml:space="preserve"><value>Email and phone</value></data>
+  <data name="AlsoMatch_lastName" xml:space="preserve"><value>Email and last name</value></data>
+  <data name="Account_Title" xml:space="preserve"><value>Account</value></data>
+  <data name="Account_Desc" xml:space="preserve"><value>Use the contact's account, find one by its exact name, or create one.</value></data>
+  <data name="Account_UseParent" xml:space="preserve"><value>Use the contact's parent account when it has one</value></data>
+  <data name="Account_NameField" xml:space="preserve"><value>Company name field (exact match)</value></data>
+  <data name="Account_Create" xml:space="preserve"><value>Create the account when none is found, and set it as the new contact's account</value></data>
+  <data name="Main_Title" xml:space="preserve"><value>Main record</value></data>
+  <data name="Main_Desc" xml:space="preserve"><value>Create one record in a table Form Inbox may write to, for example a case or a booking.</value></data>
+  <data name="Main_Table" xml:space="preserve"><value>Table</value></data>
+  <data name="Main_TablePlaceholder" xml:space="preserve"><value>Choose a table</value></data>
+  <data name="Mapping_Column" xml:space="preserve"><value>Column</value></data>
+  <data name="Mapping_Source" xml:space="preserve"><value>Value comes from</value></data>
+  <data name="Mapping_Value" xml:space="preserve"><value>Value</value></data>
+  <data name="Mapping_ColumnN" xml:space="preserve"><value>Mapping {0}: column</value></data>
+  <data name="Mapping_SourceN" xml:space="preserve"><value>Mapping {0}: value comes from</value></data>
+  <data name="Mapping_FieldN" xml:space="preserve"><value>Mapping {0}: form field</value></data>
+  <data name="Mapping_ConstantN" xml:space="preserve"><value>Mapping {0}: fixed value</value></data>
+  <data name="Mapping_Remove" xml:space="preserve"><value>Remove mapping {0} ({1})</value></data>
+  <data name="Mapping_Add" xml:space="preserve"><value>Add column</value></data>
+  <data name="Mapping_Invert" xml:space="preserve"><value>Store the opposite in {0} (a ticked box means No)</value></data>
+  <data name="Source_field" xml:space="preserve"><value>Form field</value></data>
+  <data name="Source_constant" xml:space="preserve"><value>Fixed value</value></data>
+  <data name="Source_contact" xml:space="preserve"><value>Contact from step 2</value></data>
+  <data name="Source_account" xml:space="preserve"><value>Account from step 3</value></data>
+  <data name="SourceHint_contact" xml:space="preserve"><value>Links to the contact found or created in step 2.</value></data>
+  <data name="SourceHint_account" xml:space="preserve"><value>Links to the account found or created in step 3.</value></data>
+  <data name="Lookup_NotSupported" xml:space="preserve"><value>Form Inbox can only fill lookups to a contact or an account.</value></data>
+  <data name="ChoiceMap_Title" xml:space="preserve"><value>Submitted value → {0}</value></data>
+  <data name="ChoiceMap_Submitted" xml:space="preserve"><value>Value {0} of mapping {1}: submitted text</value></data>
+  <data name="ChoiceMap_SubmittedPlaceholder" xml:space="preserve"><value>Submitted text, e.g. double</value></data>
+  <data name="ChoiceMap_Choice" xml:space="preserve"><value>Value {0} of mapping {1}: choice</value></data>
+  <data name="ChoiceMap_Remove" xml:space="preserve"><value>Remove value {0} of mapping {1}</value></data>
+  <data name="ChoiceMap_Add" xml:space="preserve"><value>Add value</value></data>
+  <data name="Type_String" xml:space="preserve"><value>Text</value></data>
+  <data name="Type_Memo" xml:space="preserve"><value>Multiple lines of text</value></data>
+  <data name="Type_Integer" xml:space="preserve"><value>Whole number</value></data>
+  <data name="Type_BigInt" xml:space="preserve"><value>Big integer</value></data>
+  <data name="Type_Decimal" xml:space="preserve"><value>Decimal</value></data>
+  <data name="Type_Double" xml:space="preserve"><value>Floating point</value></data>
+  <data name="Type_Money" xml:space="preserve"><value>Currency</value></data>
+  <data name="Type_DateTime" xml:space="preserve"><value>Date</value></data>
+  <data name="Type_Boolean" xml:space="preserve"><value>Yes/No</value></data>
+  <data name="Type_Picklist" xml:space="preserve"><value>Choice</value></data>
+  <data name="Type_Lookup" xml:space="preserve"><value>Lookup</value></data>
+  <data name="Type_Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Attachments_Title" xml:space="preserve"><value>Attachments</value></data>
+  <data name="Attachments_Desc" xml:space="preserve"><value>Copy the submitted files as notes to the main record, or to the contact when there's no main record.</value></data>
+  <data name="Owner_Title" xml:space="preserve"><value>Owner</value></data>
+  <data name="Owner_Desc" xml:space="preserve"><value>Assign the created records to a fixed team or user.</value></data>
+  <data name="Owner_Type" xml:space="preserve"><value>Owner type</value></data>
+  <data name="Owner_team" xml:space="preserve"><value>Team</value></data>
+  <data name="Owner_user" xml:space="preserve"><value>User</value></data>
+  <data name="Owner_SearchTeam" xml:space="preserve"><value>Team</value></data>
+  <data name="Owner_SearchUser" xml:space="preserve"><value>User</value></data>
+  <data name="Owner_Placeholder" xml:space="preserve"><value>Type a name to search</value></data>
+  <data name="Searching" xml:space="preserve"><value>Searching…</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>No matches</value></data>
+  <data name="Finish_Title" xml:space="preserve"><value>Finish</value></data>
+  <data name="Finish_Desc" xml:space="preserve"><value>What happens when the rule matches.</value></data>
+  <data name="Finish_convert" xml:space="preserve"><value>Create the records automatically</value></data>
+  <data name="Finish_review" xml:space="preserve"><value>Create nothing; send to Needs attention with this rule pre-selected</value></data>
+  <data name="Test_Title" xml:space="preserve"><value>Test against a submission</value></data>
+  <data name="Test_Note" xml:space="preserve"><value>Runs with your own read permissions. Nothing is saved.</value></data>
+  <data name="Test_NoWebForm" xml:space="preserve"><value>Choose a web form for this rule and save it to test against its submissions.</value></data>
+  <data name="Test_LoadError" xml:space="preserve"><value>Couldn't load the submissions: {0}</value></data>
+  <data name="Test_Submission" xml:space="preserve"><value>Submission</value></data>
+  <data name="Test_Pick" xml:space="preserve"><value>Choose a recent submission</value></data>
+  <data name="Test_NoSubmissions" xml:space="preserve"><value>This web form has no submissions yet</value></data>
+  <data name="Test_Run" xml:space="preserve"><value>Run test</value></data>
+  <data name="Test_Running" xml:space="preserve"><value>Testing…</value></data>
+  <data name="Test_Error" xml:space="preserve"><value>The test couldn't run: {0}</value></data>
+  <data name="Test_Stale" xml:space="preserve"><value>The rule or the submission changed since this test. Run it again to see the current result.</value></data>
+  <data name="Test_Matched" xml:space="preserve"><value>Rule matches</value></data>
+  <data name="Test_NotMatched" xml:space="preserve"><value>Rule doesn't match</value></data>
+  <data name="Test_Status" xml:space="preserve"><value>Result: {0}</value></data>
+  <data name="Test_Records" xml:space="preserve"><value>What would be created or linked</value></data>
+  <data name="Test_Trace" xml:space="preserve"><value>Why</value></data>
+  <data name="Test_Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Test_Link" xml:space="preserve"><value>Link existing</value></data>
+  <data name="Test_NoLabel" xml:space="preserve"><value>(no name)</value></data>
+  <data name="Test_Column" xml:space="preserve"><value>Column</value></data>
+  <data name="Test_Value" xml:space="preserve"><value>Value</value></data>
+  <data name="Test_ValuesOf" xml:space="preserve"><value>Values of {0} {1}</value></data>
+  <data name="Status_Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Status_614420000" xml:space="preserve"><value>Receiving</value></data>
+  <data name="Status_614420001" xml:space="preserve"><value>New</value></data>
+  <data name="Status_614420002" xml:space="preserve"><value>Converting</value></data>
+  <data name="Status_614420003" xml:space="preserve"><value>Converted</value></data>
+  <data name="Status_614420004" xml:space="preserve"><value>Needs attention</value></data>
+  <data name="Status_614420005" xml:space="preserve"><value>Spam</value></data>
+  <data name="Status_614420006" xml:space="preserve"><value>Failed</value></data>
+  <data name="NoRulesEvaluated" xml:space="preserve"><value>No active rules were evaluated.</value></data>
+  <data name="Matched" xml:space="preserve"><value>Matched</value></data>
+  <data name="NotMatched" xml:space="preserve"><value>Didn't match</value></data>
+  <data name="NoConditions" xml:space="preserve"><value>No conditions: matches every submission.</value></data>
+  <data name="ConditionTrue" xml:space="preserve"><value>True</value></data>
+  <data name="ConditionFalse" xml:space="preserve"><value>False</value></data>
+</root>

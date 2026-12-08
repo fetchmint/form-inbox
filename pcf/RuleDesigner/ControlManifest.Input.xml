@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FormInbox" constructor="RuleDesigner" version="0.1.0" display-name-key="RuleDesigner_Name" description-key="RuleDesigner_Desc" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="definition" display-name-key="Definition_Name" description-key="Definition_Desc" of-type="Multiple" usage="bound" required="true" />
+    <property name="webForm" display-name-key="WebForm_Name" description-key="WebForm_Desc" of-type="Lookup.Simple" usage="bound" required="false" />
+    <resources>
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/RuleDesigner.1033.resx" version="1.0.0" />
+    </resources>
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+  </control>
+</manifest>

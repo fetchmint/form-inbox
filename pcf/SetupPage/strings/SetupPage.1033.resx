@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SetupPage_Name" xml:space="preserve"><value>Form Inbox setup</value></data>
+  <data name="SetupPage_Desc" xml:space="preserve"><value>Shows whether Form Inbox is installed correctly. Read-only.</value></data>
+  <data name="Title_Name" xml:space="preserve"><value>Title</value></data>
+  <data name="Title_Desc" xml:space="preserve"><value>Optional heading. Leave empty for "Form Inbox setup".</value></data>
+  <data name="Title_Default" xml:space="preserve"><value>Form Inbox setup</value></data>
+  <data name="Intro" xml:space="preserve"><value>A read-only check of this installation. Fix anything marked with a cross, then refresh.</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Loading" xml:space="preserve"><value>Checking the installation…</value></data>
+  <data name="LoadError" xml:space="preserve"><value>Couldn't read the setup status: {0}</value></data>
+  <data name="FakeData" xml:space="preserve"><value>Sample data: this control is running in the local test harness.</value></data>
+  <data name="State_ok" xml:space="preserve"><value>OK</value></data>
+  <data name="State_warn" xml:space="preserve"><value>Warning</value></data>
+  <data name="State_error" xml:space="preserve"><value>Problem</value></data>
+  <data name="Section_AppUser" xml:space="preserve"><value>Application user</value></data>
+  <data name="AppUser_Ok" xml:space="preserve"><value>{0} has the roles Form Inbox Service and Form Inbox – allowed tables</value></data>
+  <data name="AppUser_MissingService" xml:space="preserve"><value>{0} doesn't have the role Form Inbox Service</value></data>
+  <data name="AppUser_MissingAllowed" xml:space="preserve"><value>{0} doesn't have the role Form Inbox – allowed tables</value></data>
+  <data name="AppUser_None" xml:space="preserve"><value>No application user with the role Form Inbox Service. Create it in the Power Platform admin center with the Client ID of the relay.</value></data>
+  <data name="Section_Tables" xml:space="preserve"><value>Tables Form Inbox may write to</value></data>
+  <data name="Tables_Caption" xml:space="preserve"><value>Privileges of the role Form Inbox – allowed tables</value></data>
+  <data name="Tables_None" xml:space="preserve"><value>No tables yet. Create the role Form Inbox – allowed tables, give it privileges on the tables rules may write to, and assign it to the application user.</value></data>
+  <data name="Tables_Ok" xml:space="preserve"><value>{0} tables with every privilege a rule needs</value></data>
+  <data name="Tables_Missing" xml:space="preserve"><value>{0} of {1} tables are missing privileges. Rules can't write to them until the role is fixed.</value></data>
+  <data name="Col_Table" xml:space="preserve"><value>Table</value></data>
+  <data name="Col_Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Col_Read" xml:space="preserve"><value>Read</value></data>
+  <data name="Col_Write" xml:space="preserve"><value>Write</value></data>
+  <data name="Col_Append" xml:space="preserve"><value>Append</value></data>
+  <data name="Col_AppendTo" xml:space="preserve"><value>Append to</value></data>
+  <data name="Has" xml:space="preserve"><value>Yes</value></data>
+  <data name="HasNot" xml:space="preserve"><value>No</value></data>
+  <data name="Section_Versions" xml:space="preserve"><value>Versions</value></data>
+  <data name="Versions_Match" xml:space="preserve"><value>Solution {0} and relay {1} match</value></data>
+  <data name="Versions_Differ" xml:space="preserve"><value>Solution {0} and relay {1} differ. Deploy the relay from the same release as the solution.</value></data>
+  <data name="Versions_NoRelay" xml:space="preserve"><value>Solution {0}. No relay version known yet: it's reported with the first submission.</value></data>
+  <data name="Section_Activity" xml:space="preserve"><value>Submissions</value></data>
+  <data name="Last_Received" xml:space="preserve"><value>Last submission received {0}</value></data>
+  <data name="Last_None" xml:space="preserve"><value>No submission received yet. Send a test submission from your form.</value></data>
+  <data name="Receiving_Ok" xml:space="preserve"><value>No submissions stuck in Receiving</value></data>
+  <data name="Receiving_Bad" xml:space="preserve"><value>{0} submission(s) in Receiving for more than 15 minutes. Check the relay and its alert.</value></data>
+  <data name="Failed_Ok" xml:space="preserve"><value>No failed submissions</value></data>
+  <data name="Failed_Bad" xml:space="preserve"><value>{0} failed submission(s). Open the Needs attention view to fix or process them again.</value></data>
+  <data name="Section_Checks" xml:space="preserve"><value>More checks</value></data>
+  <data name="Section_Docs" xml:space="preserve"><value>Documentation</value></data>
+  <data name="Doc_Setup" xml:space="preserve"><value>Setup guide</value></data>
+  <data name="Doc_Rules" xml:space="preserve"><value>Writing rules</value></data>
+  <data name="Doc_Security" xml:space="preserve"><value>Security and roles</value></data>
+  <data name="Doc_Privacy" xml:space="preserve"><value>Privacy and retention</value></data>
+  <data name="OpensNewTab" xml:space="preserve"><value>(opens in a new tab)</value></data>
+</root>

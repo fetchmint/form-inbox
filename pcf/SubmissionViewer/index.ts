@@ -1,57 +1,39 @@
-import { IInputs, IOutputs } from "./generated/ManifestTypes";
-import { HelloWorld, IHelloWorldProps } from "./HelloWorld";
 import * as React from "react";
+import { IInputs, IOutputs } from "./generated/ManifestTypes";
+import { createDataverseApi, getClientUrl, getRecordId, isHarnessPlaceholder } from "../shared/dataverse";
+import { FAKE_SUBMISSION } from "../shared/fakeApi";
+import { Services, Shell, createStrings } from "../shared/ui";
+import { SubmissionViewer as SubmissionViewerView, SubmissionViewerProps } from "./SubmissionViewer";
 
+/** Read-only view of a submission: bound to fmint_payload, plus trace, outcome, created records and status. */
 export class SubmissionViewer implements ComponentFramework.ReactControl<IInputs, IOutputs> {
-    private notifyOutputChanged: () => void;
+    private services: Services;
 
-    /**
-     * Empty constructor.
-     */
-    constructor() {
-        // Empty
+    public init(context: ComponentFramework.Context<IInputs>): void {
+        this.services = { t: createStrings(context.resources), api: createDataverseApi(context) };
     }
 
-    /**
-     * Used to initialize the control instance. Controls can kick off remote server calls and other initialization actions here.
-     * Data-set values are not initialized here, use updateView.
-     * @param context The entire property bag available to control via Context Object; It contains values as set up by the customizer mapped to property names defined in the manifest, as well as utility functions.
-     * @param notifyOutputChanged A callback method to alert the framework that the control has new outputs ready to be retrieved asynchronously.
-     * @param state A piece of data that persists in one session for a single user. Can be set at any point in a controls life cycle by calling 'setControlState' in the Mode interface.
-     */
-    public init(
-        context: ComponentFramework.Context<IInputs>,
-        notifyOutputChanged: () => void,
-        state: ComponentFramework.Dictionary
-    ): void {
-        this.notifyOutputChanged = notifyOutputChanged;
-    }
-
-    /**
-     * Called when any value in the property bag has changed. This includes field values, data-sets, global values such as container height and width, offline status, control metadata values such as label, visible, etc.
-     * @param context The entire property bag available to control via Context Object; It contains values as set up by the customizer mapped to names defined in the manifest, as well as utility functions
-     * @returns ReactElement root react element for the control
-     */
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
-        const props: IHelloWorldProps = { name: 'Power Apps' };
-        return React.createElement(
-            HelloWorld, props
-        );
+        const p = context.parameters;
+        let props: SubmissionViewerProps = {
+            submissionId: getRecordId(context),
+            payload: p.payload.raw,
+            trace: p.trace?.raw ?? null,
+            outcome: p.outcome?.raw ?? null,
+            createdRecords: p.createdRecords?.raw ?? null,
+            status: p.status?.raw ?? null,
+            clientUrl: getClientUrl(context) ?? window.location.origin,
+        };
+        // In the local test harness an empty submission shows the kayak sample instead.
+        if (this.services.api.isFake && (!props.payload || isHarnessPlaceholder(this.services.api, props.payload))) props = { ...props, ...FAKE_SUBMISSION, submissionId: FAKE_SUBMISSION.id };
+        return React.createElement(Shell, { services: this.services }, React.createElement(SubmissionViewerView, props));
     }
 
-    /**
-     * It is called by the framework prior to a control receiving new data.
-     * @returns an object based on nomenclature defined in manifest, expecting object[s] for property marked as "bound" or "output"
-     */
     public getOutputs(): IOutputs {
-        return { };
+        return {};
     }
 
-    /**
-     * Called when the control is to be removed from the DOM tree. Controls should use this call for cleanup.
-     * i.e. cancelling any pending remote calls, removing listeners, etc.
-     */
     public destroy(): void {
-        // Add code to cleanup control if necessary
+        // Nothing to clean up.
     }
 }
