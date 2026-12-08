@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/core/">
+    <Project Path="core/FormInbox.Core.csproj" />
+  </Folder>
+  <Folder Name="/plugin/">
+    <Project Path="plugin/FormInbox.Plugins.csproj" />
+  </Folder>
+  <Folder Name="/relay/">
+    <Project Path="relay/FormInbox.Relay.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FormInbox.Core.Tests/FormInbox.Core.Tests.csproj" />
+    <Project Path="tests/FormInbox.Relay.Tests/FormInbox.Relay.Tests.csproj" />
+  </Folder>
+</Solution>

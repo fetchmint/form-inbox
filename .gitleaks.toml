@@ -1,0 +1,8 @@
+# Extends the default rules. The only allow-listed value is Azurite's public,
+# documented development-storage key used for local runs and tests.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Azurite well-known development key"
+regexes = ['''Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==''']
