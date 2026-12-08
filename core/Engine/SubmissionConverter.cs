@@ -93,6 +93,8 @@ namespace FormInbox.Core.Engine
             if (evaluation.Converts)
             {
                 result.Records = PlanExecutor.Execute(evaluation.Plan!, _gateway);
+                var target = PlanExecutor.AttachmentTarget(evaluation.Plan!, result.Records);
+                if (target != null) target.Attachments = true;
                 result.Outcome = Describe.Plan(evaluation.Plan!, done: true);
                 result.ConvertedBy = userId;
                 result.ConvertedOn = nowUtc;

@@ -46,6 +46,8 @@ namespace FormInbox.Core.Engine
         [DataMember(Name = "label", Order = 2)] public string Label { get; set; } = "";
         /// <summary><c>created</c> or <c>linked</c>.</summary>
         [DataMember(Name = "action", Order = 3)] public string Action { get; set; } = "";
+        /// <summary>True on the record that receives copies of the attachments.</summary>
+        [DataMember(Name = "attachments", Order = 4, EmitDefaultValue = false)] public bool Attachments { get; set; }
     }
 
     /// <summary>Response of the TestRule Custom API.</summary>
