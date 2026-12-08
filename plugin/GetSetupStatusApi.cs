@@ -56,7 +56,10 @@ namespace FormInbox.Plugins
             }).ToList();
 
             var gateway = new OrgGateway(ctx.User, ctx.System);
-            status.AllowedTables = AllowedTables.Read(ctx.System).OrderBy(t => t.Key).Select(t => new AllowedTableStatus
+            // New roles get a few default privileges, and some privileges are shared with helper tables: list only the
+            // tables Form Inbox may create, without those helpers.
+            var helpers = new HashSet<string> { "customeraddress", "sharepointdata", "sharepointdocument" };
+            status.AllowedTables = AllowedTables.Read(ctx.System).Where(t => t.Value.Create && !helpers.Contains(t.Key)).OrderBy(t => t.Key).Select(t => new AllowedTableStatus
             {
                 Table = t.Key,
                 Label = gateway.GetTable(t.Key)?.DisplayName ?? t.Key,
