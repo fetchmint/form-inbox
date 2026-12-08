@@ -28,8 +28,8 @@ public sealed class TestRelay : IAsyncDisposable
         "TableEndpoint=http://127.0.0.1:10402/devstoreaccount1;";
 
     public const string Site = "https://www.example.be";
-    public const string FormKey = "k7Qm2xP9aB3d";
-    public const string ApiKey = "test-api-key-0123456789";
+    public const string FormKey = "k7Qm2xP9aB3d"; // gitleaks:allow (test value)
+    public const string ApiKey = "test-api-key-0123456789"; // gitleaks:allow (test value)
 
     public static readonly Guid WebFormId = Guid.Parse("6f1c1b8e-1d5a-4c3e-9a51-2b0d7a2c1e01");
 

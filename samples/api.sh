@@ -2,7 +2,7 @@
 # Sends one submission through the Form Inbox API, then repeats it with the same Idempotency-Key
 # to show that a retry returns the same receipt.
 #
-#   RELAY_URL=https://forminbox-relay-abc.azurewebsites.net FORM_KEY=k7Qm2xP9aBcD FORM_INBOX_KEY=... ./samples/api.sh
+#   RELAY_URL=https://forminbox-relay-abc.azurewebsites.net FORM_KEY=k7Qm2xP9aBcD FORM_INBOX_KEY=... ./samples/api.sh  # gitleaks:allow (placeholders)
 set -euo pipefail
 : "${RELAY_URL:?set RELAY_URL, e.g. http://localhost:8400}"
 : "${FORM_KEY:?set FORM_KEY (Web form → Form key)}"
