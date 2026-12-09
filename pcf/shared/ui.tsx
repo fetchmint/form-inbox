@@ -64,12 +64,13 @@ export function ErrorBar(props: { children: React.ReactNode; intent?: "error" | 
     );
 }
 
-export type CheckState = "ok" | "warn" | "error";
+export type CheckState = "ok" | "warn" | "error" | "info";
 
 const MARKS: Record<CheckState, { glyph: string; color: string }> = {
     ok: { glyph: "✓", color: tokens.colorPaletteGreenForeground1 },
     warn: { glyph: "!", color: tokens.colorPaletteDarkOrangeForeground1 },
     error: { glyph: "✗", color: tokens.colorPaletteRedForeground1 },
+    info: { glyph: "–", color: tokens.colorNeutralForeground3 },
 };
 
 /** ✓ / ! / ✗ with an accessible name (e.g. "OK", "Problem"). */

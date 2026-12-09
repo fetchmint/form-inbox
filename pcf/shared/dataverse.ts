@@ -71,6 +71,14 @@ export function getRecordId(context: ComponentFramework.Context<unknown>): strin
  * there `context.page.getClientUrl` throws and the page is served from localhost.
  * Anywhere else without an org URL we fall back to the page's own origin (same-origin calls).
  */
+/**
+ * True in the canvas page designer (Power Apps Studio): there is no org URL and the page isn't served from the
+ * org's own domain, so Custom APIs can't be called. Controls show a neutral preview message instead.
+ */
+export function isDesigner(context: ComponentFramework.Context<unknown>): boolean {
+    return getClientUrl(context) === null && /(^|\.)powerapps\.com$/i.test(window.location.hostname);
+}
+
 export function createDataverseApi(context: ComponentFramework.Context<unknown>): DataverseApi {
     const clientUrl = getClientUrl(context);
     if (clientUrl) return new WebDataverseApi(context.webAPI, clientUrl);

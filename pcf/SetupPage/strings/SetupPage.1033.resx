@@ -12,6 +12,8 @@
   <data name="Intro" xml:space="preserve"><value>A read-only check of this installation. Fix anything marked with a cross, then refresh.</value></data>
   <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
   <data name="Loading" xml:space="preserve"><value>Checking the installation…</value></data>
+  <data name="State_info" xml:space="preserve"><value>Not needed for every rule</value></data>
+  <data name="DesignerPreview" xml:space="preserve"><value>Preview: the setup status appears when this page runs in the Form Inbox app.</value></data>
   <data name="LoadError" xml:space="preserve"><value>Couldn't read the setup status: {0}</value></data>
   <data name="FakeData" xml:space="preserve"><value>Sample data: this control is running in the local test harness.</value></data>
   <data name="State_ok" xml:space="preserve"><value>OK</value></data>
@@ -25,12 +27,11 @@
   <data name="Section_Tables" xml:space="preserve"><value>Tables Form Inbox may write to</value></data>
   <data name="Tables_Caption" xml:space="preserve"><value>Privileges of the role Form Inbox – allowed tables</value></data>
   <data name="Tables_None" xml:space="preserve"><value>No tables yet. Create the role Form Inbox – allowed tables, give it privileges on the tables rules may write to, and assign it to the application user.</value></data>
-  <data name="Tables_Ok" xml:space="preserve"><value>{0} tables with every privilege a rule needs</value></data>
+  <data name="Tables_Ok" xml:space="preserve"><value>{0} tables with Create, Read and Append To. Append is only needed for some rules; the rule designer tells you.</value></data>
   <data name="Tables_Missing" xml:space="preserve"><value>{0} of {1} tables are missing privileges. Rules can't write to them until the role is fixed.</value></data>
   <data name="Col_Table" xml:space="preserve"><value>Table</value></data>
   <data name="Col_Create" xml:space="preserve"><value>Create</value></data>
   <data name="Col_Read" xml:space="preserve"><value>Read</value></data>
-  <data name="Col_Write" xml:space="preserve"><value>Write</value></data>
   <data name="Col_Append" xml:space="preserve"><value>Append</value></data>
   <data name="Col_AppendTo" xml:space="preserve"><value>Append to</value></data>
   <data name="Has" xml:space="preserve"><value>Yes</value></data>

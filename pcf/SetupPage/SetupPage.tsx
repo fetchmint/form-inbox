@@ -24,12 +24,13 @@ const DOC_LINKS = [
     ["Doc_Security", "security.md"],
     ["Doc_Privacy", "privacy.md"],
 ] as const;
+// What every allowed table needs (docs/setup.md step 4). Append is only needed for some rules (lookups, a new
+// contact's company), so it's shown for information; the rule designer checks it per rule. Write is never needed.
 const FLAGS = [
-    ["create", "Col_Create"],
-    ["read", "Col_Read"],
-    ["write", "Col_Write"],
-    ["append", "Col_Append"],
-    ["appendTo", "Col_AppendTo"],
+    ["create", "Col_Create", true],
+    ["read", "Col_Read", true],
+    ["append", "Col_Append", false],
+    ["appendTo", "Col_AppendTo", true],
 ] as const;
 
 const useStyles = makeStyles({
@@ -49,10 +50,10 @@ function normalizeVersion(version: string): string {
 }
 
 function missingFlags(table: AllowedTable): string[] {
-    return FLAGS.filter(([flag]) => !table[flag]).map(([, key]) => key);
+    return FLAGS.filter(([flag, , required]) => required && !table[flag]).map(([, key]) => key);
 }
 
-export function SetupPage(props: { title: string | null }): React.ReactElement {
+export function SetupPage(props: { title: string | null; designer?: boolean }): React.ReactElement {
     const { t, api } = useServices();
     const styles = useStyles();
     const [status, setStatus] = React.useState<SetupStatus | null>(null);
@@ -60,6 +61,10 @@ export function SetupPage(props: { title: string | null }): React.ReactElement {
     const [loading, setLoading] = React.useState(true);
 
     const load = React.useCallback(() => {
+        if (props.designer) {
+            setLoading(false);
+            return;
+        }
         void (async () => {
             setLoading(true);
             setError(null);
@@ -71,7 +76,7 @@ export function SetupPage(props: { title: string | null }): React.ReactElement {
                 setLoading(false);
             }
         })();
-    }, [api]);
+    }, [api, props.designer]);
     React.useEffect(load, [load]);
 
     const item = (state: CheckState, text: string, key: string) => (
@@ -93,6 +98,7 @@ export function SetupPage(props: { title: string | null }): React.ReactElement {
                 </Button>
             </div>
             {api.isFake && <ErrorBar intent="info">{t("FakeData")}</ErrorBar>}
+            {props.designer && <ErrorBar intent="info">{t("DesignerPreview")}</ErrorBar>}
             {error && <ErrorBar>{t("LoadError", error)}</ErrorBar>}
             {loading && !status && <Spinner label={t("Loading")} />}
             {status && (
@@ -193,9 +199,9 @@ function TablesSection(props: { tables: AllowedTable[] }): React.ReactElement {
                             <TableCell>
                                 {table.label} <span style={{ color: tokens.colorNeutralForeground3 }}>({table.table})</span>
                             </TableCell>
-                            {FLAGS.map(([flag]) => (
+                            {FLAGS.map(([flag, , required]) => (
                                 <TableCell key={flag} className={styles.flag}>
-                                    <Mark state={table[flag] ? "ok" : "error"} label={t(table[flag] ? "Has" : "HasNot")} />
+                                    <Mark state={table[flag] ? "ok" : required ? "error" : "info"} label={t(table[flag] ? "Has" : "HasNot")} />
                                 </TableCell>
                             ))}
                         </TableRow>

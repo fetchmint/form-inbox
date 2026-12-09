@@ -58,7 +58,7 @@ The Setup page (step 5) and the rule designer show what is missing in plain lang
 1. Set the relay URL: make.powerapps.com → **Solutions** → **Default solution** → **Environment variables** → *Form Inbox relay URL* → **New value** → paste the **relayUrl**.
 2. Open the **Form Inbox** app → **Setup**. You should see:
    - ✓ the application user exists with both roles;
-   - the tables it may write to, with Create/Read/Write/Append/Append To;
+   - the tables it may write to: ✓ for Create, Read and Append To on each (Append shows – when not granted; only some rules need it, and the rule designer tells you which);
    - the relay version versus the solution version;
    - the last submission received (none yet).
 
