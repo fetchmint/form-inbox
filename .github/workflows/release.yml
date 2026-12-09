@@ -34,8 +34,17 @@ jobs:
           grep -qE "<Version>$version\.[0-9]+</Version>" solution/src/Other/Solution.xml
           grep -q "releases/download/v$version/released-package.zip" infra/main.bicep
 
+      # Same command as docker-compose.yml; the relay tests need Azurite.
+      - name: Start Azurite
+        run: >-
+          docker run -d --name azurite -p 10400:10000 -p 10401:10001 -p 10402:10002
+          mcr.microsoft.com/azure-storage/azurite:3.38.0
+          azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --skipApiVersionCheck --loose
+
       - name: Test
         run: dotnet test --solution FormInbox.slnx -c Release
+        env:
+          FORMINBOX_AZURITE: "1"
 
       - name: Solution (managed)
         run: |
