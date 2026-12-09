@@ -31,11 +31,11 @@
           <attribute name="fmint_outcome" />
           <attribute name="fmint_submissionid" />
           <order attribute="fmint_receivedon" descending="true" />
-          <filter>
+          <filter type="and"><condition attribute="statecode" operator="eq" value="0" /><filter>
             <condition attribute="fmint_status" operator="in">
               <value>614420005</value>
             </condition>
-          </filter>
+          </filter></filter>
         </entity>
       </fetch>
     </fetchxml>

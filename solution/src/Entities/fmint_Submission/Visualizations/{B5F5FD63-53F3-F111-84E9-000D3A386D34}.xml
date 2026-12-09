@@ -21,9 +21,9 @@
     </datadefinition>
   </datadescription>
   <presentationdescription>
-    <Chart Palette="None" PaletteCustomColors="55,118,193">
+    <Chart Palette="None" PaletteCustomColors="55,118,193; 237,125,49; 160,116,166; 255,192,0; 68,114,196; 112,173,71; 37,94,145">
       <Series>
-        <Series ChartType="Bar" IsValueShownAsLabel="True" Font="{0}, 9px" LabelForeColor="59, 59, 59" CustomProperties="PointWidth=0.75, MaxPixelPointWidth=40" />
+        <Series ChartType="Column" IsValueShownAsLabel="True" Font="{0}, 9px" LabelForeColor="59, 59, 59" CustomProperties="PointWidth=0.75, MaxPixelPointWidth=40" />
       </Series>
       <ChartAreas>
         <ChartArea BorderColor="White" BorderDashStyle="Solid">

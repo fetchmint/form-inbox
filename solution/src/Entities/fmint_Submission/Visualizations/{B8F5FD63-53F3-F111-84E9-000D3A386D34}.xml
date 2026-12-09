@@ -24,21 +24,27 @@
     </datadefinition>
   </datadescription>
   <presentationdescription>
-    <Chart Palette="None" PaletteCustomColors="91,151,213; 237,125,49; 160,116,166; 255,192,0; 68,114,196; 112,173,71; 37,94,145">
+    <Chart Palette="None" PaletteCustomColors="55,118,193; 237,125,49; 160,116,166; 255,192,0; 68,114,196; 112,173,71; 37,94,145">
       <Series>
-        <Series ChartType="Doughnut" IsValueShownAsLabel="True" Font="{0}, 9px" LabelForeColor="59, 59, 59" CustomProperties="PieLabelStyle=Inside, PieDrawingStyle=Default" />
+        <Series ChartType="Column" IsValueShownAsLabel="True" Font="{0}, 9px" LabelForeColor="59, 59, 59" CustomProperties="PointWidth=0.75, MaxPixelPointWidth=40" />
       </Series>
       <ChartAreas>
         <ChartArea BorderColor="White" BorderDashStyle="Solid">
-          <Area3DStyle Enable3D="False" />
+          <AxisY LabelAutoFitMinFontSize="8" TitleForeColor="59, 59, 59" TitleFont="{0}, 10.5px" LineColor="165, 172, 181" IntervalAutoMode="VariableCount">
+            <MajorGrid LineColor="239, 242, 246" />
+            <MajorTickMark LineColor="165, 172, 181" />
+            <LabelStyle Font="{0}, 10.5px" ForeColor="59, 59, 59" />
+          </AxisY>
+          <AxisX LabelAutoFitMinFontSize="8" TitleForeColor="59, 59, 59" TitleFont="{0}, 10.5px" LineColor="165, 172, 181" IntervalAutoMode="VariableCount">
+            <MajorTickMark LineColor="165, 172, 181" />
+            <MajorGrid LineColor="Transparent" />
+            <LabelStyle Font="{0}, 10.5px" ForeColor="59, 59, 59" />
+          </AxisX>
         </ChartArea>
       </ChartAreas>
       <Titles>
         <Title Alignment="TopLeft" DockingOffset="-3" Font="{0}, 13px" ForeColor="59, 59, 59" />
       </Titles>
-      <Legends>
-        <Legend Alignment="Center" LegendStyle="Table" Docking="right" IsEquallySpacedItems="True" Font="{0}, 11px" ShadowColor="0, 0, 0, 0" ForeColor="59, 59, 59" />
-      </Legends>
     </Chart>
   </presentationdescription>
   <isdefault>0</isdefault>

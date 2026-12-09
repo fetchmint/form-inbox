@@ -1,6 +1,6 @@
 import * as React from "react";
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
-import { createDataverseApi, isHarnessPlaceholder } from "../shared/dataverse";
+import { createDataverseApi, isHarnessPlaceholder, getRecordId } from "../shared/dataverse";
 import { FAKE_WEB_FORM_ID } from "../shared/fakeApi";
 import { normalizeGuid } from "../shared/odata";
 import { Services, Shell, createStrings } from "../shared/ui";
@@ -29,6 +29,7 @@ export class RuleDesigner implements ComponentFramework.ReactControl<IInputs, IO
             React.createElement(RuleDesignerView, {
                 value: isHarnessPlaceholder(api, raw) ? null : raw,
                 webFormId,
+                ruleId: getRecordId(context),
                 disabled: context.mode.isControlDisabled,
                 onChange: this.onChange,
             }),

@@ -142,6 +142,7 @@ export interface SubmissionSummary {
     name: string;
     receivedOn: string | null;
     status: number | null;
+    senderEmail?: string | null;
 }
 
 export interface OwnerOption {

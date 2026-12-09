@@ -27,6 +27,8 @@ export interface DataverseApi {
 export interface TestRuleRequest {
     /** Draft rule definition JSON. */
     definition: string;
+    /** The rule being edited, so the check "an earlier rule hides this one" doesn't compare it with its own saved copy. */
+    ruleId?: string | null;
     webFormId?: string | null;
     /** Without a submission only validation runs. */
     submissionId?: string | null;
@@ -126,8 +128,10 @@ class WebDataverseApi implements DataverseApi {
         const body: Record<string, string> = { Definition: request.definition };
         const webFormId = normalizeGuid(request.webFormId);
         const submissionId = normalizeGuid(request.submissionId);
+        const ruleId = normalizeGuid(request.ruleId);
         if (webFormId) body.WebFormId = webFormId;
         if (submissionId) body.SubmissionId = submissionId;
+        if (ruleId) body.RuleId = ruleId;
         const response = await this.request<{ Result?: string }>("POST", "fmint_TestRule", body);
         const result = JSON.parse(response.Result ?? "{}") as Partial<TestRuleResult>;
         return { ...result, valid: result.valid ?? false, errors: result.errors ?? [], warnings: result.warnings ?? [] };
@@ -189,13 +193,14 @@ class WebDataverseApi implements DataverseApi {
         const guid = requireGuid(webFormId);
         const result = await this.webAPI.retrieveMultipleRecords(
             "fmint_submission",
-            `?$select=fmint_name,fmint_receivedon,fmint_status&$filter=_fmint_webformid_value eq ${guid}&$orderby=fmint_receivedon desc&$top=25`,
+            `?$select=fmint_name,fmint_receivedon,fmint_status,fmint_senderemail&$filter=_fmint_webformid_value eq ${guid}&$orderby=fmint_receivedon desc&$top=25`,
         );
         return result.entities.map((e: Row) => ({
             id: readString(e, "fmint_submissionid") ?? "",
             name: readString(e, "fmint_name") ?? "",
             receivedOn: readString(e, "fmint_receivedon"),
             status: readNumber(e, "fmint_status"),
+            senderEmail: readString(e, "fmint_senderemail"),
         }));
     }
 

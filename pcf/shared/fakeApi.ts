@@ -298,7 +298,7 @@ export class FakeDataverseApi implements DataverseApi {
 
     public async listSubmissions(): Promise<SubmissionSummary[]> {
         await delay();
-        return SUBMISSIONS.map(({ id, name, receivedOn, status }) => ({ id, name, receivedOn, status }));
+        return SUBMISSIONS.map(({ id, name, receivedOn, status, payload }) => ({ id, name, receivedOn, status, senderEmail: payload.fields.email?.[0] ?? null }));
     }
 
     public async searchOwners(type: "team" | "user", text: string): Promise<OwnerOption[]> {

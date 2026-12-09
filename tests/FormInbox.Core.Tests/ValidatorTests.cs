@@ -123,6 +123,15 @@ public class ValidatorTests
     }
 
     [Fact]
+    public void A_rule_never_hides_itself()
+    {
+        var saved = Rules.Row(Rules.Kayak(), "Kayak booking", 2);
+
+        // The designer sends the edited rule's id with the draft; its own saved copy must not count as "earlier".
+        Assert.Empty(RuleValidator.HiddenBy(saved.Id, saved.Order, saved.CreatedOn, Rules.Kayak(), [saved]));
+    }
+
+    [Fact]
     public void Definition_round_trips_through_json()
     {
         var json = Rules.Kayak().ToJson();

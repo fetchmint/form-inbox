@@ -25,6 +25,8 @@ export interface RuleDesignerProps {
     /** Stored fmint_definition. */
     value: string | null;
     webFormId: string | null;
+    /** The rule record being edited (null for a new rule). */
+    ruleId: string | null;
     disabled: boolean;
     onChange: (json: string) => void;
 }
@@ -96,7 +98,7 @@ export function RuleDesigner(props: RuleDesignerProps): React.ReactElement {
 
     // Validation: TestRule without a submission, a moment after the last edit.
     const debouncedJson = useDebounced(json, 700);
-    const validation = useAsync<TestRuleResult | null>(debouncedJson ? () => api.testRule({ definition: debouncedJson, webFormId }) : null, [api, debouncedJson, webFormId]);
+    const validation = useAsync<TestRuleResult | null>(debouncedJson ? () => api.testRule({ definition: debouncedJson, webFormId, ruleId: props.ruleId }) : null, [api, debouncedJson, webFormId, props.ruleId]);
     const messages: Messages = validation.value ? { errors: validation.value.errors, warnings: validation.value.warnings } : NO_MESSAGES;
     const checking = validation.loading || debouncedJson !== json;
 
@@ -292,7 +294,7 @@ export function RuleDesigner(props: RuleDesignerProps): React.ReactElement {
                 </RadioGroup>
             </StepCard>
 
-            <TestPanel definition={json} webFormId={webFormId} />
+            <TestPanel definition={json} webFormId={webFormId} ruleId={props.ruleId} />
         </div>
     );
 }

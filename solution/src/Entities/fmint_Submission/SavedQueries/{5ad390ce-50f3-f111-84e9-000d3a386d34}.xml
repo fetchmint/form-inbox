@@ -31,7 +31,7 @@
           <attribute name="fmint_outcome" />
           <attribute name="fmint_submissionid" />
           <order attribute="fmint_receivedon" descending="true" />
-          <filter type="or">
+          <filter type="and"><condition attribute="statecode" operator="eq" value="0" /><filter type="or">
             <condition attribute="fmint_status" operator="in">
               <value>614420004</value>
               <value>614420006</value>
@@ -43,7 +43,7 @@
               </condition>
               <condition attribute="fmint_receivedon" operator="olderthan-x-minutes" value="15" />
             </filter>
-          </filter>
+          </filter></filter>
         </entity>
       </fetch>
     </fetchxml>

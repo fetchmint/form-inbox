@@ -36,11 +36,11 @@ const useStyles = makeStyles({
 });
 
 function submissionText(s: SubmissionSummary, status: string): string {
-    return `${s.name} · ${formatDateTime(s.receivedOn)} · ${status}`;
+    return [s.senderEmail?.trim() ? s.senderEmail : s.name, formatDateTime(s.receivedOn), status].filter(Boolean).join(" · ");
 }
 
 /** Dry run of the draft rule against one real submission. Changes nothing. */
-export function TestPanel(props: { definition: string; webFormId: string | null }): React.ReactElement {
+export function TestPanel(props: { definition: string; webFormId: string | null; ruleId: string | null }): React.ReactElement {
     const { t, api } = useServices();
     const styles = useStyles();
     const { webFormId } = props;
@@ -60,7 +60,7 @@ export function TestPanel(props: { definition: string; webFormId: string | null 
             setRunning(true);
             setError(null);
             try {
-                const r = await api.testRule({ definition, webFormId, submissionId: selected });
+                const r = await api.testRule({ definition, webFormId, submissionId: selected, ruleId: props.ruleId });
                 setResult({ result: r, definition, submissionId: selected });
             } catch (e) {
                 setError(errorText(e));
