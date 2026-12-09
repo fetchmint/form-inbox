@@ -10,7 +10,7 @@ export class SetupPage implements ComponentFramework.ReactControl<IInputs, IOutp
 
     public init(context: ComponentFramework.Context<IInputs>): void {
         context.mode.trackContainerResize(true);
-        this.services = { t: createStrings(context.resources), api: createDataverseApi(context) };
+        this.services = { t: createStrings(context.resources, "SetupPage"), api: createDataverseApi(context) };
     }
 
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {

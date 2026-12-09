@@ -16,13 +16,13 @@
         <Titles>
           <Title LCID="1033" Title="Inbox" />
           <Title LCID="1043" Title="Inbox" />
-          <Title LCID="1036" Title="Boîte de réception" />
+          <Title LCID="1036" Title="Inbox" />
         </Titles>
         <SubArea Id="dashboard" Url="/main.aspx?pagetype=dashboard&amp;id={bbf5fd63-53f3-f111-84e9-000d3a386d34}" Icon="/_imgs/area/18_home.png">
           <Titles>
             <Title LCID="1033" Title="Dashboard" />
             <Title LCID="1043" Title="Dashboard" />
-            <Title LCID="1036" Title="Tableau de bord" />
+            <Title LCID="1036" Title="Dashboard" />
           </Titles>
         </SubArea>
         <SubArea Id="submissions" Entity="fmint_submission" />
@@ -30,8 +30,8 @@
       <Group Id="configure">
         <Titles>
           <Title LCID="1033" Title="Configure" />
-          <Title LCID="1043" Title="Configuratie" />
-          <Title LCID="1036" Title="Configuration" />
+          <Title LCID="1043" Title="Configure" />
+          <Title LCID="1036" Title="Configure" />
         </Titles>
         <SubArea Id="webforms" Entity="fmint_webform" />
         <SubArea Id="rules" Entity="fmint_rule" />
@@ -40,5 +40,7 @@
   </SiteMap>
   <LocalizedNames>
     <LocalizedName description="Form Inbox" languagecode="1033" />
+    <LocalizedName description="Form Inbox" languagecode="1036" />
+    <LocalizedName description="Form Inbox" languagecode="1043" />
   </LocalizedNames>
 </AppModuleSiteMap>

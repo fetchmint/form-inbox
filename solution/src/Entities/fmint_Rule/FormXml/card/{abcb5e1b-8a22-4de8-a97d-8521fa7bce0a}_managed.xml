@@ -10,6 +10,8 @@
         <tab name="general" verticallayout="true" id="{e56a47aa-273d-474e-bbf2-2232e7157cf6}" IsUserDefined="0">
           <labels>
             <label description="" languagecode="1033" />
+            <label description="" languagecode="1036" />
+            <label description="" languagecode="1043" />
           </labels>
           <columns>
             <column width="25%">
@@ -17,6 +19,8 @@
                 <section name="ColorStrip" showlabel="false" showbar="false" columns="1" IsUserDefined="0" id="{3cd36334-458d-49c4-8682-bac8925a6047}">
                   <labels>
                     <label description="ColorStrip" languagecode="1033" />
+                    <label description="ColorStrip" languagecode="1036" />
+                    <label description="ColorStrip" languagecode="1043" />
                   </labels>
                 </section>
               </sections>
@@ -26,23 +30,31 @@
                 <section name="CardHeader" showlabel="false" showbar="false" columns="111" id="{5b07bbbc-a457-44f7-ac47-05a1a35d921f}" IsUserDefined="0">
                   <labels>
                     <label description="Header" languagecode="1033" />
+                    <label description="Header" languagecode="1036" />
+                    <label description="Header" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
                       <cell id="{8ed85049-cba7-43ca-bb73-75d9cdacb6fd}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="" languagecode="1033" />
+                          <label description="" languagecode="1036" />
+                          <label description="" languagecode="1043" />
                         </labels>
                         <control id="statuscode" classid="{5D68B988-0661-4db2-BC3E-17598AD3BE6C}" datafieldname="statuscode" disabled="false" />
                       </cell>
                       <cell id="{d692e21a-35ce-4674-bb77-7020d1928e08}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="" languagecode="1033" />
+                          <label description="" languagecode="1036" />
+                          <label description="" languagecode="1043" />
                         </labels>
                       </cell>
                       <cell id="{b0183240-c178-4567-bb6f-57c693c27dad}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="" languagecode="1033" />
+                          <label description="" languagecode="1036" />
+                          <label description="" languagecode="1043" />
                         </labels>
                       </cell>
                     </row>
@@ -51,12 +63,16 @@
                 <section name="CardDetails" showlabel="false" showbar="false" columns="1" id="{7a9f2f5c-b5db-4ea1-be3a-c7ae5b2c3e20}" IsUserDefined="0">
                   <labels>
                     <label description="Details" languagecode="1033" />
+                    <label description="Details" languagecode="1036" />
+                    <label description="Details" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
                       <cell id="{83f2b362-8d9e-46d8-a991-fd960576c50d}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="" languagecode="1033" />
+                          <label description="" languagecode="1036" />
+                          <label description="" languagecode="1043" />
                         </labels>
                         <control id="fmint_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="fmint_name" disabled="false" />
                       </cell>
@@ -66,23 +82,31 @@
                 <section name="CardFooter" showlabel="false" columns="1111" showbar="false" id="{34cea2e7-a40f-444f-b1ea-88405ce76089}" IsUserDefined="0">
                   <labels>
                     <label description="Footer" languagecode="1033" />
+                    <label description="Footer" languagecode="1036" />
+                    <label description="Footer" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
                       <cell id="{a67d5174-ed3d-48ea-a893-480048960bc7}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="" languagecode="1033" />
+                          <label description="" languagecode="1036" />
+                          <label description="" languagecode="1043" />
                         </labels>
                         <control id="createdon" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="createdon" disabled="false" />
                       </cell>
                       <cell id="{e50acc6f-f6b6-47a2-9a33-77c33a460276}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="" languagecode="1033" />
+                          <label description="" languagecode="1036" />
+                          <label description="" languagecode="1043" />
                         </labels>
                       </cell>
                       <cell id="{c62b57d7-7966-4c3b-8316-3bfff487595a}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="" languagecode="1033" />
+                          <label description="" languagecode="1036" />
+                          <label description="" languagecode="1043" />
                         </labels>
                       </cell>
                     </row>
@@ -98,9 +122,13 @@
     <CanBeDeleted>1</CanBeDeleted>
     <LocalizedNames>
       <LocalizedName description="Information" languagecode="1033" />
+      <LocalizedName description="Information" languagecode="1036" />
+      <LocalizedName description="Information" languagecode="1043" />
     </LocalizedNames>
     <Descriptions>
       <Description description="A card form for this entity." languagecode="1033" />
+      <Description description="A card form for this entity." languagecode="1036" />
+      <Description description="A card form for this entity." languagecode="1043" />
     </Descriptions>
   </systemform>
 </forms>

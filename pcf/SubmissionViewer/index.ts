@@ -10,7 +10,7 @@ export class SubmissionViewer implements ComponentFramework.ReactControl<IInputs
     private services: Services;
 
     public init(context: ComponentFramework.Context<IInputs>): void {
-        this.services = { t: createStrings(context.resources), api: createDataverseApi(context) };
+        this.services = { t: createStrings(context.resources, "SubmissionViewer"), api: createDataverseApi(context) };
     }
 
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {

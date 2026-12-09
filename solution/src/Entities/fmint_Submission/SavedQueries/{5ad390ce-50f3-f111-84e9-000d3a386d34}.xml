@@ -50,6 +50,8 @@
     <IntroducedVersion>0.1.0.0</IntroducedVersion>
     <LocalizedNames>
       <LocalizedName description="Needs attention" languagecode="1033" />
+      <LocalizedName description="Needs attention" languagecode="1036" />
+      <LocalizedName description="Needs attention" languagecode="1043" />
     </LocalizedNames>
   </savedquery>
 </savedqueries>

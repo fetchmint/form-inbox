@@ -44,9 +44,13 @@
   <isdefault>0</isdefault>
   <LocalizedNames>
     <LocalizedName description="This week by status" languagecode="1033" />
+    <LocalizedName description="This week by status" languagecode="1036" />
+    <LocalizedName description="This week by status" languagecode="1043" />
   </LocalizedNames>
   <Descriptions>
     <Description description="Submissions received this week." languagecode="1033" />
+    <Description description="Submissions received this week." languagecode="1036" />
+    <Description description="Submissions received this week." languagecode="1043" />
   </Descriptions>
   <IsCustomizable>1</IsCustomizable>
   <IntroducedVersion>0.1.0.0</IntroducedVersion>

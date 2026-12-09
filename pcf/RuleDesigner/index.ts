@@ -14,7 +14,7 @@ export class RuleDesigner implements ComponentFramework.ReactControl<IInputs, IO
 
     public init(context: ComponentFramework.Context<IInputs>, notifyOutputChanged: () => void): void {
         this.notifyOutputChanged = notifyOutputChanged;
-        this.services = { t: createStrings(context.resources), api: createDataverseApi(context) };
+        this.services = { t: createStrings(context.resources, "RuleDesigner"), api: createDataverseApi(context) };
     }
 
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {

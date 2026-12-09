@@ -3,12 +3,12 @@
   "version": "0.1.0",
   "description": "Fetchmint Form Inbox code components",
   "scripts": {
-    "build": "eslint shared && pcf-scripts build",
+    "build": "node scripts/english-strings.js && eslint shared && pcf-scripts build",
     "clean": "pcf-scripts clean",
     "lint": "pcf-scripts lint",
     "lint:fix": "pcf-scripts lint fix",
     "rebuild": "pcf-scripts rebuild",
-    "start": "pcf-scripts build && node scripts/harness.js",
+    "start": "node scripts/english-strings.js && pcf-scripts build && node scripts/harness.js",
     "refreshTypes": "pcf-scripts refreshTypes"
   },
   "dependencies": {

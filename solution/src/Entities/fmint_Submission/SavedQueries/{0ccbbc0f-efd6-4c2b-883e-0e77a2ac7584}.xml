@@ -32,6 +32,8 @@
     <IntroducedVersion>0.1.0.0</IntroducedVersion>
     <LocalizedNames>
       <LocalizedName description="Inactive Submissions" languagecode="1033" />
+      <LocalizedName description="Inactive Submissions" languagecode="1036" />
+      <LocalizedName description="Inactive Submissions" languagecode="1043" />
     </LocalizedNames>
   </savedquery>
 </savedqueries>

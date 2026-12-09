@@ -17,6 +17,8 @@
     <RelationshipDescription>
       <Descriptions>
         <Description description="Unique identifier for the organization" languagecode="1033" />
+        <Description description="Unique identifier for the organization" languagecode="1036" />
+        <Description description="Unique identifier for the organization" languagecode="1043" />
       </Descriptions>
     </RelationshipDescription>
   </EntityRelationship>
@@ -37,6 +39,8 @@
     <RelationshipDescription>
       <Descriptions>
         <Description description="Unique identifier for the organization" languagecode="1033" />
+        <Description description="Unique identifier for the organization" languagecode="1036" />
+        <Description description="Unique identifier for the organization" languagecode="1043" />
       </Descriptions>
     </RelationshipDescription>
   </EntityRelationship>
@@ -57,6 +61,8 @@
     <RelationshipDescription>
       <Descriptions>
         <Description description="Unique identifier for the organization" languagecode="1033" />
+        <Description description="Unique identifier for the organization" languagecode="1036" />
+        <Description description="Unique identifier for the organization" languagecode="1043" />
       </Descriptions>
     </RelationshipDescription>
   </EntityRelationship>

@@ -5,12 +5,18 @@
     <entity Name="fmint_WebForm">
       <LocalizedNames>
         <LocalizedName description="Web form" languagecode="1033" />
+        <LocalizedName description="Web form" languagecode="1036" />
+        <LocalizedName description="Web form" languagecode="1043" />
       </LocalizedNames>
       <LocalizedCollectionNames>
         <LocalizedCollectionName description="Web forms" languagecode="1033" />
+        <LocalizedCollectionName description="Web forms" languagecode="1036" />
+        <LocalizedCollectionName description="Web forms" languagecode="1043" />
       </LocalizedCollectionNames>
       <Descriptions>
         <Description description="A website form or external system that sends submissions to the relay." languagecode="1033" />
+        <Description description="A website form or external system that sends submissions to the relay." languagecode="1036" />
+        <Description description="A website form or external system that sends submissions to the relay." languagecode="1043" />
       </Descriptions>
       <attributes>
         <attribute PhysicalName="CreatedBy">
@@ -47,9 +53,13 @@
           <LookupTypes />
           <displaynames>
             <displayname description="Created By" languagecode="1033" />
+            <displayname description="Created By" languagecode="1036" />
+            <displayname description="Created By" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Unique identifier of the user who created the record." languagecode="1033" />
+            <Description description="Unique identifier of the user who created the record." languagecode="1036" />
+            <Description description="Unique identifier of the user who created the record." languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="CreatedOn">
@@ -87,9 +97,13 @@
           <Behavior>1</Behavior>
           <displaynames>
             <displayname description="Created On" languagecode="1033" />
+            <displayname description="Created On" languagecode="1036" />
+            <displayname description="Created On" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Date and time when the record was created." languagecode="1033" />
+            <Description description="Date and time when the record was created." languagecode="1036" />
+            <Description description="Date and time when the record was created." languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="CreatedOnBehalfBy">
@@ -126,9 +140,13 @@
           <LookupTypes />
           <displaynames>
             <displayname description="Created By (Delegate)" languagecode="1033" />
+            <displayname description="Created By (Delegate)" languagecode="1036" />
+            <displayname description="Created By (Delegate)" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Unique identifier of the delegate user who created the record." languagecode="1033" />
+            <Description description="Unique identifier of the delegate user who created the record." languagecode="1036" />
+            <Description description="Unique identifier of the delegate user who created the record." languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="fmint_AllowedExtensions">
@@ -166,6 +184,8 @@
           <Length>1000</Length>
           <displaynames>
             <displayname description="Allowed file types" languagecode="1033" />
+            <displayname description="Allowed file types" languagecode="1036" />
+            <displayname description="Allowed file types" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_AllowedOrigins">
@@ -202,9 +222,13 @@
           <MaxLength>4000</MaxLength>
           <displaynames>
             <displayname description="Allowed origins" languagecode="1033" />
+            <displayname description="Allowed origins" languagecode="1036" />
+            <displayname description="Allowed origins" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="One origin per line, e.g. https://www.example.be" languagecode="1033" />
+            <Description description="One origin per line, e.g. https://www.example.be" languagecode="1036" />
+            <Description description="One origin per line, e.g. https://www.example.be" languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="fmint_AllowNoOrigin">
@@ -244,22 +268,30 @@
             <IsCustomizable>1</IsCustomizable>
             <displaynames>
               <displayname description="Allow posts without Origin" languagecode="1033" />
+              <displayname description="Allow posts without Origin" languagecode="1036" />
+              <displayname description="Allow posts without Origin" languagecode="1043" />
             </displaynames>
             <options>
               <option value="1" ExternalValue="" IsHidden="0">
                 <labels>
                   <label description="Yes" languagecode="1033" />
+                  <label description="Yes" languagecode="1036" />
+                  <label description="Yes" languagecode="1043" />
                 </labels>
               </option>
               <option value="0" ExternalValue="" IsHidden="0">
                 <labels>
                   <label description="No" languagecode="1033" />
+                  <label description="No" languagecode="1036" />
+                  <label description="No" languagecode="1043" />
                 </labels>
               </option>
             </options>
           </optionset>
           <displaynames>
             <displayname description="Allow posts without Origin" languagecode="1033" />
+            <displayname description="Allow posts without Origin" languagecode="1036" />
+            <displayname description="Allow posts without Origin" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_ApiKeyHash">
@@ -297,6 +329,8 @@
           <Length>128</Length>
           <displaynames>
             <displayname description="API key hash" languagecode="1033" />
+            <displayname description="API key hash" languagecode="1036" />
+            <displayname description="API key hash" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_ApiKeyPrefix">
@@ -334,6 +368,8 @@
           <Length>16</Length>
           <displaynames>
             <displayname description="API key prefix" languagecode="1033" />
+            <displayname description="API key prefix" languagecode="1036" />
+            <displayname description="API key prefix" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_DailyCap">
@@ -371,6 +407,8 @@
           <MaxValue>1000000</MaxValue>
           <displaynames>
             <displayname description="Website posts per day" languagecode="1033" />
+            <displayname description="Website posts per day" languagecode="1036" />
+            <displayname description="Website posts per day" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_ErrorUrl">
@@ -408,6 +446,8 @@
           <Length>4000</Length>
           <displaynames>
             <displayname description="Error page" languagecode="1033" />
+            <displayname description="Error page" languagecode="1036" />
+            <displayname description="Error page" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_FormKey">
@@ -445,9 +485,13 @@
           <Length>64</Length>
           <displaynames>
             <displayname description="Form key" languagecode="1033" />
+            <displayname description="Form key" languagecode="1036" />
+            <displayname description="Form key" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Random, URL-safe key in the relay URL /f/&lt;form key&gt;." languagecode="1033" />
+            <Description description="Random, URL-safe key in the relay URL /f/&lt;form key&gt;." languagecode="1036" />
+            <Description description="Random, URL-safe key in the relay URL /f/&lt;form key&gt;." languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="fmint_KnownFields">
@@ -484,9 +528,13 @@
           <MaxLength>20000</MaxLength>
           <displaynames>
             <displayname description="Known fields" languagecode="1033" />
+            <displayname description="Known fields" languagecode="1036" />
+            <displayname description="Known fields" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Field names seen in submissions (written by the relay)." languagecode="1033" />
+            <Description description="Field names seen in submissions (written by the relay)." languagecode="1036" />
+            <Description description="Field names seen in submissions (written by the relay)." languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="fmint_Locale">
@@ -524,9 +572,13 @@
           <Length>20</Length>
           <displaynames>
             <displayname description="Locale" languagecode="1033" />
+            <displayname description="Locale" languagecode="1036" />
+            <displayname description="Locale" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="e.g. nl-BE: dates as dd/mm/yyyy and decimal commas." languagecode="1033" />
+            <Description description="e.g. nl-BE: dates as dd/mm/yyyy and decimal commas." languagecode="1036" />
+            <Description description="e.g. nl-BE: dates as dd/mm/yyyy and decimal commas." languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="fmint_MaxFields">
@@ -564,6 +616,8 @@
           <MaxValue>1000</MaxValue>
           <displaynames>
             <displayname description="Max fields" languagecode="1033" />
+            <displayname description="Max fields" languagecode="1036" />
+            <displayname description="Max fields" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_MaxFileKb">
@@ -601,6 +655,8 @@
           <MaxValue>100000</MaxValue>
           <displaynames>
             <displayname description="Max file size (KB)" languagecode="1033" />
+            <displayname description="Max file size (KB)" languagecode="1036" />
+            <displayname description="Max file size (KB)" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_MaxFiles">
@@ -638,6 +694,8 @@
           <MaxValue>20</MaxValue>
           <displaynames>
             <displayname description="Max files" languagecode="1033" />
+            <displayname description="Max files" languagecode="1036" />
+            <displayname description="Max files" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_MaxRequestMb">
@@ -675,6 +733,8 @@
           <MaxValue>100</MaxValue>
           <displaynames>
             <displayname description="Max request size (MB)" languagecode="1033" />
+            <displayname description="Max request size (MB)" languagecode="1036" />
+            <displayname description="Max request size (MB)" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_Name">
@@ -712,6 +772,8 @@
           <Length>400</Length>
           <displaynames>
             <displayname description="Name" languagecode="1033" />
+            <displayname description="Name" languagecode="1036" />
+            <displayname description="Name" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_NotifyTeamId">
@@ -748,6 +810,8 @@
           <LookupTypes />
           <displaynames>
             <displayname description="Notify team" languagecode="1033" />
+            <displayname description="Notify team" languagecode="1036" />
+            <displayname description="Notify team" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_RateLimit">
@@ -785,6 +849,8 @@
           <MaxValue>10000</MaxValue>
           <displaynames>
             <displayname description="Posts per IP per 10 minutes" languagecode="1033" />
+            <displayname description="Posts per IP per 10 minutes" languagecode="1036" />
+            <displayname description="Posts per IP per 10 minutes" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_ThankYouUrl">
@@ -822,6 +888,8 @@
           <Length>4000</Length>
           <displaynames>
             <displayname description="Thank-you page" languagecode="1033" />
+            <displayname description="Thank-you page" languagecode="1036" />
+            <displayname description="Thank-you page" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_WebFormId">
@@ -856,9 +924,13 @@
           <IsLocalizable>0</IsLocalizable>
           <displaynames>
             <displayname description="Web form" languagecode="1033" />
+            <displayname description="Web form" languagecode="1036" />
+            <displayname description="Web form" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Unique identifier for entity instances" languagecode="1033" />
+            <Description description="Unique identifier for entity instances" languagecode="1036" />
+            <Description description="Unique identifier for entity instances" languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="ImportSequenceNumber">
@@ -896,9 +968,13 @@
           <MaxValue>2147483647</MaxValue>
           <displaynames>
             <displayname description="Import Sequence Number" languagecode="1033" />
+            <displayname description="Import Sequence Number" languagecode="1036" />
+            <displayname description="Import Sequence Number" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Sequence number of the import that created this record." languagecode="1033" />
+            <Description description="Sequence number of the import that created this record." languagecode="1036" />
+            <Description description="Sequence number of the import that created this record." languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="ModifiedBy">
@@ -935,9 +1011,13 @@
           <LookupTypes />
           <displaynames>
             <displayname description="Modified By" languagecode="1033" />
+            <displayname description="Modified By" languagecode="1036" />
+            <displayname description="Modified By" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Unique identifier of the user who modified the record." languagecode="1033" />
+            <Description description="Unique identifier of the user who modified the record." languagecode="1036" />
+            <Description description="Unique identifier of the user who modified the record." languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="ModifiedOn">
@@ -975,9 +1055,13 @@
           <Behavior>1</Behavior>
           <displaynames>
             <displayname description="Modified On" languagecode="1033" />
+            <displayname description="Modified On" languagecode="1036" />
+            <displayname description="Modified On" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Date and time when the record was modified." languagecode="1033" />
+            <Description description="Date and time when the record was modified." languagecode="1036" />
+            <Description description="Date and time when the record was modified." languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="ModifiedOnBehalfBy">
@@ -1014,9 +1098,13 @@
           <LookupTypes />
           <displaynames>
             <displayname description="Modified By (Delegate)" languagecode="1033" />
+            <displayname description="Modified By (Delegate)" languagecode="1036" />
+            <displayname description="Modified By (Delegate)" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Unique identifier of the delegate user who modified the record." languagecode="1033" />
+            <Description description="Unique identifier of the delegate user who modified the record." languagecode="1036" />
+            <Description description="Unique identifier of the delegate user who modified the record." languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="OrganizationId">
@@ -1051,9 +1139,13 @@
           <LookupTypes />
           <displaynames>
             <displayname description="Organization Id" languagecode="1033" />
+            <displayname description="Organization Id" languagecode="1036" />
+            <displayname description="Organization Id" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Unique identifier for the organization" languagecode="1033" />
+            <Description description="Unique identifier for the organization" languagecode="1036" />
+            <Description description="Unique identifier for the organization" languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="OverriddenCreatedOn">
@@ -1091,9 +1183,13 @@
           <Behavior>1</Behavior>
           <displaynames>
             <displayname description="Record Created On" languagecode="1033" />
+            <displayname description="Record Created On" languagecode="1036" />
+            <displayname description="Record Created On" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Date and time that the record was migrated." languagecode="1033" />
+            <Description description="Date and time that the record was migrated." languagecode="1036" />
+            <Description description="Date and time that the record was migrated." languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="statecode">
@@ -1132,28 +1228,40 @@
             <IsCustomizable>1</IsCustomizable>
             <displaynames>
               <displayname description="Status" languagecode="1033" />
+              <displayname description="Status" languagecode="1036" />
+              <displayname description="Status" languagecode="1043" />
             </displaynames>
             <Descriptions>
               <Description description="Status of the Web form" languagecode="1033" />
+              <Description description="Status of the Web form" languagecode="1036" />
+              <Description description="Status of the Web form" languagecode="1043" />
             </Descriptions>
             <states>
               <state value="0" defaultstatus="1" invariantname="Active" IsHidden="0">
                 <labels>
                   <label description="Active" languagecode="1033" />
+                  <label description="Active" languagecode="1036" />
+                  <label description="Active" languagecode="1043" />
                 </labels>
               </state>
               <state value="1" defaultstatus="2" invariantname="Inactive" IsHidden="0">
                 <labels>
                   <label description="Inactive" languagecode="1033" />
+                  <label description="Inactive" languagecode="1036" />
+                  <label description="Inactive" languagecode="1043" />
                 </labels>
               </state>
             </states>
           </optionset>
           <displaynames>
             <displayname description="Status" languagecode="1033" />
+            <displayname description="Status" languagecode="1036" />
+            <displayname description="Status" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Status of the Web form" languagecode="1033" />
+            <Description description="Status of the Web form" languagecode="1036" />
+            <Description description="Status of the Web form" languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="statuscode">
@@ -1192,28 +1300,40 @@
             <IsCustomizable>1</IsCustomizable>
             <displaynames>
               <displayname description="Status Reason" languagecode="1033" />
+              <displayname description="Status Reason" languagecode="1036" />
+              <displayname description="Status Reason" languagecode="1043" />
             </displaynames>
             <Descriptions>
               <Description description="Reason for the status of the Web form" languagecode="1033" />
+              <Description description="Reason for the status of the Web form" languagecode="1036" />
+              <Description description="Reason for the status of the Web form" languagecode="1043" />
             </Descriptions>
             <statuses>
               <status value="1" state="0" IsHidden="0">
                 <labels>
                   <label description="Active" languagecode="1033" />
+                  <label description="Active" languagecode="1036" />
+                  <label description="Active" languagecode="1043" />
                 </labels>
               </status>
               <status value="2" state="1" IsHidden="0">
                 <labels>
                   <label description="Inactive" languagecode="1033" />
+                  <label description="Inactive" languagecode="1036" />
+                  <label description="Inactive" languagecode="1043" />
                 </labels>
               </status>
             </statuses>
           </optionset>
           <displaynames>
             <displayname description="Status Reason" languagecode="1033" />
+            <displayname description="Status Reason" languagecode="1036" />
+            <displayname description="Status Reason" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Reason for the status of the Web form" languagecode="1033" />
+            <Description description="Reason for the status of the Web form" languagecode="1036" />
+            <Description description="Reason for the status of the Web form" languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="TimeZoneRuleVersionNumber">
@@ -1250,9 +1370,13 @@
           <MaxValue>2147483647</MaxValue>
           <displaynames>
             <displayname description="Time Zone Rule Version Number" languagecode="1033" />
+            <displayname description="Time Zone Rule Version Number" languagecode="1036" />
+            <displayname description="Time Zone Rule Version Number" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="For internal use only." languagecode="1033" />
+            <Description description="For internal use only." languagecode="1036" />
+            <Description description="For internal use only." languagecode="1043" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="UTCConversionTimeZoneCode">
@@ -1289,9 +1413,13 @@
           <MaxValue>2147483647</MaxValue>
           <displaynames>
             <displayname description="UTC Conversion Time Zone Code" languagecode="1033" />
+            <displayname description="UTC Conversion Time Zone Code" languagecode="1036" />
+            <displayname description="UTC Conversion Time Zone Code" languagecode="1043" />
           </displaynames>
           <Descriptions>
             <Description description="Time zone code that was in use when the record was created." languagecode="1033" />
+            <Description description="Time zone code that was in use when the record was created." languagecode="1036" />
+            <Description description="Time zone code that was in use when the record was created." languagecode="1043" />
           </Descriptions>
         </attribute>
       </attributes>
@@ -1306,6 +1434,8 @@
           </EntityKeyAttributes>
           <displaynames>
             <displayname description="Form key" languagecode="1033" />
+            <displayname description="Form key" languagecode="1036" />
+            <displayname description="Form key" languagecode="1043" />
           </displaynames>
         </EntityKey>
       </EntityKeys>

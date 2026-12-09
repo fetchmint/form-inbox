@@ -32,6 +32,8 @@
     <IntroducedVersion>0.1.0.0</IntroducedVersion>
     <LocalizedNames>
       <LocalizedName description="Active Web forms" languagecode="1033" />
+      <LocalizedName description="Active Web forms" languagecode="1036" />
+      <LocalizedName description="Active Web forms" languagecode="1043" />
     </LocalizedNames>
   </savedquery>
 </savedqueries>

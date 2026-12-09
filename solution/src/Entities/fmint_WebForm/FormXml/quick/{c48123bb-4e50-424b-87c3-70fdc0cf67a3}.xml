@@ -10,6 +10,8 @@
         <tab verticallayout="true" id="{44edd312-2231-448c-8bed-8a3536e339ef}" IsUserDefined="1">
           <labels>
             <label description="" languagecode="1033" />
+            <label description="" languagecode="1036" />
+            <label description="" languagecode="1043" />
           </labels>
           <columns>
             <column width="100%">
@@ -17,12 +19,16 @@
                 <section showlabel="false" showbar="false" IsUserDefined="0" id="{3823dbac-afa1-472b-a3ab-7b6a570ca885}">
                   <labels>
                     <label description="General" languagecode="1033" />
+                    <label description="General" languagecode="1036" />
+                    <label description="General" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
                       <cell id="{ce28c47d-7659-437a-8068-baaec6bc0eac}">
                         <labels>
                           <label description="Name" languagecode="1033" />
+                          <label description="Name" languagecode="1036" />
+                          <label description="Name" languagecode="1043" />
                         </labels>
                         <control id="fmint_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="fmint_name" />
                       </cell>
@@ -39,6 +45,8 @@
     <CanBeDeleted>1</CanBeDeleted>
     <LocalizedNames>
       <LocalizedName description="Information" languagecode="1033" />
+      <LocalizedName description="Information" languagecode="1036" />
+      <LocalizedName description="Information" languagecode="1043" />
     </LocalizedNames>
   </systemform>
 </forms>

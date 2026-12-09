@@ -47,9 +47,13 @@
   <isdefault>0</isdefault>
   <LocalizedNames>
     <LocalizedName description="Submissions per web form" languagecode="1033" />
+    <LocalizedName description="Submissions per web form" languagecode="1036" />
+    <LocalizedName description="Submissions per web form" languagecode="1043" />
   </LocalizedNames>
   <Descriptions>
     <Description description="All time." languagecode="1033" />
+    <Description description="All time." languagecode="1036" />
+    <Description description="All time." languagecode="1043" />
   </Descriptions>
   <IsCustomizable>1</IsCustomizable>
   <IntroducedVersion>0.1.0.0</IntroducedVersion>

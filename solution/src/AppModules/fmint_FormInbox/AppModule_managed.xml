@@ -24,9 +24,13 @@
   </AppModuleRoleMaps>
   <LocalizedNames>
     <LocalizedName description="Form Inbox" languagecode="1033" />
+    <LocalizedName description="Form Inbox" languagecode="1036" />
+    <LocalizedName description="Form Inbox" languagecode="1043" />
   </LocalizedNames>
   <Descriptions>
     <Description description="Website forms into Dataverse: inbox, rules and setup." languagecode="1033" />
+    <Description description="Website forms into Dataverse: inbox, rules and setup." languagecode="1036" />
+    <Description description="Website forms into Dataverse: inbox, rules and setup." languagecode="1043" />
   </Descriptions>
   <appsettings>
     <appsetting settingdefinitionid.uniquename="AppChannel">

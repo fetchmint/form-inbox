@@ -21,9 +21,13 @@
     <IntroducedVersion>0.1.0.0</IntroducedVersion>
     <LocalizedNames>
       <LocalizedName description="Rules" languagecode="1033" />
+      <LocalizedName description="Rules" languagecode="1036" />
+      <LocalizedName description="Rules" languagecode="1043" />
     </LocalizedNames>
     <Descriptions>
       <Description description="All Active Rules" languagecode="1033" />
+      <Description description="All Active Rules" languagecode="1036" />
+      <Description description="All Active Rules" languagecode="1043" />
     </Descriptions>
   </savedquery>
 </savedqueries>

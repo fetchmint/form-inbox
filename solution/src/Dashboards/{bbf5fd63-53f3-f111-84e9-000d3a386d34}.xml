@@ -2,9 +2,13 @@
 <Dashboard xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <LocalizedNames>
     <LocalizedName description="Form Inbox" languagecode="1033" />
+    <LocalizedName description="Form Inbox" languagecode="1036" />
+    <LocalizedName description="Form Inbox" languagecode="1043" />
   </LocalizedNames>
   <Descriptions>
     <Description description="Submissions per day, per web form, this week, and the Needs attention list." languagecode="1033" />
+    <Description description="Submissions per day, per web form, this week, and the Needs attention list." languagecode="1036" />
+    <Description description="Submissions per day, per web form, this week, and the Needs attention list." languagecode="1043" />
   </Descriptions>
   <FormId>{bbf5fd63-53f3-f111-84e9-000d3a386d34}</FormId>
   <IsCustomizable>1</IsCustomizable>
@@ -16,6 +20,8 @@
           <tab name="main" verticallayout="true" id="{814fdf59-b1c8-45f3-aab5-6d36e4e28bed}" expanded="true" showlabel="false">
             <labels>
               <label description="Form Inbox" languagecode="1033" />
+              <label description="Form Inbox" languagecode="1036" />
+              <label description="Form Inbox" languagecode="1043" />
             </labels>
             <columns>
               <column width="100%">
@@ -23,12 +29,16 @@
                   <section name="s8e030bec" showlabel="false" showbar="false" columns="11" id="{b7b00b78-7446-49fe-a7dc-aecc4230f3a9}">
                     <labels>
                       <label description="" languagecode="1033" />
+                      <label description="" languagecode="1036" />
+                      <label description="" languagecode="1043" />
                     </labels>
                     <rows>
                       <row>
                         <cell id="{fc3e6420-48bd-467c-8a83-c4229ca62c5c}" rowspan="12" colspan="1" showlabel="false">
                           <labels>
                             <label description="Per day by status" languagecode="1033" />
+                            <label description="Per day by status" languagecode="1036" />
+                            <label description="Per day by status" languagecode="1043" />
                           </labels>
                           <control id="chart_4d2286d4" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}">
                             <parameters>
@@ -51,6 +61,8 @@
                         <cell id="{f45e0c31-9556-428e-ba66-18e62b619ced}" rowspan="12" colspan="1" showlabel="false">
                           <labels>
                             <label description="This week" languagecode="1033" />
+                            <label description="This week" languagecode="1036" />
+                            <label description="This week" languagecode="1043" />
                           </labels>
                           <control id="chart_99456adc" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}">
                             <parameters>
@@ -76,12 +88,16 @@
                   <section name="sec21f7ca" showlabel="false" showbar="false" columns="11" id="{a846ab72-3bf1-4878-9707-133ff0b4dd26}">
                     <labels>
                       <label description="" languagecode="1033" />
+                      <label description="" languagecode="1036" />
+                      <label description="" languagecode="1043" />
                     </labels>
                     <rows>
                       <row>
                         <cell id="{d2e2ebbf-e224-4bba-98fa-bc41897498a1}" rowspan="12" colspan="1" showlabel="false">
                           <labels>
                             <label description="Per web form" languagecode="1033" />
+                            <label description="Per web form" languagecode="1036" />
+                            <label description="Per web form" languagecode="1043" />
                           </labels>
                           <control id="chart_ffbb7999" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}">
                             <parameters>
@@ -104,6 +120,8 @@
                         <cell id="{80768917-e3f7-411a-9f20-1a0d0f7d4ff6}" rowspan="12" colspan="2" showlabel="true">
                           <labels>
                             <label description="Needs attention" languagecode="1033" />
+                            <label description="Needs attention" languagecode="1036" />
+                            <label description="Needs attention" languagecode="1043" />
                           </labels>
                           <control id="list_0dc98e4c" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}">
                             <parameters>

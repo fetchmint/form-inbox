@@ -1,24 +1,24 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <RibbonDiffXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <CustomActions>
     <CustomAction Id="fmint.submission.Convert.CustomAction" Location="Mscrm.Form.fmint_submission.MainTab.Save.Controls._children" Sequence="5">
       <CommandUIDefinition>
-        <Button Id="fmint.submission.Convert.Button" Command="fmint.submission.Convert.Command" LabelText="$LocLabels:fmint.submission.Convert.LabelText" ToolTipTitle="$LocLabels:fmint.submission.Convert.LabelText" Sequence="5" TemplateAlias="o1" ModernImage="CheckMark" />
+        <Button Id="fmint.submission.Convert.Button" Command="fmint.submission.Convert.Command" LabelText="Convert" ToolTipTitle="Convert" Sequence="5" TemplateAlias="o1" ModernImage="CheckMark" />
       </CommandUIDefinition>
     </CustomAction>
     <CustomAction Id="fmint.submission.MarkAsSpam.CustomAction" Location="Mscrm.Form.fmint_submission.MainTab.Save.Controls._children" Sequence="7">
       <CommandUIDefinition>
-        <Button Id="fmint.submission.MarkAsSpam.Button" Command="fmint.submission.MarkAsSpam.Command" LabelText="$LocLabels:fmint.submission.MarkAsSpam.LabelText" ToolTipTitle="$LocLabels:fmint.submission.MarkAsSpam.LabelText" Sequence="7" TemplateAlias="o1" ModernImage="Blocked" />
+        <Button Id="fmint.submission.MarkAsSpam.Button" Command="fmint.submission.MarkAsSpam.Command" LabelText="Mark as spam" ToolTipTitle="Mark as spam" Sequence="7" TemplateAlias="o1" ModernImage="Blocked" />
       </CommandUIDefinition>
     </CustomAction>
     <CustomAction Id="fmint.submission.MarkSelectedAsSpam.CustomAction" Location="Mscrm.HomepageGrid.fmint_submission.MainTab.Management.Controls._children" Sequence="5">
       <CommandUIDefinition>
-        <Button Id="fmint.submission.MarkSelectedAsSpam.Button" Command="fmint.submission.MarkSelectedAsSpam.Command" LabelText="$LocLabels:fmint.submission.MarkSelectedAsSpam.LabelText" ToolTipTitle="$LocLabels:fmint.submission.MarkSelectedAsSpam.LabelText" Sequence="5" TemplateAlias="o1" ModernImage="Blocked" />
+        <Button Id="fmint.submission.MarkSelectedAsSpam.Button" Command="fmint.submission.MarkSelectedAsSpam.Command" LabelText="Mark as spam" ToolTipTitle="Mark as spam" Sequence="5" TemplateAlias="o1" ModernImage="Blocked" />
       </CommandUIDefinition>
     </CustomAction>
     <CustomAction Id="fmint.submission.ProcessAgain.CustomAction" Location="Mscrm.Form.fmint_submission.MainTab.Save.Controls._children" Sequence="6">
       <CommandUIDefinition>
-        <Button Id="fmint.submission.ProcessAgain.Button" Command="fmint.submission.ProcessAgain.Command" LabelText="$LocLabels:fmint.submission.ProcessAgain.LabelText" ToolTipTitle="$LocLabels:fmint.submission.ProcessAgain.LabelText" Sequence="6" TemplateAlias="o1" ModernImage="Refresh" />
+        <Button Id="fmint.submission.ProcessAgain.Button" Command="fmint.submission.ProcessAgain.Command" LabelText="Process again" ToolTipTitle="Process again" Sequence="6" TemplateAlias="o1" ModernImage="Refresh" />
       </CommandUIDefinition>
     </CustomAction>
   </CustomActions>
@@ -96,26 +96,5 @@
       </EnableRule>
     </EnableRules>
   </RuleDefinitions>
-  <LocLabels>
-    <LocLabel Id="fmint.submission.Convert.LabelText">
-      <Titles>
-        <Title description="Convert" languagecode="1033" />
-      </Titles>
-    </LocLabel>
-    <LocLabel Id="fmint.submission.MarkAsSpam.LabelText">
-      <Titles>
-        <Title description="Mark as spam" languagecode="1033" />
-      </Titles>
-    </LocLabel>
-    <LocLabel Id="fmint.submission.MarkSelectedAsSpam.LabelText">
-      <Titles>
-        <Title description="Mark as spam" languagecode="1033" />
-      </Titles>
-    </LocLabel>
-    <LocLabel Id="fmint.submission.ProcessAgain.LabelText">
-      <Titles>
-        <Title description="Process again" languagecode="1033" />
-      </Titles>
-    </LocLabel>
-  </LocLabels>
+  <LocLabels />
 </RibbonDiffXml>

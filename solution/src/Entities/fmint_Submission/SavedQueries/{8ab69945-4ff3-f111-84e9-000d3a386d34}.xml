@@ -21,9 +21,13 @@
     <IntroducedVersion>0.1.0.0</IntroducedVersion>
     <LocalizedNames>
       <LocalizedName description="Submissions" languagecode="1033" />
+      <LocalizedName description="Submissions" languagecode="1036" />
+      <LocalizedName description="Submissions" languagecode="1043" />
     </LocalizedNames>
     <Descriptions>
       <Description description="All Active Submissions" languagecode="1033" />
+      <Description description="All Active Submissions" languagecode="1036" />
+      <Description description="All Active Submissions" languagecode="1043" />
     </Descriptions>
   </savedquery>
 </savedqueries>

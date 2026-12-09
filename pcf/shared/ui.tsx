@@ -1,13 +1,20 @@
 import * as React from "react";
 import { Card, FluentProvider, MessageBar, MessageBarBody, Link, Subtitle2, webLightTheme, makeStyles, tokens, useId } from "@fluentui/react-components";
 import type { DataverseApi } from "./dataverse";
+import { english } from "./english.generated";
 
 /** Reads a resx string; `{0}`, `{1}` are replaced by the arguments. */
 export type Strings = (key: string, ...args: (string | number)[]) => string;
 
-export function createStrings(resources: ComponentFramework.Resources): Strings {
+/**
+ * Strings for one control. Without a resx for the user's language the platform returns the key itself;
+ * then the English text is used, so the control never shows raw keys.
+ */
+export function createStrings(resources: ComponentFramework.Resources, control: string): Strings {
+    const fallback = english[control] ?? {};
     return (key, ...args) => {
-        const text = resources.getString(key) || key;
+        const found = resources.getString(key);
+        const text = found && found !== key ? found : fallback[key] ?? key;
         return args.reduce<string>((s, arg, i) => s.split(`{${i}}`).join(String(arg)), text);
     };
 }

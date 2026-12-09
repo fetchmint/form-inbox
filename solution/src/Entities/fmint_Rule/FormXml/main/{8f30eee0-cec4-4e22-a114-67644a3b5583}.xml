@@ -10,6 +10,8 @@
         <tab name="3cf3817c7b73" id="{d3e7f476-8a43-41a7-8dc7-b9ca14b92f4b}" expanded="true" showlabel="true">
           <labels>
             <label description="" languagecode="1033" />
+            <label description="" languagecode="1036" />
+            <label description="" languagecode="1043" />
           </labels>
           <columns>
             <column width="100%">
@@ -17,12 +19,16 @@
                 <section name="066bf3cd273c" showlabel="true" showbar="false" id="{3ca5b8b9-b155-477b-b481-0c3f105583dc}" columns="1">
                   <labels>
                     <label description="" languagecode="1033" />
+                    <label description="" languagecode="1036" />
+                    <label description="" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
                       <cell id="{904bc644-3f80-4ec4-b03e-0e74b4d8506c}">
                         <labels>
                           <label description="Name" languagecode="1033" />
+                          <label description="Name" languagecode="1036" />
+                          <label description="Name" languagecode="1043" />
                         </labels>
                         <control id="fmint_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="fmint_name" uniqueid="{87ed0f04-2b83-4c8a-9acf-916e9e117799}" />
                       </cell>
@@ -31,6 +37,8 @@
                       <cell id="{acee0353-a36e-4f13-a35e-68c8b8b5c56e}">
                         <labels>
                           <label description="Web form" languagecode="1033" />
+                          <label description="Web form" languagecode="1036" />
+                          <label description="Web form" languagecode="1043" />
                         </labels>
                         <control id="fmint_webformid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="fmint_webformid" uniqueid="{07be8c5a-aa33-45ef-956f-65cd5f1fd960}" />
                       </cell>
@@ -39,6 +47,8 @@
                       <cell id="{3a572efe-0d6e-412b-ab03-c04a48b0bf07}">
                         <labels>
                           <label description="Order" languagecode="1033" />
+                          <label description="Order" languagecode="1036" />
+                          <label description="Order" languagecode="1043" />
                         </labels>
                         <control id="fmint_order" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="fmint_order" uniqueid="{f135cf84-0cd5-4a4e-a01d-390144d21df0}" />
                       </cell>
@@ -47,6 +57,8 @@
                       <cell id="{f62c8ee8-8876-4c66-8d1a-e2541888ddae}">
                         <labels>
                           <label description="Active" languagecode="1033" />
+                          <label description="Active" languagecode="1036" />
+                          <label description="Active" languagecode="1043" />
                         </labels>
                         <control id="fmint_active" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="fmint_active" uniqueid="{83b71855-7ef6-420f-97cb-526aca674709}" />
                       </cell>
@@ -55,6 +67,8 @@
                       <cell id="{d92058cd-4254-4d33-927b-b145413b9233}">
                         <labels>
                           <label description="Summary" languagecode="1033" />
+                          <label description="Summary" languagecode="1036" />
+                          <label description="Summary" languagecode="1043" />
                         </labels>
                         <control id="fmint_summary" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="fmint_summary" uniqueid="{c0b3550b-8016-4a18-b871-de47fca43cd9}" disabled="true" />
                       </cell>
@@ -64,12 +78,16 @@
                 <section name="990c3f82d352" showlabel="true" showbar="false" id="{5440c927-f13e-4ce5-bfa3-71f1435320a9}" columns="1">
                   <labels>
                     <label description="" languagecode="1033" />
+                    <label description="" languagecode="1036" />
+                    <label description="" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
                       <cell id="{29db97d2-337b-4f14-950f-8bb6dadfcd14}" rowspan="20" showlabel="false">
                         <labels>
                           <label description="Definition" languagecode="1033" />
+                          <label description="Definition" languagecode="1036" />
+                          <label description="Definition" languagecode="1043" />
                         </labels>
                         <control id="fmint_definition" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="fmint_definition" uniqueid="{17e44161-284a-47e9-a750-2c79101fbfa0}" />
                       </cell>
@@ -119,9 +137,13 @@
     <CanBeDeleted>1</CanBeDeleted>
     <LocalizedNames>
       <LocalizedName description="Information" languagecode="1033" />
+      <LocalizedName description="Information" languagecode="1036" />
+      <LocalizedName description="Information" languagecode="1043" />
     </LocalizedNames>
     <Descriptions>
       <Description description="A form for this entity." languagecode="1033" />
+      <Description description="A form for this entity." languagecode="1036" />
+      <Description description="A form for this entity." languagecode="1043" />
     </Descriptions>
   </systemform>
 </forms>
