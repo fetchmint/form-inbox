@@ -9,18 +9,18 @@
       <tabs>
         <tab name="3cf3817c7b73" id="{d3e7f476-8a43-41a7-8dc7-b9ca14b92f4b}" expanded="true" showlabel="true">
           <labels>
-            <label description="" languagecode="1033" />
-            <label description="" languagecode="1036" />
-            <label description="" languagecode="1043" />
+            <label description="Rule" languagecode="1033" />
+            <label description="Rule" languagecode="1036" />
+            <label description="Rule" languagecode="1043" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
                 <section name="066bf3cd273c" showlabel="true" showbar="false" id="{3ca5b8b9-b155-477b-b481-0c3f105583dc}" columns="1">
                   <labels>
-                    <label description="" languagecode="1033" />
-                    <label description="" languagecode="1036" />
-                    <label description="" languagecode="1043" />
+                    <label description="General" languagecode="1033" />
+                    <label description="General" languagecode="1036" />
+                    <label description="General" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
@@ -77,9 +77,9 @@
                 </section>
                 <section name="990c3f82d352" showlabel="true" showbar="false" id="{5440c927-f13e-4ce5-bfa3-71f1435320a9}" columns="1">
                   <labels>
-                    <label description="" languagecode="1033" />
-                    <label description="" languagecode="1036" />
-                    <label description="" languagecode="1043" />
+                    <label description="Rule" languagecode="1033" />
+                    <label description="Rule" languagecode="1036" />
+                    <label description="Rule" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>

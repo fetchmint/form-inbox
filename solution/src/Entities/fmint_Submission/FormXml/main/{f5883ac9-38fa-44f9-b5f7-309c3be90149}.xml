@@ -9,18 +9,18 @@
       <tabs>
         <tab name="9bf0a9c50d6e" id="{3ee7183f-9c95-4edd-bad9-a061faf55a12}" expanded="true" showlabel="true">
           <labels>
-            <label description="" languagecode="1033" />
-            <label description="" languagecode="1036" />
-            <label description="" languagecode="1043" />
+            <label description="Submission" languagecode="1033" />
+            <label description="Submission" languagecode="1036" />
+            <label description="Submission" languagecode="1043" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
                 <section name="265a764fe29f" showlabel="true" showbar="false" id="{d2d54339-022f-4760-88db-ec331c9941cc}" columns="1">
                   <labels>
-                    <label description="" languagecode="1033" />
-                    <label description="" languagecode="1036" />
-                    <label description="" languagecode="1043" />
+                    <label description="Submission" languagecode="1033" />
+                    <label description="Submission" languagecode="1036" />
+                    <label description="Submission" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
@@ -37,9 +37,9 @@
                 </section>
                 <section name="cbd502b4ff86" showlabel="true" showbar="false" id="{ea18600d-d23c-411e-85cd-9d582f54e955}" columns="1">
                   <labels>
-                    <label description="" languagecode="1033" />
-                    <label description="" languagecode="1036" />
-                    <label description="" languagecode="1043" />
+                    <label description="Details" languagecode="1033" />
+                    <label description="Details" languagecode="1036" />
+                    <label description="Details" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>

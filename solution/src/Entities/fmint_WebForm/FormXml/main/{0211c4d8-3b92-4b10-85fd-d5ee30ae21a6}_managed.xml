@@ -9,26 +9,26 @@
       <tabs>
         <tab name="231a6c163fdf" id="{a95a030f-e5d9-4171-85f9-e69c1c3ac632}" expanded="true" showlabel="true">
           <labels>
-            <label description="" languagecode="1033" />
-            <label description="" languagecode="1036" />
-            <label description="" languagecode="1043" />
+            <label description="Web form" languagecode="1033" />
+            <label description="Web form" languagecode="1036" />
+            <label description="Web form" languagecode="1043" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
                 <section name="887ff3b6be98" showlabel="true" showbar="false" id="{e036ec7c-141d-40d4-9615-8e81e6ebc07f}" columns="1">
                   <labels>
-                    <label description="" languagecode="1033" />
-                    <label description="" languagecode="1036" />
-                    <label description="" languagecode="1043" />
+                    <label description="General" languagecode="1033" />
+                    <label description="General" languagecode="1036" />
+                    <label description="General" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
                       <cell id="{ecd7f318-8a71-49d1-ade5-e30896c27903}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Name" languagecode="1033" />
+                          <label description="Name" languagecode="1036" />
+                          <label description="Name" languagecode="1043" />
                         </labels>
                         <control id="fmint_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="fmint_name" uniqueid="{0cfdb562-e789-4cc2-b949-eb78e12f42fa}" />
                       </cell>
@@ -36,9 +36,9 @@
                     <row>
                       <cell id="{7b2a6466-1427-4448-aad6-36156e81fc77}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Form key" languagecode="1033" />
+                          <label description="Form key" languagecode="1036" />
+                          <label description="Form key" languagecode="1043" />
                         </labels>
                         <control id="fmint_formkey" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="fmint_formkey" uniqueid="{c9d66454-b4d0-4228-ae1e-70dd60a73658}" />
                       </cell>
@@ -46,9 +46,9 @@
                     <row>
                       <cell id="{c2171ab1-8e0c-4851-906b-9e92177257b4}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Allowed origins" languagecode="1033" />
+                          <label description="Allowed origins" languagecode="1036" />
+                          <label description="Allowed origins" languagecode="1043" />
                         </labels>
                         <control id="fmint_allowedorigins" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="fmint_allowedorigins" uniqueid="{0958d30e-16b4-4f07-8dbf-3a50853d8719}" />
                       </cell>
@@ -56,9 +56,9 @@
                     <row>
                       <cell id="{518d2e50-9e19-47e5-8b79-ac74cd0cdd47}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Thank-you page" languagecode="1033" />
+                          <label description="Thank-you page" languagecode="1036" />
+                          <label description="Thank-you page" languagecode="1043" />
                         </labels>
                         <control id="fmint_thankyouurl" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="fmint_thankyouurl" uniqueid="{3c31da07-ec27-485d-9979-b27a1a67512f}" />
                       </cell>
@@ -66,9 +66,9 @@
                     <row>
                       <cell id="{dd2b1d98-2447-47d2-80f2-866bbdfbfc9b}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Error page" languagecode="1033" />
+                          <label description="Error page" languagecode="1036" />
+                          <label description="Error page" languagecode="1043" />
                         </labels>
                         <control id="fmint_errorurl" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="fmint_errorurl" uniqueid="{c6362edd-8ef9-4f22-a881-d1c0bc2dc053}" />
                       </cell>
@@ -76,9 +76,9 @@
                     <row>
                       <cell id="{969bf19e-2669-4f20-a52c-97b35b11d325}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Locale" languagecode="1033" />
+                          <label description="Locale" languagecode="1036" />
+                          <label description="Locale" languagecode="1043" />
                         </labels>
                         <control id="fmint_locale" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="fmint_locale" uniqueid="{0fadd6dd-413e-43af-9833-9e087f2e05a3}" />
                       </cell>
@@ -86,9 +86,9 @@
                     <row>
                       <cell id="{a43e7fc8-29da-49b1-9603-2f28a1a8c753}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Notify team" languagecode="1033" />
+                          <label description="Notify team" languagecode="1036" />
+                          <label description="Notify team" languagecode="1043" />
                         </labels>
                         <control id="fmint_notifyteamid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="fmint_notifyteamid" uniqueid="{db58250d-b437-42b4-9947-af7427f06077}" />
                       </cell>
@@ -96,9 +96,9 @@
                     <row>
                       <cell id="{f80281eb-fc25-4273-a3bc-97b9da543b5b}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="API key prefix" languagecode="1033" />
+                          <label description="API key prefix" languagecode="1036" />
+                          <label description="API key prefix" languagecode="1043" />
                         </labels>
                         <control id="fmint_apikeyprefix" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="fmint_apikeyprefix" uniqueid="{3e4b7b78-444d-42a5-aba8-7a26231bd8e5}" />
                       </cell>
@@ -107,17 +107,17 @@
                 </section>
                 <section name="89778672b243" showlabel="true" showbar="false" id="{ce556642-6877-4861-a33b-00d8de3c4376}" columns="1">
                   <labels>
-                    <label description="" languagecode="1033" />
-                    <label description="" languagecode="1036" />
-                    <label description="" languagecode="1043" />
+                    <label description="Rules" languagecode="1033" />
+                    <label description="Rules" languagecode="1036" />
+                    <label description="Rules" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
                       <cell id="{3eaa551a-8ac4-4652-b70f-d494e0d9db18}" rowspan="8" colspan="1" showlabel="true">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Rules" languagecode="1033" />
+                          <label description="Rules" languagecode="1036" />
+                          <label description="Rules" languagecode="1043" />
                         </labels>
                         <control id="Rules" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{0ba16623-ac61-45a8-9f74-8f9cf02e2a6c}">
                           <parameters>
@@ -140,26 +140,26 @@
         </tab>
         <tab name="fcfdf00108a8" id="{e4cac85b-2b48-4af7-8c09-2bb3e9563d6e}" expanded="true" showlabel="true">
           <labels>
-            <label description="" languagecode="1033" />
-            <label description="" languagecode="1036" />
-            <label description="" languagecode="1043" />
+            <label description="Limits" languagecode="1033" />
+            <label description="Limits" languagecode="1036" />
+            <label description="Limits" languagecode="1043" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
                 <section name="af78d68e3754" showlabel="true" showbar="false" id="{773decb0-56a2-4b30-b037-b548f22be86d}" columns="1">
                   <labels>
-                    <label description="" languagecode="1033" />
-                    <label description="" languagecode="1036" />
-                    <label description="" languagecode="1043" />
+                    <label description="Limits (empty = default)" languagecode="1033" />
+                    <label description="Limits (empty = default)" languagecode="1036" />
+                    <label description="Limits (empty = default)" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
                       <cell id="{3b010af8-3ec7-456d-a2a1-f59eb3021056}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Allow posts without Origin" languagecode="1033" />
+                          <label description="Allow posts without Origin" languagecode="1036" />
+                          <label description="Allow posts without Origin" languagecode="1043" />
                         </labels>
                         <control id="fmint_allownoorigin" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="fmint_allownoorigin" uniqueid="{5ad3a2fb-33f6-4c84-8cdb-8405d8293300}" />
                       </cell>
@@ -167,9 +167,9 @@
                     <row>
                       <cell id="{6dee6875-b7ab-463f-9223-ed5f27343d70}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Max request size (MB)" languagecode="1033" />
+                          <label description="Max request size (MB)" languagecode="1036" />
+                          <label description="Max request size (MB)" languagecode="1043" />
                         </labels>
                         <control id="fmint_maxrequestmb" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="fmint_maxrequestmb" uniqueid="{534362ec-b598-453e-a9a6-eebf138862f9}" />
                       </cell>
@@ -177,9 +177,9 @@
                     <row>
                       <cell id="{6ca3b045-8086-4ef2-b104-5e203d62f029}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Max fields" languagecode="1033" />
+                          <label description="Max fields" languagecode="1036" />
+                          <label description="Max fields" languagecode="1043" />
                         </labels>
                         <control id="fmint_maxfields" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="fmint_maxfields" uniqueid="{a76386e7-9da5-461c-ae43-2835c89c8546}" />
                       </cell>
@@ -187,9 +187,9 @@
                     <row>
                       <cell id="{83cb8e87-b197-4787-b9b0-baa60dcc4fc0}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Max files" languagecode="1033" />
+                          <label description="Max files" languagecode="1036" />
+                          <label description="Max files" languagecode="1043" />
                         </labels>
                         <control id="fmint_maxfiles" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="fmint_maxfiles" uniqueid="{fceafe86-2d84-418c-bad6-189fe743aab2}" />
                       </cell>
@@ -197,9 +197,9 @@
                     <row>
                       <cell id="{6649efad-d8bf-42dc-be19-0e1333fb648a}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Max file size (KB)" languagecode="1033" />
+                          <label description="Max file size (KB)" languagecode="1036" />
+                          <label description="Max file size (KB)" languagecode="1043" />
                         </labels>
                         <control id="fmint_maxfilekb" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="fmint_maxfilekb" uniqueid="{422d0236-5bf8-40f4-a6a0-47b238a6866b}" />
                       </cell>
@@ -207,9 +207,9 @@
                     <row>
                       <cell id="{96b1e24a-77a0-4075-97cf-c84c286fd1ae}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Allowed file types" languagecode="1033" />
+                          <label description="Allowed file types" languagecode="1036" />
+                          <label description="Allowed file types" languagecode="1043" />
                         </labels>
                         <control id="fmint_allowedextensions" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="fmint_allowedextensions" uniqueid="{565a1753-a620-4cf0-b531-d4fc40f16e37}" />
                       </cell>
@@ -217,9 +217,9 @@
                     <row>
                       <cell id="{fd30d66f-b419-4b57-9074-c5777f4c4bcf}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Posts per IP per 10 minutes" languagecode="1033" />
+                          <label description="Posts per IP per 10 minutes" languagecode="1036" />
+                          <label description="Posts per IP per 10 minutes" languagecode="1043" />
                         </labels>
                         <control id="fmint_ratelimit" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="fmint_ratelimit" uniqueid="{f0d6757f-c758-46f7-8937-b078c71cf1e8}" />
                       </cell>
@@ -227,9 +227,9 @@
                     <row>
                       <cell id="{d27200f5-5d60-4178-b90c-8d66bd1cf0c5}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Website posts per day" languagecode="1033" />
+                          <label description="Website posts per day" languagecode="1036" />
+                          <label description="Website posts per day" languagecode="1043" />
                         </labels>
                         <control id="fmint_dailycap" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="fmint_dailycap" uniqueid="{2029adbf-99b9-44d4-812c-a4a6963352e3}" />
                       </cell>
@@ -238,17 +238,17 @@
                 </section>
                 <section name="74aa86047493" showlabel="true" showbar="false" id="{84a9f063-3bd3-47ec-b2e5-630ce7ef7c32}" columns="1">
                   <labels>
-                    <label description="" languagecode="1033" />
-                    <label description="" languagecode="1036" />
-                    <label description="" languagecode="1043" />
+                    <label description="Known fields" languagecode="1033" />
+                    <label description="Known fields" languagecode="1036" />
+                    <label description="Known fields" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
                       <cell id="{da6e3434-c9b8-4423-9c93-49c663873d0c}">
                         <labels>
-                          <label description="" languagecode="1033" />
-                          <label description="" languagecode="1036" />
-                          <label description="" languagecode="1043" />
+                          <label description="Known fields" languagecode="1033" />
+                          <label description="Known fields" languagecode="1036" />
+                          <label description="Known fields" languagecode="1043" />
                         </labels>
                         <control id="fmint_knownfields" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="fmint_knownfields" uniqueid="{83846dfb-1fc3-4bb7-b94d-c72546006ed3}" disabled="true" />
                       </cell>

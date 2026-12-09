@@ -9,18 +9,18 @@
       <tabs>
         <tab name="231a6c163fdf" id="{a95a030f-e5d9-4171-85f9-e69c1c3ac632}" expanded="true" showlabel="true">
           <labels>
-            <label description="" languagecode="1033" />
-            <label description="" languagecode="1036" />
-            <label description="" languagecode="1043" />
+            <label description="Web form" languagecode="1033" />
+            <label description="Web form" languagecode="1036" />
+            <label description="Web form" languagecode="1043" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
                 <section name="887ff3b6be98" showlabel="true" showbar="false" id="{e036ec7c-141d-40d4-9615-8e81e6ebc07f}" columns="1">
                   <labels>
-                    <label description="" languagecode="1033" />
-                    <label description="" languagecode="1036" />
-                    <label description="" languagecode="1043" />
+                    <label description="General" languagecode="1033" />
+                    <label description="General" languagecode="1036" />
+                    <label description="General" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
@@ -107,9 +107,9 @@
                 </section>
                 <section name="89778672b243" showlabel="true" showbar="false" id="{ce556642-6877-4861-a33b-00d8de3c4376}" columns="1">
                   <labels>
-                    <label description="" languagecode="1033" />
-                    <label description="" languagecode="1036" />
-                    <label description="" languagecode="1043" />
+                    <label description="Rules" languagecode="1033" />
+                    <label description="Rules" languagecode="1036" />
+                    <label description="Rules" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
@@ -140,18 +140,18 @@
         </tab>
         <tab name="fcfdf00108a8" id="{e4cac85b-2b48-4af7-8c09-2bb3e9563d6e}" expanded="true" showlabel="true">
           <labels>
-            <label description="" languagecode="1033" />
-            <label description="" languagecode="1036" />
-            <label description="" languagecode="1043" />
+            <label description="Limits" languagecode="1033" />
+            <label description="Limits" languagecode="1036" />
+            <label description="Limits" languagecode="1043" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
                 <section name="af78d68e3754" showlabel="true" showbar="false" id="{773decb0-56a2-4b30-b037-b548f22be86d}" columns="1">
                   <labels>
-                    <label description="" languagecode="1033" />
-                    <label description="" languagecode="1036" />
-                    <label description="" languagecode="1043" />
+                    <label description="Limits (empty = default)" languagecode="1033" />
+                    <label description="Limits (empty = default)" languagecode="1036" />
+                    <label description="Limits (empty = default)" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
@@ -238,9 +238,9 @@
                 </section>
                 <section name="74aa86047493" showlabel="true" showbar="false" id="{84a9f063-3bd3-47ec-b2e5-630ce7ef7c32}" columns="1">
                   <labels>
-                    <label description="" languagecode="1033" />
-                    <label description="" languagecode="1036" />
-                    <label description="" languagecode="1043" />
+                    <label description="Known fields" languagecode="1033" />
+                    <label description="Known fields" languagecode="1036" />
+                    <label description="Known fields" languagecode="1043" />
                   </labels>
                   <rows>
                     <row>
