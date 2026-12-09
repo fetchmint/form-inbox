@@ -62,6 +62,8 @@ The Setup page (step 5) and the rule designer show what is missing in plain lang
    - the relay version versus the solution version;
    - the last submission received (none yet).
 
+   ![Setup page](media/app-setup.png)
+
 Give the people who work the inbox **Form Inbox Reviewer**, and key users who edit web forms and rules **Form Inbox Manager**, on top of their usual role (e.g. Basic User).
 
 ## 6. Create a web form (2 min)

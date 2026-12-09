@@ -20,6 +20,8 @@ Two demo stories with plain HTML forms (no JavaScript), and an API example.
 
 ## The *Kayak rental* table
 
+![A kayak rental created from the form, with the booking PDF](../docs/media/app-kayak-rental.png)
+
 The kayak sample writes to a table of your own, to show that rules aren't limited to standard tables. Create it in make.powerapps.com → **Solutions** → your solution (its publisher prefix replaces `kyk_` below) → **New** → **Table**:
 
 | Column | Type | Notes |

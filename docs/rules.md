@@ -2,11 +2,13 @@
 
 A **rule** decides what a submission becomes. Every web form has its own rules, in order. When a submission arrives, Form Inbox tries the **active** rules from top to bottom; the **first rule whose conditions all match wins**. If none match, the submission waits in *Needs attention*.
 
-![Rule designer](media/rule-designer.png)
+![Rule designer](media/app-rule-designer.png)
 
 ## 1. Send a test submission first
 
 Fill in the website form once (or use `samples/api.sh`). It appears under **Submissions**. Open it: the *Submission viewer* shows every field the form sent, like `email`, `first_name`, `date`. These field names are what rules work with; the designer also suggests them.
+
+![Submission viewer](media/app-submission-viewer.png)
 
 ## 2. Create a rule
 
@@ -49,9 +51,13 @@ Text is compared without caring about upper/lower case or extra spaces. A field 
 
 When a value doesn't fit, the submission becomes *Failed* with a reason such as *"Column Start date expects a date, got 'next Friday'."* Nothing half-done is left behind: either all records are created or none.
 
+![A failed submission with its reason](media/app-failed.png)
+
 ## 3. Test it against a real submission
 
 Click **Test against a submission**, pick the test submission and read what would happen: whether the conditions match (✓/✗ per condition), which contact would be found or created, and every column of the main record. Testing never saves anything, and it runs with your own read permissions.
+
+![Test against a submission](media/app-rule-test.png)
 
 ## 4. Switch it on
 
@@ -62,6 +68,8 @@ Tick **Active** and save. Form Inbox checks the rule against Dataverse first; a 
 The designer also warns when an earlier rule already matches everything this rule matches, so this one would never run.
 
 ## Working the inbox
+
+![Submissions](media/app-inbox.png)
 
 The **Needs attention** view lists submissions that are *Needs attention*, *Failed*, or stuck in *New*/*Receiving* for more than 15 minutes.
 

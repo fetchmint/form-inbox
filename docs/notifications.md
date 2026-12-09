@@ -26,4 +26,6 @@ Records created by a rule are ordinary Dataverse records: your existing notifica
 
 ## Dashboard
 
+![Form Inbox dashboard](media/app-dashboard.png)
+
 The solution ships a **Form Inbox** dashboard: submissions per day by status (last 30 days), submissions per web form, this week's totals and the *Needs attention* list. To show these charts in your own app or a Dynamics dashboard: edit the dashboard → **Chart** → table *Submissions* → pick *Submissions per day by status* or *Submissions per web form*.
