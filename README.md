@@ -2,9 +2,11 @@
 
 **Website forms into Microsoft Dataverse and Dynamics 365.** Your website form posts to one URL. Every submission lands in an inbox inside Dataverse, and rules that a key user edits decide whether it automatically becomes real records — contact, account, any table, attachments, owner — or waits for review.
 
-![Testing a rule against a real submission in the rule designer](docs/media/app-rule-test.png)
+![A website form post becomes a contact and a kayak rental in Dynamics 365](docs/media/demo-submit.gif)
 
-More: [the inbox](docs/media/app-inbox.png) · [a submission](docs/media/app-submission-viewer.png) · [a failed one](docs/media/app-failed.png) · [the rule designer](docs/media/app-rule-designer.png) · [setup check](docs/media/app-setup.png) · [dashboard](docs/media/app-dashboard.png)
+*A website form post becomes a contact and a kayak rental in Dynamics 365, with the attachment, in seconds.*
+
+More: [testing a rule](docs/media/app-rule-test.png) · [the inbox](docs/media/app-inbox.png) · [a submission](docs/media/app-submission-viewer.png) · [a failed one](docs/media/app-failed.png) · [the rule designer](docs/media/app-rule-designer.png) · [setup check](docs/media/app-setup.png) · [dashboard](docs/media/app-dashboard.png)
 
 - **Works with the form you already have.** Change the form's `action`, or send a request with an API key.
 - **One relay for every form.** Changes are rule edits in Dynamics, not developer work.
