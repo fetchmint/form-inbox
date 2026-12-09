@@ -31,7 +31,7 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           grep -q "<Version>$version</Version>" Directory.Build.props
-          grep -q "<Version>$version.0</Version>" solution/src/Other/Solution.xml
+          grep -qE "<Version>$version\.[0-9]+</Version>" solution/src/Other/Solution.xml
           grep -q "releases/download/v$version/released-package.zip" infra/main.bicep
 
       - name: Test

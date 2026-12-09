@@ -47,6 +47,8 @@ cd pcf && npm ci && npm run build
 npm start          # test harness on http://localhost:8402 with fake data
 ```
 
+**Ship code components only through the solution.** Never `pac pcf push` into a test or client environment: it creates the controls through a temporary *PowerAppsTools_* solution, and later solution imports may not update them. Build `solution/FormInbox.cdsproj` and import the zip.
+
 **Raise a control's version for every change.** Dataverse skips importing a code component whose manifest version didn't change, so the change silently never goes live. `npm run build` (and CI) fails when a control's sources changed without a version bump; after bumping `version` in its `ControlManifest.Input.xml`, record it with `node scripts/check-versions.js --update`. The Setup page is a canvas custom page, which embeds its own copy of the control: after a SetupPage version bump, open *Form Inbox setup* in Power Apps Studio, accept **Update code components**, save, publish, publish the app, and export the solution again so the `.msapp` in `solution/src/CanvasApps` carries the new copy.
 
 React and Fluent UI are **platform libraries** and pinned to the versions Dataverse supports (React 16.14.0, `@fluentui/react-components` 9.46.2). Don't upgrade them with the rest.
@@ -66,4 +68,4 @@ The check asserts the package contains `FormInbox.Core.dll` (`dotnet pack` leave
 
 ## Releases
 
-Tag `vX.Y.Z` on `main`. The release workflow builds the managed solution, the relay package (`released-package.zip`), the ARM template, `SHA256SUMS` and a CycloneDX SBOM, attests them, and creates a draft GitHub release. Update the version in `Directory.Build.props`, `solution/src/Other/Solution.xml`, the `packageUri` default in `infra/main.bicep` and the Deploy button URL in the README first.
+Tag `vX.Y.Z` on `main`. The release workflow builds the managed solution, the relay package (`released-package.zip`), the ARM template, `SHA256SUMS` and a CycloneDX SBOM, attests them, and creates a draft GitHub release. Update the version in `Directory.Build.props`, `solution/src/Other/Solution.xml` (`X.Y.Z.<build>`; raise the build number for every import into a test environment), the `packageUri` default in `infra/main.bicep` and the Deploy button URL in the README first.
