@@ -1,8 +1,16 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Role id="{6e14415b-50f3-f111-84e9-000d3a386d34}" name="Form Inbox Service" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <IsCustomizable>1</IsCustomizable>
   <IsAutoAssigned>0</IsAutoAssigned>
   <RolePrivileges>
+    <RolePrivilege name="prvReadEntity" level="Global" />
+    <RolePrivilege name="prvReadAttribute" level="Global" />
+    <RolePrivilege name="prvReadRelationship" level="Global" />
+    <RolePrivilege name="prvReadOptionSet" level="Global" />
+    <RolePrivilege name="prvReadEntityKey" level="Global" />
+    <RolePrivilege name="prvReadOrganization" level="Global" />
+    <RolePrivilege name="prvReadTransactionCurrency" level="Global" />
+    <RolePrivilege name="prvReadAsyncOperation" level="Basic" />
     <RolePrivilege name="prvAppendfmint_Submission" level="Global" />
     <RolePrivilege name="prvAppendNote" level="Global" />
     <RolePrivilege name="prvAppendTofmint_Rule" level="Global" />

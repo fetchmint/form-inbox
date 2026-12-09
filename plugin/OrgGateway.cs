@@ -16,6 +16,7 @@ namespace FormInbox.Plugins
     /// <summary>The engine's view of Dataverse, on top of IOrganizationService.</summary>
     public sealed class OrgGateway : IOrgGateway
     {
+        private const int ObjectDoesNotExist = unchecked((int)0x80040217);
         private readonly IOrganizationService _user;
         private readonly IOrganizationService _system;
         private readonly Dictionary<string, EntityMetadata?> _metadata = new Dictionary<string, EntityMetadata?>(StringComparer.OrdinalIgnoreCase);
@@ -102,9 +103,10 @@ namespace FormInbox.Plugins
                 });
                 entity = response.EntityMetadata;
             }
-            catch (System.ServiceModel.FaultException<OrganizationServiceFault>)
+            catch (System.ServiceModel.FaultException<OrganizationServiceFault> ex)
+                when (ex.Detail.ErrorCode == ObjectDoesNotExist || (ex.Detail.Message ?? "").IndexOf("Could not find", StringComparison.OrdinalIgnoreCase) >= 0)
             {
-                entity = null; // Table doesn't exist.
+                entity = null; // Table doesn't exist. Anything else (e.g. a missing privilege) must surface as itself.
             }
             _metadata[logicalName] = entity;
             return entity;
