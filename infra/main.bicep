@@ -18,6 +18,15 @@ param name string = 'forminbox'
 @description('Relay package to deploy (fixed release asset). Leave empty when azd deploys the code.')
 param packageUri string = 'https://github.com/fetchmint/form-inbox/releases/download/v0.1.0/released-package.zip'
 
+@description('Upper limit for relay instances. A form relay rarely needs more than a few; raise it only for heavy traffic.')
+@minValue(1)
+@maxValue(1000)
+param maximumInstanceCount int = 10
+
+@description('Memory per relay instance (MB). 512 is enough for the relay and the cheapest option.')
+@allowed([ 512, 2048, 4096 ])
+param instanceMemoryMB int = 512
+
 @description('Tags for all resources (azd sets azd-env-name).')
 param tags object = {}
 
@@ -173,8 +182,8 @@ resource relay 'Microsoft.Web/sites@2024-11-01' = {
         }
       }
       scaleAndConcurrency: {
-        maximumInstanceCount: 40
-        instanceMemoryMB: 2048
+        maximumInstanceCount: maximumInstanceCount
+        instanceMemoryMB: instanceMemoryMB
       }
       runtime: { name: 'dotnet-isolated', version: '10.0' }
     }

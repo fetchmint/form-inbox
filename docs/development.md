@@ -38,7 +38,22 @@ az login                                                          # DefaultAzure
 cd relay && func start --port 8400
 ```
 
-Locally the relay uses your own Dataverse permissions as a stand-in for the managed identity.
+Locally the relay signs in with `DefaultAzureCredential`: by default your own `az login` (so it acts with *your* Dataverse rights, usually System Administrator — fine for development, but not a test of the service role). To test with exactly the service roles, use a development app registration with only *Form Inbox Service* and *Form Inbox – allowed tables* and put `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_CLIENT_SECRET` in `relay/local.settings.json` (git-ignored). In Azure the relay uses its user-assigned managed identity instead (it only does so when the platform provides one).
+
+## Deploy a development copy to Azure
+
+```bash
+azd env new forminbox-dev --location swedencentral
+azd env set AZURE_RESOURCE_GROUP rg-forminbox-dev
+azd env set DATAVERSE_URL https://<your-org>.crm4.dynamics.com
+azd env set ALERT_EMAIL you@example.com
+azd env set MAX_INSTANCES 2          # optional; the default is 10
+az group create -n rg-forminbox-dev -l swedencentral
+azd up                                # provisions (infra/main.bicep) and deploys the relay; packageUri stays empty
+azd down --purge --force              # removes everything again
+```
+
+Then create the Dataverse application user for the `forminbox-relay-id` managed identity (`docs/setup.md` steps 3–4).
 
 ## Code components
 

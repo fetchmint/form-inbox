@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.49.2.45890",
-      "templateHash": "11419379544051479715"
+      "templateHash": "8795559940650927332"
     }
   },
   "parameters": {
@@ -41,6 +41,27 @@
       "defaultValue": "https://github.com/fetchmint/form-inbox/releases/download/v0.1.0/released-package.zip",
       "metadata": {
         "description": "Relay package to deploy (fixed release asset). Leave empty when azd deploys the code."
+      }
+    },
+    "maximumInstanceCount": {
+      "type": "int",
+      "defaultValue": 10,
+      "minValue": 1,
+      "maxValue": 1000,
+      "metadata": {
+        "description": "Upper limit for relay instances. A form relay rarely needs more than a few; raise it only for heavy traffic."
+      }
+    },
+    "instanceMemoryMB": {
+      "type": "int",
+      "defaultValue": 512,
+      "allowedValues": [
+        512,
+        2048,
+        4096
+      ],
+      "metadata": {
+        "description": "Memory per relay instance (MB). 512 is enough for the relay and the cheapest option."
       }
     },
     "tags": {
@@ -287,8 +308,8 @@
             }
           },
           "scaleAndConcurrency": {
-            "maximumInstanceCount": 40,
-            "instanceMemoryMB": 2048
+            "maximumInstanceCount": "[parameters('maximumInstanceCount')]",
+            "instanceMemoryMB": "[parameters('instanceMemoryMB')]"
           },
           "runtime": {
             "name": "dotnet-isolated",

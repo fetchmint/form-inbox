@@ -22,7 +22,7 @@ The solution's labels are English. If your environment's base language is anothe
 2. Choose the subscription, a resource group and a region. Paste the **environment URL** and an **email address for alerts**.
 3. **Review + create**. When it's done, open **Outputs** and copy the **relayUrl** and the **clientId**.
 
-The deployment creates a Function app (Flex Consumption), a storage account (identity-based access, shared keys off), a user-assigned managed identity, Application Insights and one alert rule. It costs a few euros per month at low volume (mostly Application Insights ingestion).
+The deployment creates a Function app (Flex Consumption, at most 10 instances of 512 MB by default — change *Maximum instance count* if you expect heavy traffic), a storage account (identity-based access, shared keys off, raw submissions deleted after 14 days at the latest), a user-assigned managed identity, Application Insights with a Log Analytics workspace, and one alert rule. Idle it costs cents per day: the relay scales to zero, and the alert rule and storage are the only fixed costs.
 
 ## 3. Create the application user (3 min)
 
