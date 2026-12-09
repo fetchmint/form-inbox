@@ -14,6 +14,8 @@ Hands-on time: about 30 minutes. No command line needed.
 2. In [make.powerapps.com](https://make.powerapps.com), pick the environment → **Solutions** → **Import solution** → choose the zip → **Next** → **Import**.
 3. When asked for the environment variable *Form Inbox relay URL*, leave it empty for now; you get the URL in step 2.
 
+The solution's labels are English. If your environment's base language is another one, enable English first (Power Platform admin center → environment → **Settings** → **Languages**), otherwise table and column names may show up empty. The app's navigation has English, Dutch and French titles.
+
 ## 2. Deploy the relay (5 min, mostly waiting)
 
 1. Click **Deploy to Azure** in the README of the same release.

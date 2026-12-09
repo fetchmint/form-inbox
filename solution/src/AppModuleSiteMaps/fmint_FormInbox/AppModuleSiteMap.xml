@@ -9,36 +9,32 @@
     <Area Id="forminbox" ShowGroups="true">
       <Titles>
         <Title LCID="1033" Title="Form Inbox" />
+        <Title LCID="1043" Title="Form Inbox" />
+        <Title LCID="1036" Title="Form Inbox" />
       </Titles>
       <Group Id="inbox">
         <Titles>
           <Title LCID="1033" Title="Inbox" />
+          <Title LCID="1043" Title="Inbox" />
+          <Title LCID="1036" Title="Boîte de réception" />
         </Titles>
         <SubArea Id="dashboard" Url="/main.aspx?pagetype=dashboard&amp;id={bbf5fd63-53f3-f111-84e9-000d3a386d34}" Icon="/_imgs/area/18_home.png">
           <Titles>
             <Title LCID="1033" Title="Dashboard" />
+            <Title LCID="1043" Title="Dashboard" />
+            <Title LCID="1036" Title="Tableau de bord" />
           </Titles>
         </SubArea>
-        <SubArea Id="submissions" Entity="fmint_submission">
-          <Titles>
-            <Title LCID="1033" Title="Submissions" />
-          </Titles>
-        </SubArea>
+        <SubArea Id="submissions" Entity="fmint_submission" />
       </Group>
       <Group Id="configure">
         <Titles>
           <Title LCID="1033" Title="Configure" />
+          <Title LCID="1043" Title="Configuratie" />
+          <Title LCID="1036" Title="Configuration" />
         </Titles>
-        <SubArea Id="webforms" Entity="fmint_webform">
-          <Titles>
-            <Title LCID="1033" Title="Web forms" />
-          </Titles>
-        </SubArea>
-        <SubArea Id="rules" Entity="fmint_rule">
-          <Titles>
-            <Title LCID="1033" Title="Rules" />
-          </Titles>
-        </SubArea>
+        <SubArea Id="webforms" Entity="fmint_webform" />
+        <SubArea Id="rules" Entity="fmint_rule" />
       </Group>
     </Area>
   </SiteMap>
