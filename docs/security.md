@@ -21,13 +21,14 @@ All privileges at Organization level. "—" = none.
 | Rule | Read, Append To | Create, Read, Write, Delete, Append, Append To | Read, Append To | — |
 | Note (attachments) | Create, Read, Append | Create, Read, Append | Create, Read, Append | — |
 | In-app notification | — | — | Create | — |
-| User, Team | (Basic User) | (Basic User) | Read ² | — |
+| User, Team | (Basic User) | (Basic User) | Read ², Append To on User ⁴ | — |
 | Platform basics: table/column/relationship/choice/key metadata, Organization, Currency; its own system jobs | (Basic User) | (Basic User) | Read ³ | — |
 | Contact, Account, main tables | (their usual role) | (their usual role) | — | per [setup step 4](setup.md#4-allow-tables-5-min) |
 
 1. Only the *known fields* list is written by the relay.
 2. To find the members of a web form's notify team.
 3. An application user has no Basic User role: without these, rules can't read table metadata, notes can't be created (Dataverse checks read access to the system job it queues), and the conversion step doesn't run. Its own system jobs only (User level); the rest Organization level.
+4. To record *Converted by* on the submission.
 
 Extra protections:
 
