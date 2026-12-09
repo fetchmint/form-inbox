@@ -27,6 +27,7 @@ The deployment creates a Function app (Flex Consumption), a storage account (ide
 1. [Power Platform admin center](https://admin.powerplatform.microsoft.com) → **Manage** → **Environments** → your environment → **Settings** → **Users + permissions** → **Application users**.
 2. **+ New app user** → **+ Add an app** → search for the **clientId** from step 2 (the managed identity is listed by its name, `forminbox-relay-id`) → **Add**.
 3. Business unit: the root business unit. Security roles: **Form Inbox Service**. **Create**.
+4. Let it read API key hashes: **Settings** → **Users + permissions** → **Column security profiles** → **Form Inbox Service** → **Users** → **Add** → the same application user. (Without this, API posts are refused; website posts still work.)
 
 ## 4. Allow tables (5 min)
 
