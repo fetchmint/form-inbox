@@ -84,7 +84,7 @@ Form Inbox receives forms; it doesn't build them. Out of scope for v1:
 - multi-select choice columns;
 - a UI that edits security roles.
 
-Verified end to end on a Dynamics 365 Customer Service environment on 2026-12-09: both samples, spam, *Needs attention*, *Failed*, two simultaneous Converts, with the relay's identity holding only the Form Inbox roles.
+Verified end to end on a Dynamics 365 Customer Service environment on 2026-12-09: both samples, spam, *Needs attention*, *Failed*, two simultaneous Converts, with the relay's identity holding only the Form Inbox roles — also with the relay deployed on Azure Flex Consumption under its managed identity.
 
 ## Documentation
 
