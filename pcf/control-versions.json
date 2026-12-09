@@ -1,0 +1,14 @@
+{
+  "RuleDesigner": {
+    "version": "0.1.2",
+    "hash": "3abb006ca5401520d51601ea032cb553237d773e0d3f34c53b6094673da75441"
+  },
+  "SubmissionViewer": {
+    "version": "0.1.2",
+    "hash": "a2f4f58130cdb4df60c14a9845a6480f86802ebcb7344f0005a106dbf408b907"
+  },
+  "SetupPage": {
+    "version": "0.1.2",
+    "hash": "2a35dd80ad463458433daae3d2142791d9bc7fda7fee5226ecce9515ea449c99"
+  }
+}

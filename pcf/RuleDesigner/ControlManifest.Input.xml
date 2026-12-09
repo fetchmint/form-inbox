@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="FormInbox" constructor="RuleDesigner" version="0.1.0" display-name-key="RuleDesigner_Name" description-key="RuleDesigner_Desc" control-type="virtual">
+  <control namespace="FormInbox" constructor="RuleDesigner" version="0.1.2" display-name-key="RuleDesigner_Name" description-key="RuleDesigner_Desc" control-type="virtual">
     <external-service-usage enabled="false" />
     <property name="definition" display-name-key="Definition_Name" description-key="Definition_Desc" of-type="Multiple" usage="bound" required="true" />
     <property name="webForm" display-name-key="WebForm_Name" description-key="WebForm_Desc" of-type="Lookup.Simple" usage="bound" required="false" />

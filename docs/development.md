@@ -47,6 +47,8 @@ cd pcf && npm ci && npm run build
 npm start          # test harness on http://localhost:8402 with fake data
 ```
 
+**Raise a control's version for every change.** Dataverse skips importing a code component whose manifest version didn't change, so the change silently never goes live. `npm run build` (and CI) fails when a control's sources changed without a version bump; after bumping `version` in its `ControlManifest.Input.xml`, record it with `node scripts/check-versions.js --update`. The Setup page is a canvas custom page, which embeds its own copy of the control: after a SetupPage version bump, open *Form Inbox setup* in Power Apps Studio, accept **Update code components**, save, publish, publish the app, and export the solution again so the `.msapp` in `solution/src/CanvasApps` carries the new copy.
+
 React and Fluent UI are **platform libraries** and pinned to the versions Dataverse supports (React 16.14.0, `@fluentui/react-components` 9.46.2). Don't upgrade them with the rest.
 
 ## Plug-in package and solution
