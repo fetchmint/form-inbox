@@ -46,7 +46,10 @@ jobs:
           npm run build
 
       - name: Solution (managed and unmanaged)
-        run: dotnet build solution/FormInbox.cdsproj -c Release
+        run: |
+          dotnet build solution/FormInbox.cdsproj -c Release
+          tests/scripts/check-solution-zip.sh solution/bin/Release/FormInbox.zip
+          tests/scripts/check-solution-zip.sh solution/bin/Release/FormInbox_managed.zip
 
       - name: ARM template matches the Bicep source
         run: |
