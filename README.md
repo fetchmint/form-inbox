@@ -82,6 +82,8 @@ Form Inbox receives forms; it doesn't build them. Out of scope for v1:
 - multi-select choice columns;
 - a UI that edits security roles.
 
+Verified end to end on a Dynamics 365 Customer Service environment on 2026-12-09: both samples, spam, *Needs attention*, *Failed*, two simultaneous Converts, with the relay's identity holding only the Form Inbox roles.
+
 ## Documentation
 
 [Setup](docs/setup.md) · [Rules](docs/rules.md) · [API](docs/api.md) · [Security](docs/security.md) · [Privacy](docs/privacy.md) · [Notifications](docs/notifications.md) · [Architecture](docs/architecture.md) · [Development](docs/development.md)

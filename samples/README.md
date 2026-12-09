@@ -30,4 +30,4 @@ The kayak sample writes to a table of your own, to show that rules aren't limite
 | People (`kyk_people`) | Whole number | 1–10 |
 | Customer (`kyk_customer`) | Lookup → Contact | |
 
-Then add **Kayak rental** to the role *Form Inbox – allowed tables* with Create, Read, Append and Append To ([setup step 4](../docs/setup.md#4-allow-tables-5-min)), and add Contact with Create, Read and Append To. The choice values in `rules.json` (`100000000`, `100000001`) are the defaults for a table created with the default publisher; the designer shows your own values.
+(The live test created it through the Web API in its own solution with publisher prefix `kyk`, option prefix 10000.) Then add **Kayak rental** to the role *Form Inbox – allowed tables* with Create, Read, Append and Append To ([setup step 4](../docs/setup.md#4-allow-tables-5-min)), and add Contact with Create, Read and Append To. The choice values in `rules.json` (`100000000`, `100000001`) are the defaults for a table created with the default publisher; the designer shows your own values.

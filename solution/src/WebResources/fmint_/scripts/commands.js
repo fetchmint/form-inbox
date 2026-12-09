@@ -31,7 +31,10 @@ var FormInbox = window.FormInbox || {};
 
   function fail(error) {
     Xrm.Utility.closeProgressIndicator();
-    return alert("Form Inbox", (error && error.message) || String(error));
+    var message = (error && error.message) || String(error);
+    // Lost the claim: someone (or the automatic conversion) is converting it right now.
+    if (/RowVersion|0x80060882/.test(message)) message = "Someone else just converted or changed this submission. Refresh the page to see the result.";
+    return alert("Form Inbox", message);
   }
 
   function status(formContext) {
