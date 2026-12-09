@@ -35,8 +35,8 @@ namespace FormInbox.Plugins
             }
 
             var gateway = new OrgGateway(ctx.User, ctx.System);
-            var mainLabel = rule.Main == null ? null : gateway.GetTable(rule.Main.Table)?.DisplayName;
-            target[R.Summary] = Describe.Rule(rule, mainLabel);
+            var main = rule.Main == null ? null : gateway.GetTable(rule.Main.Table);
+            target[R.Summary] = Describe.Rule(rule, main?.DisplayName, main?.EnglishLabels ?? true);
 
             if (!active) return;
             var errors = new RuleValidator(gateway).Validate(rule);

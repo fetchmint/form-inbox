@@ -185,31 +185,36 @@
             <IntroducedVersion>0.1.0.0</IntroducedVersion>
             <IsCustomizable>1</IsCustomizable>
             <displaynames>
-              <displayname description="Active" languagecode="1033" />
-              <displayname description="Active" languagecode="1036" />
-              <displayname description="Active" languagecode="1043" />
+              <displayname description="Switched on" languagecode="1033" />
+              <displayname description="Switched on" languagecode="1036" />
+              <displayname description="Switched on" languagecode="1043" />
             </displaynames>
             <options>
               <option value="1" ExternalValue="" IsHidden="0">
                 <labels>
-                  <label description="Yes" languagecode="1033" />
-                  <label description="Yes" languagecode="1036" />
-                  <label description="Yes" languagecode="1043" />
+                  <label description="On" languagecode="1033" />
+                  <label description="On" languagecode="1036" />
+                  <label description="On" languagecode="1043" />
                 </labels>
               </option>
               <option value="0" ExternalValue="" IsHidden="0">
                 <labels>
-                  <label description="No" languagecode="1033" />
-                  <label description="No" languagecode="1036" />
-                  <label description="No" languagecode="1043" />
+                  <label description="Off" languagecode="1033" />
+                  <label description="Off" languagecode="1036" />
+                  <label description="Off" languagecode="1043" />
                 </labels>
               </option>
             </options>
           </optionset>
+          <Descriptions>
+            <Description description="Only switched-on rules run. Switching on checks the rule first; a switched-off rule can still be edited and tested." languagecode="1033" />
+            <Description description="Only switched-on rules run. Switching on checks the rule first; a switched-off rule can still be edited and tested." languagecode="1036" />
+            <Description description="Only switched-on rules run. Switching on checks the rule first; a switched-off rule can still be edited and tested." languagecode="1043" />
+          </Descriptions>
           <displaynames>
-            <displayname description="Active" languagecode="1033" />
-            <displayname description="Active" languagecode="1036" />
-            <displayname description="Active" languagecode="1043" />
+            <displayname description="Switched on" languagecode="1033" />
+            <displayname description="Switched on" languagecode="1036" />
+            <displayname description="Switched on" languagecode="1043" />
           </displaynames>
         </attribute>
         <attribute PhysicalName="fmint_Definition">

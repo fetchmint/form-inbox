@@ -56,11 +56,11 @@
                     <row>
                       <cell id="{f62c8ee8-8876-4c66-8d1a-e2541888ddae}">
                         <labels>
-                          <label description="Active" languagecode="1033" />
-                          <label description="Active" languagecode="1036" />
-                          <label description="Active" languagecode="1043" />
+                          <label description="Switched on" languagecode="1033" />
+                          <label description="Switched on" languagecode="1036" />
+                          <label description="Switched on" languagecode="1043" />
                         </labels>
-                        <control id="fmint_active" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="fmint_active" uniqueid="{83b71855-7ef6-420f-97cb-526aca674709}" />
+                        <control id="fmint_active" classid="{B0C6723A-8503-4FD7-BB28-C8A06AC933C2}" datafieldname="fmint_active" uniqueid="{83b71855-7ef6-420f-97cb-526aca674709}" />
                       </cell>
                     </row>
                     <row>

@@ -51,7 +51,7 @@ Step-by-step with screenshots, updates and uninstall: [docs/setup.md](docs/setup
 
 > **When** `email` is not empty and `kayak` is one of *single, double* → **find the contact by email or create one** → **create a Kayak rental** (start date ← `date`, type ← `kayak`, customer ← the contact) → **copy the attachments** → **assign to team Bookings** → **convert automatically**.
 
-The first active rule in order whose conditions match wins; no match means *Needs attention*. See [docs/rules.md](docs/rules.md).
+The first switched-on rule in order whose conditions match wins; no match means *Needs attention*. See [docs/rules.md](docs/rules.md).
 
 ## What about spam?
 

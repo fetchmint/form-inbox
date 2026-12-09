@@ -10,8 +10,10 @@
     <layoutxml>
       <grid name="fmint_rules" jump="fmint_name" select="1" icon="1" preview="1">
         <row name="fmint_rule" id="fmint_ruleid">
-          <cell name="fmint_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="fmint_order" width="70" />
+          <cell name="fmint_name" width="180" />
+          <cell name="fmint_active" width="100" />
+          <cell name="fmint_summary" width="450" />
         </row>
       </grid>
     </layoutxml>
@@ -19,10 +21,12 @@
     <fetchxml>
       <fetch version="1.0" mapping="logical">
         <entity name="fmint_rule">
-          <attribute name="fmint_ruleid" />
+          <attribute name="fmint_order" />
           <attribute name="fmint_name" />
-          <attribute name="createdon" />
-          <order attribute="fmint_name" descending="false" />
+          <attribute name="fmint_active" />
+          <attribute name="fmint_summary" />
+          <attribute name="fmint_ruleid" />
+          <order attribute="fmint_order" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>

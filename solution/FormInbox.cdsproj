@@ -52,6 +52,7 @@
       <PluginPackage Include="$(MSBuildThisFileDirectory)../plugin/bin/$(Configuration)/fmint_FormInbox.Plugins.*.nupkg" />
     </ItemGroup>
     <Error Condition="'@(PluginPackage)' == ''" Text="Build the plug-in package first: dotnet build plugin -c $(Configuration)" />
+    <Error Condition="$([System.String]::Copy('@(PluginPackage)').Contains(';'))" Text="More than one plug-in package in ../plugin/bin/$(Configuration); delete the old ones." />
     <Copy SourceFiles="@(PluginPackage)" DestinationFiles="$(MSBuildThisFileDirectory)src/pluginpackages/fmint_FormInbox.Plugins/package/fmint_FormInbox.Plugins.nupkg" />
   </Target>
   <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />

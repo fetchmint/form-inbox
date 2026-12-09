@@ -11,9 +11,10 @@
       <grid name="resultset" jump="fmint_name" select="1" icon="1" preview="1">
         <row name="result" id="fmint_ruleid">
           <cell name="fmint_order" width="70" />
-          <cell name="fmint_name" width="200" />
-          <cell name="fmint_active" width="70" />
-          <cell name="fmint_summary" width="500" />
+          <cell name="fmint_name" width="180" />
+          <cell name="fmint_webformid" width="170" />
+          <cell name="fmint_active" width="100" />
+          <cell name="fmint_summary" width="450" />
         </row>
       </grid>
     </layoutxml>
@@ -23,6 +24,7 @@
         <entity name="fmint_rule">
           <attribute name="fmint_order" />
           <attribute name="fmint_name" />
+          <attribute name="fmint_webformid" />
           <attribute name="fmint_active" />
           <attribute name="fmint_summary" />
           <attribute name="fmint_ruleid" />
@@ -33,9 +35,9 @@
     </fetchxml>
     <IntroducedVersion>0.1.0.0</IntroducedVersion>
     <LocalizedNames>
-      <LocalizedName description="Active Rules" languagecode="1033" />
-      <LocalizedName description="Active Rules" languagecode="1036" />
-      <LocalizedName description="Active Rules" languagecode="1043" />
+      <LocalizedName description="All rules" languagecode="1033" />
+      <LocalizedName description="All rules" languagecode="1036" />
+      <LocalizedName description="All rules" languagecode="1043" />
     </LocalizedNames>
   </savedquery>
 </savedqueries>

@@ -5,7 +5,9 @@
     <RootNamespace>FormInbox.Plugins</RootNamespace>
     <PowerAppsTargetsPath>$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\PowerApps</PowerAppsTargetsPath>
     <AssemblyVersion>0.1.0.0</AssemblyVersion>
-    <FileVersion>0.1.0.0</FileVersion>
+    <FileVersion>0.1.2.0</FileVersion>
+    <!-- Raise with every change: the solution import only updates a plug-in package whose version changed. -->
+    <Version>0.1.2</Version>
     <ProjectTypeGuids>{4C25E9B5-9FA6-436c-8E19-B395D2A65FAF};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <!-- Dataverse requires the publisher prefix in a plug-in package name. -->
     <PackageId>fmint_FormInbox.Plugins</PackageId>

@@ -1,14 +1,14 @@
 {
   "RuleDesigner": {
-    "version": "0.1.2",
-    "hash": "3abb006ca5401520d51601ea032cb553237d773e0d3f34c53b6094673da75441"
+    "version": "0.1.3",
+    "hash": "b2b408c9362e2d21227bada4bcfdc533179dfbbb17f17b586a03e341f149f90a"
   },
   "SubmissionViewer": {
-    "version": "0.1.2",
-    "hash": "a2f4f58130cdb4df60c14a9845a6480f86802ebcb7344f0005a106dbf408b907"
+    "version": "0.1.3",
+    "hash": "52fe0d854e3a08235bf1960460825e9ced7e66f792110b5dcd983e9e257bad44"
   },
   "SetupPage": {
     "version": "0.1.2",
-    "hash": "2a35dd80ad463458433daae3d2142791d9bc7fda7fee5226ecce9515ea449c99"
+    "hash": "470710fb4c276994008b341df5a28c8b6b3f9ef6c20175867aa75c916fa5fab2"
   }
 }

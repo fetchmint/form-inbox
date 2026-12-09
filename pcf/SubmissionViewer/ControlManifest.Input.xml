@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="FormInbox" constructor="SubmissionViewer" version="0.1.2" display-name-key="SubmissionViewer_Name" description-key="SubmissionViewer_Desc" control-type="virtual">
+  <control namespace="FormInbox" constructor="SubmissionViewer" version="0.1.3" display-name-key="SubmissionViewer_Name" description-key="SubmissionViewer_Desc" control-type="virtual">
     <external-service-usage enabled="false" />
     <property name="payload" display-name-key="Payload_Name" description-key="Payload_Desc" of-type="Multiple" usage="bound" required="true" />
     <property name="trace" display-name-key="Trace_Name" description-key="Trace_Desc" of-type="Multiple" usage="bound" required="false" />

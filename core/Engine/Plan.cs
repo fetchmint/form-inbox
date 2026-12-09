@@ -23,6 +23,8 @@ namespace FormInbox.Core.Engine
         public string Step { get; set; } = "";
         public string Table { get; set; } = "";
         public string TableLabel { get; set; } = "";
+        /// <summary>See <see cref="Metadata.TableInfo.EnglishLabels"/>.</summary>
+        public bool TableLabelIsEnglish { get; set; } = true;
         public string Label { get; set; } = "";
 
         /// <summary>Set when an existing record is linked instead of created.</summary>

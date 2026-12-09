@@ -19,8 +19,8 @@
   <data name="LoadingColumns" xml:space="preserve"><value>Loading columns…</value></data>
   <data name="Checking" xml:space="preserve"><value>Checking the rule…</value></data>
   <data name="CheckFailed" xml:space="preserve"><value>Couldn't check the rule: {0}</value></data>
-  <data name="Status_Ok" xml:space="preserve"><value>No problems found. This rule can be activated.</value></data>
-  <data name="Status_Errors" xml:space="preserve"><value>{0} problem(s) to fix before this rule can be activated, {1} warning(s).</value></data>
+  <data name="Status_Ok" xml:space="preserve"><value>No problems found. This rule can be switched on.</value></data>
+  <data name="Status_Errors" xml:space="preserve"><value>{0} problem(s) to fix before this rule can be switched on, {1} warning(s).</value></data>
   <data name="Status_Warnings" xml:space="preserve"><value>No problems, {0} warning(s) to look at.</value></data>
   <data name="Ok" xml:space="preserve"><value>OK</value></data>
   <data name="Error" xml:space="preserve"><value>Problem</value></data>
@@ -35,7 +35,7 @@
   <data name="DatePlaceholder" xml:space="preserve"><value>yyyy-mm-dd</value></data>
   <data name="ValuesPlaceholder" xml:space="preserve"><value>single, double</value></data>
   <data name="When_Title" xml:space="preserve"><value>When</value></data>
-  <data name="When_Desc" xml:space="preserve"><value>All conditions must be true. The first active rule that matches wins.</value></data>
+  <data name="When_Desc" xml:space="preserve"><value>All conditions must be true. The first switched-on rule that matches wins.</value></data>
   <data name="When_Empty" xml:space="preserve"><value>No conditions: this rule matches every submission.</value></data>
   <data name="Condition_Add" xml:space="preserve"><value>Add condition</value></data>
   <data name="Condition_Type" xml:space="preserve"><value>Condition {0}: type</value></data>
@@ -161,7 +161,7 @@
   <data name="Status_614420004" xml:space="preserve"><value>Needs attention</value></data>
   <data name="Status_614420005" xml:space="preserve"><value>Spam</value></data>
   <data name="Status_614420006" xml:space="preserve"><value>Failed</value></data>
-  <data name="NoRulesEvaluated" xml:space="preserve"><value>No active rules were evaluated.</value></data>
+  <data name="NoRulesEvaluated" xml:space="preserve"><value>No switched-on rules were evaluated.</value></data>
   <data name="Matched" xml:space="preserve"><value>Matched</value></data>
   <data name="NotMatched" xml:space="preserve"><value>Didn't match</value></data>
   <data name="NoConditions" xml:space="preserve"><value>No conditions: matches every submission.</value></data>

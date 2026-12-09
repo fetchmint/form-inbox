@@ -34,8 +34,9 @@ namespace FormInbox.Plugins
             var table = new TableInfo
             {
                 LogicalName = entity.LogicalName,
-                DisplayName = Label(entity.DisplayName, entity.LogicalName),
-                DisplayCollectionName = Label(entity.DisplayCollectionName, entity.LogicalName),
+                DisplayName = SentenceLabel(entity.DisplayName, entity.LogicalName, out var english),
+                DisplayCollectionName = SentenceLabel(entity.DisplayCollectionName, entity.LogicalName, out _),
+                EnglishLabels = english,
                 PrimaryIdAttribute = entity.PrimaryIdAttribute,
                 PrimaryNameAttribute = entity.PrimaryNameAttribute ?? "",
                 IsCustomizable = entity.IsCustomizable?.Value ?? false,
@@ -57,7 +58,7 @@ namespace FormInbox.Plugins
             var column = new ColumnInfo
             {
                 LogicalName = a.LogicalName,
-                DisplayName = Label(a.DisplayName, a.LogicalName),
+                DisplayName = SentenceLabel(a.DisplayName, a.LogicalName, out _),
                 IsValidForCreate = a.IsValidForCreate ?? false,
                 RequiredLevel = a.RequiredLevel?.Value == AttributeRequiredLevel.SystemRequired ? RequiredLevel.SystemRequired
                     : a.RequiredLevel?.Value == AttributeRequiredLevel.ApplicationRequired ? RequiredLevel.ApplicationRequired
@@ -185,7 +186,28 @@ namespace FormInbox.Plugins
             }
         }
 
-        private static string Label(Label? label, string? fallback) =>
+        private const int EnglishLanguage = 1033;
+
+        /// <summary>
+        /// Labels go into English sentences (summaries, outcomes, messages), so the English label is picked explicitly.
+        /// UserLocalizedLabel isn't enough: it follows the caller's language, and when a table has no English label at all
+        /// (e.g. a Dynamics app installed before English was enabled) it falls back to the base language.
+        /// </summary>
+        private static string? EnglishLabel(Label? label) =>
+            label?.LocalizedLabels?.FirstOrDefault(l => l.LanguageCode == EnglishLanguage && !string.IsNullOrWhiteSpace(l.Label))?.Label;
+
+        private static string OriginalLabel(Label? label, string? fallback) =>
             label?.UserLocalizedLabel?.Label ?? label?.LocalizedLabels?.FirstOrDefault()?.Label ?? fallback ?? "";
+
+        /// <summary>The English label, or the original one in quotes ("Aanvraag") so it reads as a name in an English sentence.</summary>
+        private static string SentenceLabel(Label? label, string? fallback, out bool english)
+        {
+            var en = EnglishLabel(label);
+            english = en != null;
+            return en ?? "\"" + OriginalLabel(label, fallback) + "\"";
+        }
+
+        /// <summary>Choice labels: English when there is one, otherwise the original (unquoted, so submitted text can match it).</summary>
+        private static string Label(Label? label, string? fallback) => EnglishLabel(label) ?? OriginalLabel(label, fallback);
     }
 }

@@ -23,6 +23,12 @@ namespace FormInbox.Core.Metadata
         public bool IsIntersect { get; set; }
         public List<ColumnInfo> Columns { get; set; } = new List<ColumnInfo>();
 
+        /// <summary>
+        /// False when Dataverse has no English label for the table: the labels above are then the original ones, quoted,
+        /// and sentences say "a record in \"Aanvraag\"" instead of lower-casing a foreign word.
+        /// </summary>
+        public bool EnglishLabels { get; set; } = true;
+
         public ColumnInfo? Column(string logicalName) =>
             Columns.FirstOrDefault(c => string.Equals(c.LogicalName, logicalName, StringComparison.OrdinalIgnoreCase));
 

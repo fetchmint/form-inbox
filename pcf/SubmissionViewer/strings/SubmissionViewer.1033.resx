@@ -47,7 +47,7 @@
   <data name="Action_created" xml:space="preserve"><value>Created</value></data>
   <data name="Action_linked" xml:space="preserve"><value>Linked</value></data>
   <data name="NoTrace" xml:space="preserve"><value>No rule has been evaluated yet.</value></data>
-  <data name="NoRulesEvaluated" xml:space="preserve"><value>No active rules were evaluated.</value></data>
+  <data name="NoRulesEvaluated" xml:space="preserve"><value>No switched-on rules were evaluated.</value></data>
   <data name="Matched" xml:space="preserve"><value>Matched</value></data>
   <data name="NotMatched" xml:space="preserve"><value>Didn't match</value></data>
   <data name="NoConditions" xml:space="preserve"><value>No conditions: matches every submission.</value></data>

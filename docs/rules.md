@@ -1,6 +1,6 @@
 # Rules: a walkthrough for key users
 
-A **rule** decides what a submission becomes. Every web form has its own rules, in order. When a submission arrives, Form Inbox tries the **active** rules from top to bottom; the **first rule whose conditions all match wins**. If none match, the submission waits in *Needs attention*.
+A **rule** decides what a submission becomes. Every web form has its own rules, in order. When a submission arrives, Form Inbox tries the rules that are **switched on**, from top to bottom; the **first rule whose conditions all match wins**. If none match, the submission waits in *Needs attention*.
 
 ![Rule designer](media/app-rule-designer.png)
 
@@ -61,7 +61,7 @@ Click **Test against a submission**, pick the test submission and read what woul
 
 ## 4. Switch it on
 
-Tick **Active** and save. Form Inbox checks the rule against Dataverse first; a rule with errors can't be switched on. Messages are meant for you, not for developers, for example:
+Tick **Switched on** and save. Form Inbox checks the rule against Dataverse first; a rule with errors can't be switched on. A switched-off rule stays fully editable, and you can keep testing it. (Rules have no Activate/Deactivate buttons: an inactive record would be read-only, so *Switched on* is the only switch.) Messages are meant for you, not for developers, for example:
 
 > Form Inbox isn't allowed to use Kayak rentals yet. Ask your admin to add Kayak rental to the role Form Inbox – allowed tables.
 
@@ -74,7 +74,7 @@ The designer also warns when an earlier rule already matches everything this rul
 The **Needs attention** view lists submissions that are *Needs attention*, *Failed*, or stuck in *New*/*Receiving* for more than 15 minutes.
 
 - **Convert** — runs the rule chosen on the submission, or the first matching rule, with your own permissions. *Send for review* rules convert too: you are the review.
-- **Process again** — sends the submission back through the active rules (after you fixed a rule or merged duplicate contacts). It runs with your rights.
+- **Process again** — sends the submission back through the switched-on rules (after you fixed a rule or merged duplicate contacts). It runs with your rights.
 - **Mark as spam** — nothing is created; spam is deleted after 30 days.
 
 Every submission keeps its evaluation trace (which rules were tried and why they matched or not), its outcome in plain language and links to the records it created.

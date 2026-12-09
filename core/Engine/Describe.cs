@@ -31,7 +31,7 @@ namespace FormInbox.Core.Engine
         {
             var parts = plan.Records
                 .OrderBy(r => r.Step == "contact" ? 0 : r.Step == "account" ? 1 : 2)
-                .Select(r => $"{(r.IsNew ? (done ? "created" : "create") : (done ? "linked" : "link"))} {r.TableLabel.ToLowerInvariant()} {r.Label}".TrimEnd())
+                .Select(r => Words.Action(r.IsNew ? (done ? "created" : "create") : (done ? "linked" : "link"), r.TableLabel, r.TableLabelIsEnglish, r.Label))
                 .ToList();
             if (parts.Count == 0) return done ? "Nothing was created." : "Nothing would be created.";
             var sentence = parts.Count == 1 ? parts[0] : string.Join(", ", parts.Take(parts.Count - 1)) + " and " + parts.Last();
@@ -40,7 +40,7 @@ namespace FormInbox.Core.Engine
         }
 
         /// <summary>The summary text stored on the Rule (generated on save).</summary>
-        public static string Rule(RuleDefinition rule, string? mainTableLabel)
+        public static string Rule(RuleDefinition rule, string? mainTableLabel, bool englishLabel = true)
         {
             var when = rule.Conditions.Count == 0 ? "Always" : "When " + string.Join(" and ", rule.Conditions.Select(Condition));
             if (rule.Spam) return when + ": mark as spam.";
@@ -57,7 +57,7 @@ namespace FormInbox.Core.Engine
                 if (!string.IsNullOrWhiteSpace(rule.Account.NameField)) ways.Add(rule.Account.Create ? $"find or create the account named in {rule.Account.NameField}" : $"find the account named in {rule.Account.NameField}");
                 then.Add(string.Join(", else ", ways));
             }
-            if (rule.Main != null) then.Add($"create a {(mainTableLabel ?? rule.Main.Table).ToLowerInvariant()}");
+            if (rule.Main != null) then.Add("create " + (mainTableLabel == null ? Words.A(rule.Main.Table, true) : Words.A(mainTableLabel, englishLabel)));
             if (rule.Attachments) then.Add("copy the attachments");
             if (rule.Owner != null) then.Add($"assign to {rule.Owner.Name ?? "the chosen owner"}");
             then.Add(rule.AutoConvert ? "convert automatically" : "send for review");

@@ -134,7 +134,7 @@ namespace FormInbox.Core.Engine
             {
                 plan.AttachmentTarget = plan.Main != null ? "main" : "contact";
                 var target = plan.Main ?? plan.Contact!;
-                result.Trace.Steps.Add($"Attachments: {submission.Payload.Files.Count} file(s) will be copied to the {target.TableLabel.ToLowerInvariant()}.");
+                result.Trace.Steps.Add($"Attachments: {submission.Payload.Files.Count} file(s) will be copied to {Words.The(target.TableLabel, target.TableLabelIsEnglish)}.");
             }
 
             if (matched.Owner != null && Guid.TryParse(matched.Owner.Id, out var ownerId))
@@ -236,12 +236,12 @@ namespace FormInbox.Core.Engine
             if (matches.Count == 1)
             {
                 var match = matches[0];
-                plan.Contact = new PlannedRecord { Step = "contact", Table = "contact", TableLabel = table.DisplayName, Label = match.Label, ExistingId = match.Id };
+                plan.Contact = new PlannedRecord { Step = "contact", Table = "contact", TableLabel = table.DisplayName, TableLabelIsEnglish = table.EnglishLabels, Label = match.Label, ExistingId = match.Id };
                 trace.Steps.Add($"Contact: found {match.Label} by email; linked, not updated.");
                 return null;
             }
 
-            var record = new PlannedRecord { Step = "contact", Table = "contact", TableLabel = table.DisplayName };
+            var record = new PlannedRecord { Step = "contact", Table = "contact", TableLabel = table.DisplayName, TableLabelIsEnglish = table.EnglishLabels };
             record.Values.Add(new PlannedValue("emailaddress1", table.Column("emailaddress1")?.Label ?? "Email", email, email));
             var phone = First(submission.Payload, step.PhoneField);
             var mappings = step.Mappings ?? new List<Mapping>();
@@ -271,7 +271,7 @@ namespace FormInbox.Core.Engine
                 var parent = Contacts(rule, submission).FirstOrDefault();
                 if (parent?.ParentAccountId != null)
                 {
-                    plan.Account = new PlannedRecord { Step = "account", Table = "account", TableLabel = table.DisplayName, Label = parent.ParentAccountName ?? "", ExistingId = parent.ParentAccountId };
+                    plan.Account = new PlannedRecord { Step = "account", Table = "account", TableLabel = table.DisplayName, TableLabelIsEnglish = table.EnglishLabels, Label = parent.ParentAccountName ?? "", ExistingId = parent.ParentAccountId };
                     trace.Steps.Add($"Account: using the contact's account {parent.ParentAccountName}.");
                     return null;
                 }
@@ -292,7 +292,7 @@ namespace FormInbox.Core.Engine
             }
             if (accounts.Count == 1)
             {
-                plan.Account = new PlannedRecord { Step = "account", Table = "account", TableLabel = table.DisplayName, Label = accounts[0].Label, ExistingId = accounts[0].Id };
+                plan.Account = new PlannedRecord { Step = "account", Table = "account", TableLabel = table.DisplayName, TableLabelIsEnglish = table.EnglishLabels, Label = accounts[0].Label, ExistingId = accounts[0].Id };
                 trace.Steps.Add($"Account: found {accounts[0].Label} by name.");
                 return null;
             }
@@ -302,7 +302,7 @@ namespace FormInbox.Core.Engine
                 return null;
             }
 
-            var record = new PlannedRecord { Step = "account", Table = "account", TableLabel = table.DisplayName, Label = name };
+            var record = new PlannedRecord { Step = "account", Table = "account", TableLabel = table.DisplayName, TableLabelIsEnglish = table.EnglishLabels, Label = name };
             var nameColumn = table.Column(table.PrimaryNameAttribute);
             if (nameColumn?.MaxLength != null && name.Length > nameColumn.MaxLength.Value)
             {
@@ -318,12 +318,12 @@ namespace FormInbox.Core.Engine
         {
             if (rule.Main == null) return null;
             var table = _validator.Table(rule.Main.Table.Trim())!;
-            var record = new PlannedRecord { Step = "main", Table = table.LogicalName, TableLabel = table.DisplayName };
+            var record = new PlannedRecord { Step = "main", Table = table.LogicalName, TableLabel = table.DisplayName, TableLabelIsEnglish = table.EnglishLabels };
             var problem = MapValues(table, rule.Main.Mappings ?? new List<Mapping>(), submission, record, plan);
             if (problem != null) return problem;
             record.Label = record.Values.FirstOrDefault(v => string.Equals(v.Column, table.PrimaryNameAttribute, StringComparison.OrdinalIgnoreCase))?.Display ?? table.DisplayName;
             plan.Main = record;
-            trace.Steps.Add($"Main record: a new {table.DisplayName.ToLowerInvariant()} will be created.");
+            trace.Steps.Add($"Main record: {Words.ANew(table.DisplayName, table.EnglishLabels)} will be created.");
             return null;
         }
 
@@ -339,7 +339,7 @@ namespace FormInbox.Core.Engine
                     var target = m.Lookup == LookupSource.Contact ? plan.Contact : plan.Account;
                     if (target == null)
                     {
-                        if (required) return Problem(SubmissionStatus.NeedsAttention, $"{table.DisplayName} needs a {m.Lookup} for {column.Label}, but none was found or created.");
+                        if (required) return Problem(SubmissionStatus.NeedsAttention, $"{table.DisplayName} needs {Words.Article(m.Lookup!)} {m.Lookup} for {column.Label}, but none was found or created.");
                         continue;
                     }
                     record.Values.Add(new PlannedValue(column.LogicalName, column.Label, Lookup(target), target.Label + (target.IsNew ? " (new)" : "")));
