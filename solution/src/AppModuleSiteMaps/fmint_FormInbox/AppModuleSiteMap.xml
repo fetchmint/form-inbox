@@ -35,6 +35,13 @@
         </Titles>
         <SubArea Id="webforms" Entity="fmint_webform" />
         <SubArea Id="rules" Entity="fmint_rule" />
+        <SubArea Id="setup" Icon="/_imgs/imagestrips/transparent_spacer.gif" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" Page="fmint_forminboxsetup_3abee">
+          <Titles>
+            <Title LCID="1033" Title="Setup" />
+            <Title LCID="1043" Title="Setup" />
+            <Title LCID="1036" Title="Setup" />
+          </Titles>
+        </SubArea>
       </Group>
     </Area>
   </SiteMap>

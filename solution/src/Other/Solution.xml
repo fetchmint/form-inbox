@@ -100,6 +100,7 @@
       <RootComponent type="20" id="{4d14415b-50f3-f111-84e9-000d3a386d34}" behavior="0" />
       <RootComponent type="20" id="{6e14415b-50f3-f111-84e9-000d3a386d34}" behavior="0" />
       <RootComponent type="60" id="{bbf5fd63-53f3-f111-84e9-000d3a386d34}" behavior="0" />
+      <RootComponent type="300" schemaName="fmint_forminboxsetup_3abee" behavior="0" />
       <RootComponent type="61" schemaName="fmint_/scripts/commands.js" behavior="0" />
       <RootComponent type="62" schemaName="fmint_FormInbox" behavior="0" />
       <RootComponent type="66" schemaName="fmint_FormInbox.RuleDesigner" behavior="0" />

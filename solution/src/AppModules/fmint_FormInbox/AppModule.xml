@@ -38,4 +38,13 @@
       <value>1</value>
     </appsetting>
   </appsettings>
+  <appelements>
+    <appelement uniquename="fmint_fmint_FormInbox_canvasappid_fmint_forminboxsetup_3abee">
+      <canvasappid>
+        <name>fmint_forminboxsetup_3abee</name>
+      </canvasappid>
+      <iscustomizable>1</iscustomizable>
+      <name>fmint_fmint_FormInbox_canvasappid_fmint_forminboxsetup_3abee</name>
+    </appelement>
+  </appelements>
 </AppModule>
