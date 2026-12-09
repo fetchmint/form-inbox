@@ -20,7 +20,7 @@ namespace FormInbox.Core.Engine
                 if (!record.IsNew)
                 {
                     ids[record.Step] = record.ExistingId!.Value;
-                    result.Add(new CreatedRecord { Table = record.Table, Id = record.ExistingId.Value.ToString(), Label = record.Label, Action = "linked" });
+                    result.Add(new CreatedRecord { Table = record.Table, TableLabel = record.TableLabel, Id = record.ExistingId.Value.ToString(), Label = record.Label, Action = "linked" });
                     continue;
                 }
 
@@ -33,7 +33,7 @@ namespace FormInbox.Core.Engine
                 }
                 var id = gateway.Create(record.Table, values);
                 ids[record.Step] = id;
-                result.Add(new CreatedRecord { Table = record.Table, Id = id.ToString(), Label = record.Label, Action = "created" });
+                result.Add(new CreatedRecord { Table = record.Table, TableLabel = record.TableLabel, Id = id.ToString(), Label = record.Label, Action = "created" });
             }
             return result;
         }

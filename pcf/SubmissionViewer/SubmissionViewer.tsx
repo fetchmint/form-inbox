@@ -19,7 +19,7 @@ import {
 } from "@fluentui/react-components";
 import { AttachmentInfo, CreatedRecord, Payload, SubmissionStatus, Trace, statusKey } from "../shared/contracts";
 import { TraceDetails } from "../shared/TraceDetails";
-import { ErrorBar, SafeText, Section, errorText, formatSize, tryParse, useServices } from "../shared/ui";
+import { ErrorBar, SafeText, Section, errorText, formatSize, tryParse, useAsync, useServices } from "../shared/ui";
 import { isLogicalName, normalizeGuid } from "../shared/odata";
 
 export interface SubmissionViewerProps {
@@ -232,7 +232,7 @@ function Records(props: { records: CreatedRecord[] | undefined; raw: string | nu
                         <Badge appearance="outline" color={r.action === "linked" ? "informative" : "success"}>
                             {t(r.action === "linked" ? "Action_linked" : "Action_created")}
                         </Badge>
-                        <Caption1 className={styles.muted}>{r.table}</Caption1>
+                        <TableName record={r} />
                         {href ? (
                             <Link href={href} target="_blank" rel="noopener noreferrer">
                                 {text}
@@ -245,6 +245,16 @@ function Records(props: { records: CreatedRecord[] | undefined; raw: string | nu
             })}
         </ul>
     );
+}
+
+/** The table's display name: stored with the record since 0.1.0.3; for older rows read from metadata; else the logical name. */
+function TableName(props: { record: CreatedRecord }): React.ReactElement {
+    const { api } = useServices();
+    const styles = useStyles();
+    const stored = props.record.tableLabel?.trim();
+    const table = props.record.table;
+    const metadata = useAsync(!stored && isLogicalName(table) ? () => api.getTableMetadata(table) : null, [api, stored, table]);
+    return <Caption1 className={styles.muted}>{stored ?? metadata.value?.displayName ?? table}</Caption1>;
 }
 
 function TraceView(props: { trace: Trace | undefined; raw: string | null }): React.ReactElement {

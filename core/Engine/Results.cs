@@ -44,6 +44,8 @@ namespace FormInbox.Core.Engine
         [DataMember(Name = "table", Order = 0)] public string Table { get; set; } = "";
         [DataMember(Name = "id", Order = 1)] public string Id { get; set; } = "";
         [DataMember(Name = "label", Order = 2)] public string Label { get; set; } = "";
+        /// <summary>The table's English display name, or its original label in quotes (see <see cref="Metadata.TableInfo.EnglishLabels"/>).</summary>
+        [DataMember(Name = "tableLabel", Order = 5, EmitDefaultValue = false)] public string? TableLabel { get; set; }
         /// <summary><c>created</c> or <c>linked</c>.</summary>
         [DataMember(Name = "action", Order = 3)] public string Action { get; set; } = "";
         /// <summary>True on the record that receives copies of the attachments.</summary>

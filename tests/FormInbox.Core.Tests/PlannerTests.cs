@@ -31,6 +31,8 @@ public class PlannerTests
         Assert.Equal(true, rental["kyk_newsletter"]);
         Assert.Equal(_org.Created[0].Id, ((LookupValue)rental["kyk_customer"]!).Id);
         Assert.All(records, r => Assert.Equal("created", r.Action));
+        Assert.Equal(["Contact", "Kayak rental"], records.Select(r => r.TableLabel));
+        Assert.Contains("\"tableLabel\":\"Kayak rental\"", Json.Serialize(records));
     }
 
     [Fact]

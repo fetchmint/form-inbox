@@ -47,6 +47,8 @@ export interface TraceRule {
 /** One item of fmint_createdrecords. */
 export interface CreatedRecord {
     table: string;
+    /** The table's English display name (or the original label in quotes), written at conversion time. */
+    tableLabel?: string;
     id: string;
     label?: string;
     /** "created" or "linked". */
