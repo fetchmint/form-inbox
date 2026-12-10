@@ -15,6 +15,13 @@ updates:
       - dependency-name: "@types/react"
       - dependency-name: "@types/react-dom"
       - dependency-name: "@fluentui/react-components"
+      # pcf-scripts 1.51 supports TypeScript 4-5 and ESLint 8-9 only.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@microsoft/eslint-plugin-power-apps"
+        versions: [">=0.6.0"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }

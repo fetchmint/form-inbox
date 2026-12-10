@@ -185,7 +185,7 @@ class WebDataverseApi implements DataverseApi {
 
     public async getWebForm(id: string): Promise<WebFormInfo> {
         const guid = requireGuid(id);
-        const row = (await this.webAPI.retrieveRecord("fmint_webform", guid, "?$select=fmint_name,fmint_knownfields")) as Row;
+        const row: Row = await this.webAPI.retrieveRecord("fmint_webform", guid, "?$select=fmint_name,fmint_knownfields");
         return { id: guid, name: readString(row, "fmint_name") ?? "", knownFields: splitLines(readString(row, "fmint_knownfields")) };
     }
 

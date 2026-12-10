@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="FormInbox" constructor="SetupPage" version="0.1.2" display-name-key="SetupPage_Name" description-key="SetupPage_Desc" control-type="virtual">
+  <control namespace="FormInbox" constructor="SetupPage" version="0.1.3" display-name-key="SetupPage_Name" description-key="SetupPage_Desc" control-type="virtual">
     <external-service-usage enabled="false" />
     <property name="title" display-name-key="Title_Name" description-key="Title_Desc" of-type="SingleLine.Text" usage="input" required="false" />
     <resources>
