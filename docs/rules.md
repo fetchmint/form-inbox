@@ -75,6 +75,6 @@ The **Needs attention** view lists submissions that are *Needs attention*, *Fail
 
 - **Convert** — runs the rule chosen on the submission, or the first matching rule, with your own permissions. *Send for review* rules convert too: you are the review.
 - **Process again** — sends the submission back through the switched-on rules (after you fixed a rule or merged duplicate contacts). It runs with your rights.
-- **Mark as spam** — nothing is created; spam is deleted after 30 days.
+- **Mark as spam** — nothing is created; spam becomes eligible for the [deletion job](setup.md#retention-and-the-bulk-delete-job) after 30 days.
 
-Every submission keeps its evaluation trace (which rules were tried and why they matched or not), its outcome in plain language and links to the records it created.
+After evaluation, open the submission to see which rules ran, why they matched or failed, the outcome and links to any records created.

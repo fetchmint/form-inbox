@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="498" viewBox="0 0 1160 498" role="img" aria-labelledby="title description">
+  <title id="title">From a form post to a Dataverse record</title>
+  <desc id="description">Read the top row from left to right. The Azure relay receives a post, stores files and fields and queues a pointer. A worker files the submission in Dataverse. Follow the bottom row back to the left. The New status starts rule evaluation and a transaction, and staff can inspect the result in Form Inbox.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #d6e6ef; font-size: 22px }
+    .lane { font-weight: bold; font-size: 20px; letter-spacing: 2px; fill: #6de7c6 }
+    .title { font-weight: bold; font-size: 26px; fill: #fff }
+    .box { fill: #14354a; stroke: #315364; stroke-width: 1.5 }
+    .number { text-anchor: middle; font-weight: bold; font-size: 20px; fill: #0a2133 }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0L7 4L0 8Z" fill="#6de7c6"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="498" rx="20" fill="#0a2133"/>
+  <text class="lane" x="30" y="46">AZURE</text>
+  <text class="lane" x="30" y="287">MICROSOFT DATAVERSE</text>
+  <g transform="translate(30 69)">
+    <rect class="box" width="324" height="148" rx="14"/>
+    <circle cx="36" cy="40" r="17" fill="#6de7c6"/>
+    <text class="number" x="36" y="47">1</text>
+    <text class="title" x="67" y="49">HTTP function</text>
+    <text x="21" y="91">Check the form origin</text>
+    <text x="21" y="121">or the backend API key.</text>
+  </g>
+  <g transform="translate(418 69)">
+    <rect class="box" width="324" height="148" rx="14"/>
+    <circle cx="36" cy="40" r="17" fill="#6de7c6"/>
+    <text class="number" x="36" y="47">2</text>
+    <text class="title" x="67" y="49">Blob + queue</text>
+    <text x="21" y="91">Store fields and files.</text>
+    <text x="21" y="121">Queue a pointer, then reply.</text>
+  </g>
+  <g transform="translate(806 69)">
+    <rect class="box" width="324" height="148" rx="14"/>
+    <circle cx="36" cy="40" r="17" fill="#6de7c6"/>
+    <text class="number" x="36" y="47">3</text>
+    <text class="title" x="67" y="49">Queue worker</text>
+    <text x="21" y="91">Read the stored data.</text>
+    <text x="21" y="121">Write via the Web API.</text>
+  </g>
+  <g transform="translate(806 310)">
+    <rect class="box" width="324" height="148" rx="14"/>
+    <circle cx="36" cy="40" r="17" fill="#6de7c6"/>
+    <text class="number" x="36" y="47">4</text>
+    <text class="title" x="67" y="49">Submission</text>
+    <text x="21" y="91">Receiving → notes → New</text>
+    <text x="21" y="121">New starts the plug-in.</text>
+  </g>
+  <g transform="translate(418 310)">
+    <rect class="box" width="324" height="148" rx="14"/>
+    <circle cx="36" cy="40" r="17" fill="#6de7c6"/>
+    <text class="number" x="36" y="47">5</text>
+    <text class="title" x="67" y="49">Conversion API</text>
+    <text x="21" y="91">Claim the row, apply rules</text>
+    <text x="21" y="121">and commit together.</text>
+  </g>
+  <g transform="translate(30 310)">
+    <rect class="box" width="324" height="148" rx="14"/>
+    <circle cx="36" cy="40" r="17" fill="#6de7c6"/>
+    <text class="number" x="36" y="47">6</text>
+    <text class="title" x="67" y="49">Form Inbox</text>
+    <text x="21" y="91">Open linked records or</text>
+    <text x="21" y="121">see why a request stopped.</text>
+  </g>
+  <g stroke="#6de7c6" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M362 143h44"/>
+    <path d="M750 143h44"/>
+    <path d="M968 226v72"/>
+    <path d="M798 384h-44"/>
+    <path d="M410 384h-44"/>
+  </g>
+</svg>

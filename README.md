@@ -1,103 +1,70 @@
 # Fetchmint Form Inbox
 
-**Website forms into Microsoft Dataverse and Dynamics 365.** Point a website form at one URL, or post from a backend with an API key. Every submission lands in an inbox inside Dataverse. Rules a key user maintains decide whether it creates records (contact, account, any allowed table, attachments, owner) or waits for review.
+A kayak rental desk takes bookings through its website. Staff retype names and dates into Dynamics 365, look up returning customers and attach each PDF to the right rental. They want to keep their form and spend their time on requests that need a decision.
 
-![A website form post becomes a contact and a kayak rental in Dynamics 365](docs/media/demo-submit.gif)
+**Form Inbox turns website submissions into Microsoft Dataverse records.** The bookings team can change the rules in Dynamics 365, test them on a previous submission and see why a request went through or stopped.
 
-*A website form post becomes a contact and a kayak rental in Dynamics 365, with the attachment, in seconds.*
+![Sofie requests a double kayak. Form Inbox creates a contact and rental, copies the PDF to the rental and shows how a second booking would reuse the contact. Another request fails on 31 February.](docs/media/demo-submit.gif)
 
-Screenshots: [testing a rule](docs/media/app-rule-test.png) · [the inbox](docs/media/app-inbox.png) · [a submission](docs/media/app-submission-viewer.png) · [a failed one](docs/media/app-failed.png) · [the rule designer](docs/media/app-rule-designer.png) · [setup check](docs/media/app-setup.png) · [dashboard](docs/media/app-dashboard.png)
+[Watch the 32-second walkthrough (MP4)](docs/media/demo.mp4) · [Open the submission](docs/media/app-submission-viewer.png) · [See the rental](docs/media/app-kayak-rental.png) · [Try the samples](samples/README.md)
 
-- **Works with existing forms.** Change a form's `action`, or post with an API key.
-- **One relay for every form.** Changes are rule edits in Dynamics, not developer work.
-- **Nothing accepted is lost.** Every submission stays with a status and reason, including spam and failures.
-- **Test before switching on.** Dry-run a rule against a real submission first.
-- **Avoids duplicate contacts.** Links existing contacts and never overwrites them from a public form.
-- **Any allowed table.** Lead, case, opportunity, or your own tables.
-- **Handles local formats.** Belgian `dd/mm/yyyy` dates and decimal commas, plus the ISO formats HTML inputs send.
-- **Runs in your own Azure.** Managed identity (no client secrets) and no third-party telemetry.
+## A booking for two
 
-## How it works
+Sofie chooses a double kayak for 18 April. The [Dutch form](samples/kayak/index.html) sends `18/04/2026`, `double`, two people and `booking.pdf`. The [booking rule](samples/kayak/rules.json) reads the Belgian date, maps the kayak type to a Dataverse choice and links the rental to Sofie’s contact. Staff can open the PDF on the rental timeline.
 
+- **Sofie books again.** The [rule preview](docs/media/app-rule-test.png) now finds her contact. It would create just the rental. Values from a public form never overwrite an existing contact.
+- **Two contacts share an email address.** The request waits in *Needs attention*. Staff can resolve the duplicate and process the submission again.
+- **Someone enters 31 February.** The [failed submission](docs/media/app-failed.png) shows the original value and the column that rejected it. Neither a contact nor a rental is created.
+
+The walkthrough pairs the local form with screenshots from a Dynamics 365 test environment. The rental table belongs to the sample business. The same relay also handles a [heat pump service request](samples/heat-pump/rules.json) that creates a Customer Service case and copies a photo to it.
+
+## Architecture
+
+![An Azure Function checks posts and stores fields and files before replying. A queue worker writes the submission and notes to Dataverse. An asynchronous plug-in starts conversion, and staff see the result in Form Inbox.](docs/media/architecture.svg)
+
+The website posts to `/f/{formKey}`. A backend can use the [same endpoint with an API key](docs/api.md). The [Azure Functions relay](relay/Intake/IntakeHandler.cs) runs on .NET 10 under a managed identity. The [model-driven app](solution/src/AppModules/fmint_FormInbox) hosts [React controls](pcf) for editing rules, reviewing submissions and checking setup.
+
+| Decision | Consequence |
+| --- | --- |
+| Store the request before converting it | The visitor gets a receipt while processing continues. A [queue worker](relay/Processing/SubmissionWorker.cs) can retry a Dataverse write using the same submission and attachment IDs. A receipt alone cannot confirm a booking. |
+| Use the [same planner](core/Engine/Planner.cs) for previews and conversion | A manager can try a draft without writing records. Results depend on the contacts and permissions visible at the time. The first matching active rule wins during automatic processing. |
+| [Claim the submission](plugin/SubmissionStore.cs) by row version and commit the records together | Two reviewers can click **Convert** without creating two rentals for the same submission. Separate form posts are separate requests. |
+| [Copy files after conversion](plugin/SubmissionStatusPlugin.cs) | File copies stay outside the transaction. If Dataverse refuses a copy, the rental remains and the submission outcome names the affected file. |
+
+[Architecture and recovery](docs/architecture.md) · [Rule designer](docs/rules.md) · [Dashboard and notifications](docs/notifications.md)
+
+## Run the sample workflows locally
+
+With the .NET 10 SDK and Docker Compose, run these commands from the repository root. No Azure subscription or Dynamics sign-in is needed.
+
+```sh
+docker compose up -d
+dotnet test --project tests/FormInbox.Relay.Tests --filter-class FormInbox.Relay.Tests.SampleFormsTests
+docker compose down
 ```
-Website form (POST) ──┐                          ┌── Dataverse solution "Form Inbox" ─────────────┐
-                      ├─▶ Relay (Azure Function)▶│ Submission → rules → contact, account, record  │
-Backend (API key) ────┘   stores, then answers   │ Model-driven app: inbox, rule designer, setup  │
-                                                 └────────────────────────────────────────────────┘
-```
 
-The relay is only the front door. It checks the sender, limits abuse, stores the raw submission in Azure Storage, and answers right away. A worker then writes it to Dataverse. Rules, conversion, review, and security all live in Dataverse, where your admin already works. See [docs/architecture.md](docs/architecture.md).
+The [five sample checks](tests/FormInbox.Relay.Tests/SampleFormsTests.cs) exercise a booking with a PDF, spam, an impossible date, a service case and a returning customer. They use the actual form field names and JSON rules, Azurite for local Azure Storage and an in-memory substitute for Dataverse. The PDF check verifies the intended copy target. The [timeline screenshot](docs/media/app-kayak-rental.png) shows the actual copy in Dynamics.
 
-Conversion uses deterministic rules, with no LLM in v1: no per-submission AI costs and no guessing fields out of an email. Once converted, any flow or agent can act on clean data.
+[Worker tests](tests/FormInbox.Relay.Tests/WorkerTests.cs) cover redelivery and outages. [Conversion tests](tests/FormInbox.Core.Tests/ConverterTests.cs) cover repeat clicks, a stale claim and incomplete contact matches. Run the latter without Docker using `dotnet test --project tests/FormInbox.Core.Tests`.
 
-### Example rule
+The [development guide](docs/development.md) covers the local controls harness, full test suite and solution build.
 
-> **When** `email` is not empty and `kayak` is one of *single, double* → **find the contact by email or create one** → **create a Kayak rental** (start date ← `date`, type ← `kayak`, customer ← the contact) → **copy the attachments** → **assign to team Bookings** → **convert automatically**.
+**Previous environment test (9 December 2026).** Both samples ran on Dynamics 365 Customer Service. That pass also covered simultaneous conversions and the Azure Flex Consumption relay running under its managed identity. See the [changelog](CHANGELOG.md) for subsequent changes.
 
-Switched-on rules run in order, and the first match wins; no match sends the submission to *Needs attention*. See [docs/rules.md](docs/rules.md).
+## Install in your environment
 
-## Install (about 30 minutes, no command line)
+Follow the [setup guide](docs/setup.md) to import the [v0.1.0 managed solution](https://github.com/fetchmint/form-inbox/releases/tag/v0.1.0), deploy the matching relay, grant access to the target tables and check the [Setup page](docs/media/app-setup.png). You need a Dataverse administrator and Azure rights to create resources and role assignments.
 
-**Prerequisites:**
+[![Deploy the v0.1.0 relay to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Ffetchmint%2Fform-inbox%2Fv0.1.0%2Finfra%2Fazuredeploy.json)
 
-- An Azure resource group where you have **Owner**, or **Contributor** + **Role Based Access Control Administrator** (Contributor alone cannot create storage role assignments).
-- **System Administrator** in the Dataverse environment.
-- Pages posting directly must not send `Referrer-Policy: no-referrer` (browsers then send `Origin: null`; the default policy works).
+## Before going live
 
-1. **Import the solution.** Download `FormInbox_managed.zip` from the [release](https://github.com/fetchmint/form-inbox/releases/tag/v0.1.0) matching the Deploy button below and import it in make.powerapps.com → **Solutions** → **Import**.
-2. **Deploy the relay.** [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Ffetchmint%2Fform-inbox%2Fv0.1.0%2Finfra%2Fazuredeploy.json) Pick a resource group, paste the environment URL, and add an alert email. Note the **relayUrl** and **clientId** outputs.
-3. **Create the application user** in the Power Platform admin center with that Client ID and the *Form Inbox Service* role (plus the *Form Inbox Service* column security profile for API keys).
-4. **Allow tables.** Create the role *Form Inbox – allowed tables* for the tables rules may write to, and assign it to that application user.
-5. **Check setup.** Set the *Form Inbox relay URL* environment variable, then open the *Form Inbox* app → **Setup**.
-6. **Create a web form:** name, allowed origins, thank-you page. Copy the sample HTML or generate an API key.
-7. **Connect the form:** paste the URL into `action`, or send API requests from a backend.
-8. **Build rules:** send a test submission, create a rule, test it, and switch it on.
+- **Scope.** Bring your own form. A rule can link or create a contact and account and create one main record. Availability checks and confirmation emails belong to your booking system or a follow-up flow.
+- **Access.** Managers can configure automatic writes within the service identity’s [allowed tables](docs/security.md). Manual conversion uses the reviewer’s rights. On v0.1.0, add a *not empty* condition for any [second contact matching field](docs/rules.md) to prevent a fallback to email alone.
+- **Public uploads.** Origin checks and rate limits reduce casual abuse. Anyone can claim an email address. Files undergo type and size checks without malware scanning. Use your own backend for additional verification.
+- **Retention.** Configure the [recurring deletion job](docs/setup.md#retention-and-the-bulk-delete-job). Expiry dates tell the job which submissions to remove. Created records and copied notes follow your [CRM retention policy](docs/privacy.md).
+- **Licensing.** Staff need the appropriate Dynamics 365 or Power Apps licences. The application user consumes tenant API capacity. Check the [Microsoft licensing guide](https://go.microsoft.com/fwlink/?linkid=2085130), including multiplexing rules.
 
-Full guide with screenshots, role privileges, updates, and uninstall: [docs/setup.md](docs/setup.md).
+[MIT licence](LICENSE) · [Report a security issue](SECURITY.md) · [Project issues](https://github.com/fetchmint/form-inbox/issues)
 
-## Security, privacy and spam
-
-Dataverse enforces table access via your *Form Inbox – allowed tables* role. Raw payloads leave Azure Storage within 14 days (normally seconds after reaching Dataverse), visitor IPs never reach Dataverse, and submissions get a *Delete after* date (30/90/180 days) for a recurring bulk-delete job. See [docs/security.md](docs/security.md) and [docs/privacy.md](docs/privacy.md).
-
-CAPTCHAs no longer separate people from software, and a customer whose AI agent books a kayak is still a real customer. Instead of trying to block every bot, Form Inbox keeps junk cheap to handle and out of the CRM:
-
-1. **Relay limits:** allowed origins (website posts), API keys (API posts), a per-IP rate limit, and a daily cap for website posts. The origin check filters casual abuse; it is not authentication.
-2. **Optional honeypot:** a hidden field plus one *Spam* rule catches mass-spam scripts.
-3. **Selective auto-conversion:** rules only convert matches; everything else waits in *Needs attention*, where spam is one click.
-4. **Bring your own CAPTCHA or bot scoring:** run it in your own form system and post via the API. The relay does not verify CAPTCHAs.
-
-Uploaded files are checked against an allow-list and their first bytes, but are **not virus-scanned**.
-
-## Licensing
-
-- Website visitors need no licence.
-- The application user needs no user licence, though it uses your tenant's API request allocation.
-- Staff using the app need their regular Dynamics 365 or Power Apps licence.
-- This does not bypass licensing: Microsoft's multiplexing rules apply. See the [Microsoft Power Platform licensing guide](https://go.microsoft.com/fwlink/?linkid=2085130).
-
-## What it doesn't do
-
-Form Inbox receives forms; it does not build them. Out of scope for v1:
-
-- building forms, conditional fields, dropdowns loaded from Dataverse, embed scripts, or multi-step forms;
-- CAPTCHA verification and virus scanning;
-- confirmation emails (use a flow);
-- a workflow designer, or more than one main record per rule;
-- updating existing contacts from public forms;
-- queues, or choosing the owner from the submission;
-- multi-select choice columns;
-- a UI that edits security roles.
-
-## Documentation
-
-[Setup](docs/setup.md) · [Rules](docs/rules.md) · [API](docs/api.md) · [Security](docs/security.md) · [Privacy](docs/privacy.md) · [Notifications](docs/notifications.md) · [Architecture](docs/architecture.md) · [Development](docs/development.md)
-
-**Verified end to end (2026-12-09):** tested on Dynamics 365 Customer Service across both samples, spam, *Needs attention*, *Failed*, and two simultaneous Converts, with the relay holding only the Form Inbox roles — also deployed on Azure Flex Consumption under its managed identity.
-
-## Support
-
-Free and open source ([MIT](LICENSE)), with best-effort support via GitHub issues and no guarantees or response times. Need help setting it up or extending it? Fetchmint does Dynamics 365 and Power Platform consulting. Security issues: [SECURITY.md](SECURITY.md).
-
----
-
-Microsoft, Dataverse and Dynamics 365 are trademarks of the Microsoft group of companies. This project is not affiliated with or endorsed by Microsoft.
+Fetchmint provides Dynamics 365 and Power Platform consulting. Community support is best effort. This project is independent of Microsoft.

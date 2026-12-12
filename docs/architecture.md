@@ -1,45 +1,31 @@
-# Architecture
+# Architecture and recovery
 
-```
-Website form (direct POST) ─┐                      ┌──────────── Dataverse solution "Form Inbox" ─────────────┐
-                            ├─▶ Relay (Azure Fn) ─▶│ Submission (Receiving → New) + attachments as notes      │
-Backend (POST + API key) ───┘   blob + queue,      │   └─ async plug-in on New ─▶ ConvertSubmission Custom API │
-                                never loses        │       (claim → contact/account/main record/owner, 1 txn) │
-                                                   │      ─▶ then copy attachments (deterministic ids)        │
-                                                   │ Model-driven app: Web forms · Submissions · Rules · Setup │
-                                                   │ React PCF: Rule designer · Submission viewer · Setup      │
-                                                   └──────────────────────────────────────────────────────────┘
-```
+![A website or backend posts to the relay. The queue worker delivers the stored payload and files to Dataverse. The New status triggers conversion inside Dataverse.](media/architecture.svg)
 
-## Who does what
+## What a receipt means
 
-| Part | Responsibility | Not its job |
-|---|---|---|
-| **Relay** (`relay/`, Azure Functions, .NET 10 isolated, Flex Consumption) | Authenticate the sender (allowed origin or API key), limit abuse (size, files, rate, daily cap), store the raw submission in Blob storage, put a pointer on a queue, answer. A queue worker writes the Submission and its attachment notes to Dataverse. | Business logic, field validation, spam scoring, CAPTCHA verification. |
-| **Dataverse solution** (`solution/`, `plugin/`, `pcf/`) | Configuration (web forms, rules), the inbox, conversion, review, security, notifications, retention. | Receiving anonymous posts (Dataverse can't). |
-| **Core engine** (`core/`, `net462;net10.0`) | Rule model, conditions, value conversion, matching decisions, validation, plan and executor. Shared by the plug-in, the Custom APIs and `TestRule`, so a dry run never differs from the real run. | I/O: it talks to Dataverse only through `IOrgGateway`. |
+The [HTTP function](../relay/Intake/IntakeHandler.cs) looks up the web form in Dataverse, normally using a 60-second cache. A website post needs an allowed origin by default. A backend authenticates with the form’s API key. Both paths enforce request and file limits while reading the body. Only direct posts count towards the per-IP and daily caps.
 
-## How a submission flows
+The relay streams files into Blob Storage, writes the fields and metadata to `envelope.json`, then queues a pointer. On the normal path the browser gets a redirect to the configured thank-you page or the backend gets a `202` with the submission ID. The queue decouples filing from the HTTP request. A Dataverse outage can still block intake when the relay needs to fetch form settings.
 
-1. The browser or backend posts to `/f/{formKey}`. The relay loads the web form settings (cached 60 s), checks origin or API key, rate and limits while streaming.
-2. The relay writes the files and an envelope (`envelope.json`: the payload + metadata) to Blob storage, then puts a 1 KB pointer on the queue, then answers (303 to the thank-you page, or `202 {submissionId}`). If storing fails, the visitor gets the error page and nothing was accepted.
-3. The worker creates the Submission **create-only** with status *Receiving* (an existing one continues from its current state, and a status never moves backwards), creates each attachment note with a deterministic id (UUIDv5 of submission id + index), sets *New*, then deletes the blobs. Transient errors are retried; a daily sweeper re-queues anything stuck and alerts after 7 days.
-4. *New* triggers an asynchronous plug-in, running as the relay's service identity. It calls the **ConvertSubmission** Custom API, which claims the submission with a row-version check and then writes all records in one transaction: all or nothing. A second click or a retry that loses the claim changes nothing.
-5. *Converted* triggers the copy of attachments to the created record, outside the transaction (large files would slow the synchronous call down). *Needs attention* and *Failed* trigger in-app notifications. Every final status gets a *delete after* date.
+## Filing a submission
 
-## Platform choices
+The [queue worker](../relay/Processing/SubmissionWorker.cs) creates the submission in *Receiving* with a create-only Web API call. Each file becomes a note with a [stable ID](../core/DeterministicId.cs) derived from the submission ID and file index. The worker advances *Receiving* to *New* with a row-version check, then removes the raw blobs. Redelivery resumes an incomplete submission and leaves a later status alone.
 
-- **Custom APIs** (`fmint_ConvertSubmission`, `fmint_TestRule`, `fmint_GenerateApiKey`, `fmint_GetSetupStatus`) rather than custom workflow activities or actions: typed, privilege-checked, callable from the app, flows and the plug-in.
-- **One plug-in package** (`fmint_FormInbox.Plugins`, .NET Framework 4.6.2) with the core engine as a dependent assembly. JSON uses `DataContractJsonSerializer`, which is part of .NET Framework, so the sandbox needs nothing extra.
-- **React code components** (virtual PCF controls) using the platform's React 16.14 and Fluent UI 9.46 — no bundled React, covered by existing licences, shipped in the solution.
-- **A user-assigned managed identity** for the relay: no client secrets anywhere. The relay calls the Dataverse Web API with `HttpClient`; the full Dataverse SDK would only slow down cold starts.
-- **Storage with shared keys disabled**: blobs (payloads and files, deleted after 14 days at the latest), a queue (pointers) and a table (rate counters).
+| Interruption | What happens next |
+| --- | --- |
+| The client loses the API response | Retry the same payload with the same [idempotency key](api.md). The form ID and key determine the submission ID. The guarantee ends when the submission is deleted. |
+| Dataverse is temporarily unavailable | The client retries transient errors and the queue can redeliver the pointer. The [daily sweeper](../relay/Processing/BlobSweeper.cs) also requeues envelopes older than an hour if the submission is missing, still receiving or cannot be checked. |
+| Dataverse refuses an attachment | The worker moves the submission to *Needs attention* with a reason. Staff may have to request the file again. |
+| Filing remains unresolved for seven days | The sweeper logs `SubmissionGaveUp` once and stops requeueing. Check the [Azure alert](../infra/main.bicep) and investigate while the blobs still exist. The storage policy targets blobs more than 14 days past modification. |
 
-## Rejected alternatives
+## Conversion and review
 
-- **A Logic App per form** — a developer job for every change, and failures are invisible to the business.
-- **A Power Automate HTTP trigger** — premium per flow, poor with files, no origin check or rate limit.
-- **A code app** — needs Premium licences and lives outside the model-driven app.
-- **A separate React web app** — a second login and hosting to run.
-- **A workflow designer** — a fixed sequence of optional steps is easier to understand and to test.
-- **`ExecuteTransactionRequest` inside plug-ins** — flagged by Solution Checker; the Custom API's main operation already is one transaction.
+A status change to *New* starts the [asynchronous plug-in](../plugin/SubmissionStatusPlugin.cs). It calls `fmint_ConvertSubmission` under the identity that changed the status, normally the relay application user. Manual **Convert** runs under the reviewer’s identity.
+
+1. The [Custom API](../plugin/ConvertSubmissionApi.cs) claims the row using its version. A competing call with a stale version cannot claim it. A completed conversion cannot be reopened.
+2. The [C# planner](../core/Engine/Planner.cs) checks conditions in rule order, validates mappings against metadata and allowed tables, resolves contacts and accounts, and converts field values. It talks to Dataverse through [IOrgGateway](../core/IOrgGateway.cs). The [rule test](../plugin/TestRuleApi.cs) evaluates a single draft with the caller’s read permissions and stops before execution.
+3. For a conversion, the [executor](../core/Engine/PlanExecutor.cs) writes new records in dependency order, then the converter saves the outcome and record links. The claim, writes and completion share the Custom API transaction. A refused write rolls them back. The asynchronous caller can then mark the submission *Failed* separately.
+4. A change to *Converted* triggers a separate job to copy notes to the target. Each copy has its own deterministic ID. A copy failure can leave a converted record without its file. Check the submission outcome and original notes before the [retention job](privacy.md) runs.
+
+The [rule designer](../pcf/RuleDesigner) and [submission viewer](../pcf/SubmissionViewer) run inside the model-driven app. The fixed sequence of steps keeps the preview and conversion paths together. Use a downstream flow for work after the main record exists, such as [team notifications](notifications.md).

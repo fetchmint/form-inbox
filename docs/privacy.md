@@ -4,7 +4,7 @@ Form Inbox records what was submitted and what it became. You decide the legal b
 
 ## What is stored
 
-See the table in [security.md](security.md#data-flow-and-where-personal-data-lives). In short: raw submissions pass through your Azure Storage (gone within 14 days at the latest), Submissions live in Dataverse until their *delete after* date, and the records a rule creates follow your own policy. Visitor IP addresses are only used, as a salted hash, for rate limiting; they never reach Dataverse.
+See the table in [security.md](security.md#data-flow-and-where-personal-data-lives). The worker removes raw data from Azure Storage after filing. Dataverse submissions remain until a deletion job removes them. The records a rule creates follow your own policy. Visitor IP addresses are only used, as a salted hash, for rate limiting; they never reach Dataverse.
 
 ## Retention
 
@@ -15,7 +15,7 @@ The plug-in stamps **Delete after** when a submission reaches a final status: Sp
 1. **Find the submissions.** Form Inbox app → Submissions → *All* view → search or filter on **Sender email**, or open the contact and look at its related Submissions (the **Contact** lookup is set when a rule found or created the contact).
 2. **Delete them** (select → Delete). This removes the payload, the trace and the attachments stored on the submission.
 3. **Handle the created records** (contact, case, booking, copied notes) under your own policy, like any other CRM data.
-4. Raw copies in Azure Storage are already gone after 14 days at the latest; Application Insights never contains personal data.
+4. Check Azure Storage for outstanding raw copies. Its lifecycle rule targets blobs more than 14 days past modification. Check any additional logging and exports you configured.
 
 ## Auditing
 
