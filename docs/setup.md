@@ -22,7 +22,7 @@ The solution's labels are English. If your environment's base language is anothe
 2. Choose the subscription, a resource group and a region. Paste the **environment URL** and an **email address for alerts**.
 3. **Review + create**. When it's done, open **Outputs** and copy the **relayUrl** and the **clientId**.
 
-The deployment creates a Function app (Flex Consumption, at most 10 instances of 512 MB by default — change *Maximum instance count* if you expect heavy traffic), a storage account (identity-based access, shared keys off, raw submissions deleted after 14 days at the latest), a user-assigned managed identity, Application Insights with a Log Analytics workspace, and one alert rule. Idle it costs cents per day: the relay scales to zero, and the alert rule and storage are the only fixed costs.
+The deployment creates a Function app (Flex Consumption, at most 10 instances of 512 MB by default — change *Maximum instance count* if you expect heavy traffic), a storage account (identity-based access, shared keys off, a lifecycle rule for leftover submissions), a user-assigned managed identity, Application Insights with a Log Analytics workspace, and one alert rule. The relay can scale to zero. Check Azure pricing for storage, monitoring and execution in your region.
 
 ## 3. Create the application user (3 min)
 
@@ -35,7 +35,7 @@ The deployment creates a Function app (Flex Consumption, at most 10 instances of
 
 Form Inbox only writes to tables you allow, and Dataverse itself enforces it.
 
-1. Still under **Users + permissions** → **Security roles** → **+ New role**. Name it exactly **Form Inbox – allowed tables** (with an en dash, as in the name of this section; copy it from here). Business unit: the root.
+1. Still under **Users + permissions** → **Security roles** → **+ New role**. Name it exactly **Form Inbox – allowed tables** (copy the en dash from this role name). Business unit: the root.
 2. For every table rules may write to, set the privileges below at **Organization** level (or Business Unit if you know you want that).
 3. Save, then assign this role to the same application user (Application users → the user → **Edit security roles**).
 
@@ -49,7 +49,7 @@ Form Inbox only writes to tables you allow, and Dataverse itself enforces it.
 2. Needed when the main record links to the contact or account (lookups).
 3. Only when the rule sets an owner (team or user) on user-owned tables.
 4. Only when the rule may create accounts.
-5. Needed to copy attachments to the record.
+5. To copy files, enable notes on the target table and grant **Append To** there. With no main record, the target is Contact.
 
 The Setup page (step 5) and the rule designer show what is missing in plain language. Why this role isn't shipped in the solution: importing a managed solution replaces the privileges of every role it contains, so your own grants must live in a role you own.
 
@@ -78,7 +78,7 @@ Form Inbox app → **Web forms** → **New**:
 - Limits: leave empty for the defaults (20 MB per request, 100 fields, 5 files of 3,750 KB, 5 posts per IP per 10 minutes, 500 website posts per day, `.pdf .jpg .jpeg .png .docx .xlsx .txt`).
 - **Notify team** — optional: its members get an in-app notification when a submission needs attention or fails ([notifications](notifications.md)).
 
-Save, then **Copy sample HTML** for a plain website form, or **Generate API key** for a backend. The key is shown once; generating a new one replaces the old key immediately.
+Save, then **Copy sample HTML** for a plain website form, or **Generate API key** for a backend. The key is shown once. Allow for the [relay cache when rotating it](api.md#rotating-a-key).
 
 **File sizes:** Dataverse limits attachments to 5 MB by default (*Settings → Email → maximum file size*, `maxuploadfilesize`), measured after base64 encoding, which adds a third. 3,750 KB of raw file is therefore the safe default; raise both together if you need more.
 
@@ -99,7 +99,7 @@ Each submission gets a **Delete after** date when it reaches a final status: Spa
 2. Look for: **Submissions**, condition **Delete after** *On or before* **Today**.
 3. Name it *Form Inbox retention*, run **daily**, and finish.
 
-Raw payloads in Azure Storage are deleted after 14 days at the latest by a lifecycle rule (normally right after they reach Dataverse).
+The worker deletes raw blobs after filing. The Azure lifecycle rule targets leftovers more than 14 days after their last modification. Cleanup runs asynchronously.
 
 ## Update
 

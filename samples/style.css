@@ -1,8 +1,21 @@
 body { font-family: system-ui, sans-serif; margin: 0; background: #f5f7f6; color: #1d2b25; }
-main { max-width: 34rem; margin: 3rem auto; padding: 2rem; background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgb(0 0 0 / 8%); }
+main { max-width: 34rem; margin: clamp(1rem, 5vw, 3rem) auto; padding: clamp(1rem, 5vw, 2rem); background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgb(0 0 0 / 8%); }
 form { display: grid; gap: 1rem; }
 label { display: grid; gap: .3rem; font-weight: 600; }
 label.check { display: flex; gap: .5rem; align-items: center; font-weight: 400; }
 input, select, textarea { font: inherit; padding: .55rem .6rem; border: 1px solid #b8c4bf; border-radius: 6px; font-weight: 400; }
 button { font: inherit; font-weight: 600; padding: .7rem; border: 0; border-radius: 6px; background: #1b7f5f; color: #fff; cursor: pointer; }
 .trap { position: absolute; left: -10000px; width: 1px; height: 1px; }
+
+/* Keep file pickers and long labels within the form on narrow screens. */
+label, input, select, textarea { min-width: 0; }
+input[type="file"] { box-sizing: border-box; width: 100%; }
+h1 { margin-top: 0; }
+button:hover { background: #14674d; }
+.kayak { max-width: 40rem; }
+.trip { display: grid; gap: 1rem; }
+@media (min-width: 40rem) {
+  .kayak form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trip, .file, .check, .kayak button { grid-column: 1 / -1; }
+  .trip { grid-template-columns: 2fr 2.4fr 1fr; }
+}

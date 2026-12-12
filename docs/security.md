@@ -2,7 +2,7 @@
 
 ## In one paragraph
 
-The relay is the only internet-facing part. It runs in **your** Azure subscription with a user-assigned managed identity — no client secrets exist anywhere. Its identity is the only Dataverse application user, and Dataverse itself limits what it can do through two roles: *Form Inbox Service* (shipped) and *Form Inbox – allowed tables* (yours). No telemetry leaves your tenant: logs go to your own Application Insights and contain ids, stages and error codes only.
+The public relay runs in **your** Azure subscription. Its user-assigned managed identity accesses storage and Dataverse without a client secret. Give the corresponding application user two roles, *Form Inbox Service* (shipped) and *Form Inbox – allowed tables* (yours). The [relay’s own logs](../relay/Log.cs) go to your Application Insights and use identifiers, stages and error codes. Check host and platform telemetry separately.
 
 ## Blast radius, stated plainly
 
@@ -43,7 +43,7 @@ Extra protections:
 
 - A visitor who types an existing company name is linked to that account, and a new contact gets it as its company.
 - Without a main record, attachments are copied to the contact matched by email — which may be an existing customer. Use a main record (or no attachment step) if that matters.
-- An old API key, a deactivated web form or changed limits keep working for up to 60 seconds (the relay's cache).
+- The relay caches form settings for 60 seconds. If an instance exhausts its lookup budget, it can use older settings until it can refresh them. This affects key rotation, deactivation and limit changes.
 - The daily cap for website posts can be used up by a flood from many addresses; API posts are unaffected.
 - An `Idempotency-Key` reused after the original submission was deleted by retention creates a new submission.
 
@@ -52,9 +52,9 @@ Extra protections:
 | Where | What | How long |
 |---|---|---|
 | Visitor's browser → relay | the form post over HTTPS | — |
-| Azure Blob storage | raw payload and files | until filed in Dataverse (seconds), at most 14 days (lifecycle rule) |
+| Azure Blob storage | raw payload and files | until filed in Dataverse, with a lifecycle rule for leftovers more than 14 days past modification |
 | Azure Table storage | a salted hash of the visitor's IP with a 10-minute window, for rate limiting | rows are cleaned up after 2 days |
-| Application Insights | ids, stages, error codes, HTTP status codes — never field values, names, emails, headers or IPs | 30 days (workspace retention) |
+| Application Insights (relay events) | ids, stages, error codes and HTTP status codes | 30 days (workspace retention) |
 | Dataverse: Submission + notes | payload, sender email, contact link, trace, outcome | until *delete after* (30/90/180 days) and the bulk-delete job |
 | Dataverse: created records | contact, account, main record, copied notes | your own policy |
 

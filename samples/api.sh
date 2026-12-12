@@ -10,7 +10,7 @@ set -euo pipefail
 
 idempotency_key="demo-$(date +%s)"
 body='{
-  "email": "jan.peeters@example.be",
+  "email": "jan.peeters@example.com",
   "first_name": "Jan",
   "last_name": "Peeters",
   "date": "2026-03-14",
