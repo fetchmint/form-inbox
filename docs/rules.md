@@ -29,7 +29,7 @@ Text is compared without caring about upper/lower case or extra spaces. A field 
 ### Then — steps in a fixed order, each optional
 
 1. **Spam** — mark as spam and stop. Use it for a honeypot: a hidden field `website` on your form, and a rule *"website is not empty → spam"* placed first.
-2. **Contact** — find the contact by email (and optionally also phone or last name). Found → linked. Not found → created with the columns you map. More than one found → *Needs attention*. **Existing contacts are never updated from a form**: an email address isn't proof of identity, so a stranger can't overwrite a customer's details.
+2. **Contact** — find the contact by email (and optionally also phone or last name). One match links that contact. No match creates a contact with the columns you map. Multiple matches go to *Needs attention*. A blank phone or last name required for matching also sends the contact step to *Needs attention* (unreleased). In v0.1.0, use a **not empty** condition for that field to prevent a fallback to email alone. **Existing contacts are never updated from a form**: an email address isn't proof of identity, so a stranger can't overwrite a customer's details.
 3. **Account** — use the contact's account, or find an account by its exact name (from a field like `company`), and optionally create it. A new contact gets the account as its company.
 4. **Main record** — any table your admin allowed (lead, case, opportunity, *Kayak rental*…). Map each column to a form field, a fixed value, or the contact/account from steps 2–3. Picking a table pre-fills its required columns.
 5. **Attachments** — copy the submitted files to the main record (or to the contact if there's no main record).

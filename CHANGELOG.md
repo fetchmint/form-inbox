@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- A contact step that requires a phone number or last name now sends an incomplete match to *Needs attention*. Previously it could link a booking by email alone.
+
+## [0.1.0] - 2026-12-09
+
 ### Added
 
 - Relay (Azure Functions, Flex Consumption): website posts with origin check and API posts with key and `Idempotency-Key`; limits enforced while streaming; blob + queue storage before answering; create-only worker with deterministic attachment ids; daily blob sweeper; one alert rule.

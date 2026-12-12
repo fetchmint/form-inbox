@@ -1,4 +1,5 @@
 using FormInbox.Core.Engine;
+using FormInbox.Core.Rules;
 
 namespace FormInbox.Core.Tests;
 
@@ -35,6 +36,27 @@ public class ConverterTests
         Assert.False(second.Changed);
         Assert.Equal(SubmissionStatus.Converted, second.Status);
         Assert.Equal(2, _org.Created.Count);
+    }
+
+    [Theory]
+    [InlineData(AlsoMatch.Phone, "phone")]
+    [InlineData(AlsoMatch.LastName, "last_name")]
+    public void Missing_second_match_field_leaves_the_booking_for_review(string alsoMatch, string field)
+    {
+        var id = AddSubmission();
+        _org.AddContact("jan@example.be", "Jan", "Peeters", phone: "123");
+        var rule = Rules.Kayak();
+        rule.Contact!.AlsoMatch = alsoMatch;
+        rule.Contact.PhoneField = "phone";
+        _org.Rules[0] = Rules.Row(rule);
+        _org.Submissions[id].PayloadJson = Rules.KayakSubmission(f => f[field] = ["  "]).Payload.ToJson();
+
+        var result = new SubmissionConverter(_org, _org).Convert(id, null, false, Guid.NewGuid(), DateTime.UtcNow);
+
+        Assert.Equal(SubmissionStatus.NeedsAttention, result.Status);
+        Assert.Contains(field, result.Outcome);
+        Assert.Null(result.ContactId);
+        Assert.Empty(_org.Created);
     }
 
     [Fact]

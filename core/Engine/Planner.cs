@@ -176,7 +176,9 @@ namespace FormInbox.Core.Engine
                 case ConditionType.Source:
                     return string.Equals(condition.Value, submission.Source, StringComparison.OrdinalIgnoreCase);
                 case ConditionType.Contact:
-                    var exists = Contacts(rule, submission).Count > 0;
+                    var contacts = Contacts(rule, submission, out var missingField);
+                    if (missingField != null) return false; // Neither existence nor absence is known.
+                    var exists = contacts.Count > 0;
                     return condition.Op == ConditionOp.NotExists ? !exists : exists;
             }
 
@@ -196,17 +198,24 @@ namespace FormInbox.Core.Engine
             }
         }
 
-        private IReadOnlyList<ContactMatch> Contacts(RuleDefinition rule, SubmissionInput submission)
+        private IReadOnlyList<ContactMatch> Contacts(RuleDefinition rule, SubmissionInput submission, out string? missingField)
         {
+            missingField = null;
             var step = rule.Contact;
             var email = First(submission.Payload, step?.EmailField ?? "email");
             if (email == null) return new ContactMatch[0];
-            string? phone = null, lastName = null;
-            if (step?.AlsoMatch == AlsoMatch.Phone) phone = First(submission.Payload, step.PhoneField);
-            if (step?.AlsoMatch == AlsoMatch.LastName)
+            // A null filter tells Dataverse to match by email alone. Never drop a configured criterion.
+            var field = step?.AlsoMatch == AlsoMatch.Phone ? step.PhoneField
+                : step?.AlsoMatch == AlsoMatch.LastName ? step.Mappings?.FirstOrDefault(m => m.Column == "lastname")?.Field
+                : null;
+            var extra = field == null ? null : First(submission.Payload, field);
+            if (field != null && extra == null)
             {
-                lastName = First(submission.Payload, step.Mappings?.FirstOrDefault(m => m.Column == "lastname")?.Field);
+                missingField = field;
+                return new ContactMatch[0];
             }
+            var phone = step?.AlsoMatch == AlsoMatch.Phone ? extra : null;
+            var lastName = step?.AlsoMatch == AlsoMatch.LastName ? extra : null;
             var key = string.Join("\n", email.ToLowerInvariant(), phone ?? "", (lastName ?? "").ToLowerInvariant());
             if (!_contactCache.TryGetValue(key, out var found))
             {
@@ -227,7 +236,13 @@ namespace FormInbox.Core.Engine
             }
 
             var table = _validator.Table("contact")!;
-            var matches = Contacts(rule, submission);
+            var criteria = step.AlsoMatch == AlsoMatch.Phone ? "email and phone"
+                : step.AlsoMatch == AlsoMatch.LastName ? "email and last name" : "email";
+            var matches = Contacts(rule, submission, out var missingField);
+            if (missingField != null)
+            {
+                return Problem(SubmissionStatus.NeedsAttention, $"The contact step also matches on '{missingField}', but that field is empty.");
+            }
             if (matches.Count > 1)
             {
                 trace.Steps.Add($"Contact: {matches.Count} contacts match {email}.");
@@ -237,7 +252,7 @@ namespace FormInbox.Core.Engine
             {
                 var match = matches[0];
                 plan.Contact = new PlannedRecord { Step = "contact", Table = "contact", TableLabel = table.DisplayName, TableLabelIsEnglish = table.EnglishLabels, Label = match.Label, ExistingId = match.Id };
-                trace.Steps.Add($"Contact: found {match.Label} by email; linked, not updated.");
+                trace.Steps.Add($"Contact: found {match.Label} by {criteria}; linked, not updated.");
                 return null;
             }
 
@@ -256,7 +271,7 @@ namespace FormInbox.Core.Engine
             record.Label = string.Join(" ", new[] { first, last }.Where(s => !string.IsNullOrEmpty(s)));
             if (record.Label.Length == 0) record.Label = email;
             plan.Contact = record;
-            trace.Steps.Add($"Contact: no contact with {email}; a new one will be created.");
+            trace.Steps.Add($"Contact: no match by {criteria}. A new contact will be created.");
             return null;
         }
 
@@ -268,7 +283,7 @@ namespace FormInbox.Core.Engine
 
             if (step.UseContactParent && plan.Contact != null && !plan.Contact.IsNew)
             {
-                var parent = Contacts(rule, submission).FirstOrDefault();
+                var parent = Contacts(rule, submission, out _).FirstOrDefault();
                 if (parent?.ParentAccountId != null)
                 {
                     plan.Account = new PlannedRecord { Step = "account", Table = "account", TableLabel = table.DisplayName, TableLabelIsEnglish = table.EnglishLabels, Label = parent.ParentAccountName ?? "", ExistingId = parent.ParentAccountId };
